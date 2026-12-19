@@ -58,6 +58,12 @@
 - **Segredos:** nenhum exposto no código nem no histórico (chaves vêm de `.env`, que está no `.gitignore`). Repositório público não vaza credenciais.
 - **RISCO DE SEGURANÇA:** as migrations criam políticas RLS `USING (true)` para `anon` em SELECT/INSERT/UPDATE/DELETE nas 4 tabelas → **qualquer pessoa com a URL e a chave anon pode ler, alterar e apagar todas as linhas**. Se essas tabelas existirem no projeto Supabase (inclusive o de produção) com dados reais, eles estão expostos. **Ação do humano:** no painel do Supabase, verificar se as tabelas existem e têm dados; se não forem usadas, removê-las ou restringir as políticas. A Diretoria **não** testou a API de produção.
 
+## 4-B. Busca da versão em produção (19/12/2026)
+- **Site no ar:** bundle minificado sem source maps (`index-CKHwEiBq.js.map` → 404). Dá para ler, não para editar com segurança. Backend (Edge Functions, SQL, RLS) não aparece no navegador.
+- **Projeto local mais próximo:** `C:\Users\User\Documents\VALORUM\Valorum-Mobile-Independente\valorum-mobile` (v1.3.0, sem git, criado em 12/10/2026 a partir do código web; mesmas tabelas `valorum_*`, cofre AES-GCM, Admin, funções `valorum-invitations` e `valorum-recovery`). Nenhuma outra cópia do código web foi encontrada em C:\Users\User nem em F:\.
+- **Defasagem [DADO OBSERVADO]:** dos 168 textos de interface em português do site no ar, 65 não existem no código local. A produção tem recursos posteriores: investimentos com proventos da B3 (função `valorum-b3`, DY, data-com), correção de saldo, busca de páginas e lançamentos, calendário, envio de convites por e-mail, validações novas.
+- **Conclusão:** o código local é base útil, mas **não é** a versão publicada. Trabalhar a partir do bundle (engenharia reversa) não é recomendado.
+
 ## 5. Decisões do humano
 1. Localizar o código-fonte da versão em produção — **nem o zip nem o repositório Valorum-Dash são essa versão**. Onde procurar: painel da Vercel → projeto do valorumdash.com.br → Settings → Git (mostra o repositório/branch conectado; se não houver, o deploy foi feito por upload/CLI a partir de uma pasta local); outro projeto no Bolt.new; ou outra ferramenta (Lovable, Cursor etc.).
 2. Autorizar abrir `PRODUTO_001_valorum` e executar a Etapa 0.
