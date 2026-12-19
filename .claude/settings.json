@@ -1,0 +1,24 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"C:/Users/User/Downloads/agency-agents-pt-BR-main/agency-agents-pt-BR-main/.claude/hooks/guardiao.mjs\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "deny": [
+      "Bash(git push:*)",
+      "Bash(npm publish:*)",
+      "PowerShell(git push:*)",
+      "PowerShell(npm publish:*)"
+    ]
+  }
+}
