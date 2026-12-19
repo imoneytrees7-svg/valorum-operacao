@@ -315,6 +315,7 @@ function checarFase(prod, fase) {
   return probs;
 }
 function cmdFase(sub, prod, fase) {
+  if (!prod || !fs.existsSync(path.join(P.produtos, prod))) falha(`produto ${prod} não existe em OPERACAO/PRODUTOS`);
   const probs = checarFase(prod, fase);
   if (sub === 'verificar') { if (probs.length) { console.log(`${prod} ${fase}: PENDÊNCIAS\n${probs.map(p => `  - ${p}`).join('\n')}`); process.exit(5); } return ok(`${prod} ${fase}: OK`); }
   if (sub === 'concluir') {
@@ -369,7 +370,7 @@ function cmdPainel() {
   const pedidosAbertos = fs.readdirSync(P.pedidos).filter(f => f.endsWith('.md')).map(f => lerFront(path.join(P.pedidos, f)).meta).filter(m => m.estado === 'AGUARDANDO');
   const linhas = [
     ['Oportunidades identificadas', nOport || 0], ['Produtos em desenvolvimento', emDev], ['Produtos validados (F02 concluída)', validados], ['Produtos publicados', publicados],
-    ['Taxa de aprovação de qualidade (1ª revisão)', revs.length ? fmt(aprov / revs.length, '%') : ND], ['Tempo médio de produção (dias)', tempos.length ? (tempos.reduce((a, b) => a + b, 0) / tempos.length).toFixed(1) : ND],
+    ['Taxa de aprovação de qualidade (aprovações ÷ todas as revisões)',revs.length ? fmt(aprov / revs.length, '%') : ND], ['Tempo médio de produção (dias)', tempos.length ? (tempos.reduce((a, b) => a + b, 0) / tempos.length).toFixed(1) : ND],
     ['Custo de produção', fmt(cprod, 'R$')], ['Taxa de conversão', fmt(div(pedidos, visitantes), '%')], ['Ticket médio', fmt(div(rb, pedidos), 'R$')],
     ['CAC', fmt(div(caq, pedidos), 'R$')], ['ROAS', fmt(div(rb, caq), 'x')], ['Receita bruta', fmt(rb, 'R$')], ['Receita líquida', fmt(rl, 'R$')],
     ['Margem de contribuição', fmt(margem, 'R$')], ['Custos operacionais', fmt(cop, 'R$')], ['Custo de aquisição', fmt(caq, 'R$')], ['Lucro', fmt(lucro, 'R$')],

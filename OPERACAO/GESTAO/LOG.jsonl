@@ -18,3 +18,7 @@
 {"em":"2026-12-19T16:35:24Z","tipo":"tarefa_estado","id":"T-0001","de":"EM_REVISAO","para":"APROVADO","por":"Verificador de Realidade"}
 {"em":"2026-12-19T16:35:24Z","tipo":"tarefa_estado","id":"T-0001","de":"APROVADO","para":"CONCLUIDO","por":"diretoria"}
 {"em":"2026-12-19T16:35:24Z","tipo":"tarefa_estado","id":"T-0003","de":"PENDENTE","para":"EM_EXECUCAO","por":"diretoria"}
+{"em":"2026-12-19T16:39:10Z","tipo":"tarefa_estado","id":"T-0003","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
+{"em":"2026-12-19T16:40:27Z","tipo":"tarefa_estado","id":"T-0003","de":"EM_REVISAO","para":"APROVADO","por":"Engenheiro de Ofertas"}
+{"em":"2026-12-19T16:40:27Z","tipo":"tarefa_estado","id":"T-0003","de":"APROVADO","para":"CONCLUIDO","por":"diretoria"}
+{"em":"2026-12-19T16:40:27Z","tipo":"tarefa_criada","id":"T-0005","produto":"OPERACAO","fase":"—","responsavel":"Analista Financeiro"}
