@@ -9,6 +9,7 @@
    - Autor: <agente> · Data: AAAA-MM-DD · Versão: v1
    ```
 3. Usa os modelos de `OPERACAO/TEMPLATES/` quando houver. Nenhum `[PREENCHER]` pode sobrar (o `ops.mjs` recusa).
+   Trabalho interrompido: deixe `<!-- CONTINUAR: o que falta -->` no ponto exato onde parou e descreva o restante no Relato de execução. O `ops.mjs` recusa enviar para revisão enquanto o marcador existir.
 4. Marca a natureza de cada informação: **[DADO OBSERVADO]** (com fonte: URL + data de acesso), **[HIPÓTESE]**, **[RESULTADO COMPROVADO]**.
 5. Usa **N/D** quando não há informação. Nunca preenche com estimativa disfarçada de dado.
 6. Termina com **Limitações** e **Próximos passos**.

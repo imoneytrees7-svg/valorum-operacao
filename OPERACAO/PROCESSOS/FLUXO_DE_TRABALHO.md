@@ -29,6 +29,8 @@ Todas as transições são feitas com `node OPERACAO/ops.mjs tarefa estado ...`,
 
 Tarefas independentes (sem dependência entre si) são convocadas **em paralelo** na mesma mensagem.
 
+**Se o agente não for encontrado pelo nome** (acontece com agentes criados/copiados durante a sessão, pois a lista é carregada ao abrir o Claude Code): convoque `subagent_type: general-purpose` e comece o briefing com "PRIMEIRO: leia `<caminho>/.claude/agents/<arquivo>.md` (ou `~/.claude/agents/<arquivo>.md`) e adote integralmente essa persona". Registre em `MEMORIA/ERROS_E_CORRECOES.md` se for um caso novo.
+
 ## Briefing padrão (execução)
 ```
 Você está trabalhando na operação de produtos digitais deste repositório.

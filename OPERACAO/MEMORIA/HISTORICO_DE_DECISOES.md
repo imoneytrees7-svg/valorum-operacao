@@ -4,4 +4,4 @@
 > Nunca apagar: registrar a nova decisão e o motivo.
 > Formato: data · ID · decisão · motivo · quem decidiu · substitui (ID ou —)
 
-_(sem registros ainda)_
+- 2026-12-19 · H-001 · Padronizar formato de moeda, percentuais e datas (padrão P-001) · consistência entre departamentos e leitura pelo público brasileiro · Diretoria · —

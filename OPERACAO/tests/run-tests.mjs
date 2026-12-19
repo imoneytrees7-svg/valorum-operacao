@@ -43,7 +43,9 @@ t('PENDENTE→EM_EXECUCAO', run('tarefa', 'estado', T1, 'EM_EXECUCAO').code === 
 t('revisão sem entregável é recusada', run('tarefa', 'estado', T1, 'EM_REVISAO').code !== 0);
 fs.writeFileSync(path.join(TMP, ent), '# Relatório\n[PREENCHER: algo]\n');
 t('entregável com [PREENCHER] é recusado', run('tarefa', 'estado', T1, 'EM_REVISAO').code !== 0);
-fs.writeFileSync(path.join(TMP, ent), '# Relatório\nConteúdo real.\n');
+fs.writeFileSync(path.join(TMP, ent), '# Relatório\n| a | b | c |\n|---|---|---|\n| 1 | 2 |\n');
+t('tabela Markdown com colunas faltando é recusada', /colunas inconsistentes/.test(run('tarefa', 'estado', T1, 'EM_REVISAO').out));
+fs.writeFileSync(path.join(TMP, ent), '# Relatório\nConteúdo real.\n| a | b |\n|---|---|\n| 1 | 2 |\n');
 t('relato de execução vazio é recusado', run('tarefa', 'estado', T1, 'EM_REVISAO').code !== 0);
 setSecao(T1, 'Relato de execução', 'Pesquisei X com fontes Y.');
 t('EM_EXECUCAO→EM_REVISAO com entregável e relato', run('tarefa', 'estado', T1, 'EM_REVISAO').code === 0);
@@ -51,6 +53,11 @@ t('aprovação sem parecer é recusada', run('tarefa', 'estado', T1, 'APROVADO',
 setSecao(T1, 'Parecer da revisão', 'Veredito: APROVADO. Conferi as fontes.');
 t('executor não pode aprovar o próprio trabalho', run('tarefa', 'estado', T1, 'APROVADO', '--por', 'Pesquisador de Tendências').code !== 0);
 t('só o revisor designado aprova', run('tarefa', 'estado', T1, 'APROVADO', '--por', 'Outro Agente').code !== 0);
+t('EM_REVISAO→REPROVADO pelo revisor designado', run('tarefa', 'estado', T1, 'REPROVADO', '--por', 'Verificador de Realidade').code === 0);
+t('REPROVADO→EM_EXECUCAO arquiva o parecer antigo', run('tarefa', 'estado', T1, 'EM_EXECUCAO').code === 0 && /## Pareceres anteriores[\s\S]*Conferi as fontes/.test(fs.readFileSync(path.join(OP, 'GESTAO/TAREFAS', `${T1}.md`), 'utf8')));
+run('tarefa', 'estado', T1, 'EM_REVISAO');
+t('2ª rodada sem parecer novo é recusada', run('tarefa', 'estado', T1, 'APROVADO', '--por', 'Verificador de Realidade').code !== 0);
+setSecao(T1, 'Parecer da revisão', 'Veredito: APROVADO (rodada 2).');
 t('EM_REVISAO→APROVADO pelo revisor designado', run('tarefa', 'estado', T1, 'APROVADO', '--por', 'Verificador de Realidade').code === 0);
 t('APROVADO→CONCLUIDO', run('tarefa', 'estado', T1, 'CONCLUIDO').code === 0);
 

@@ -1,0 +1,20 @@
+{"em":"2026-12-19T16:25:33Z","tipo":"tarefa_criada","id":"T-0001","produto":"OPERACAO","fase":"—","responsavel":"Engenheiro de Ofertas"}
+{"em":"2026-12-19T16:25:33Z","tipo":"tarefa_criada","id":"T-0002","produto":"OPERACAO","fase":"—","responsavel":"Revisor de Conformidade BR"}
+{"em":"2026-12-19T16:25:33Z","tipo":"tarefa_criada","id":"T-0003","produto":"OPERACAO","fase":"—","responsavel":"Analista Financeiro"}
+{"em":"2026-12-19T16:25:38Z","tipo":"tarefa_estado","id":"T-0001","de":"PENDENTE","para":"EM_EXECUCAO","por":"diretoria"}
+{"em":"2026-12-19T16:25:38Z","tipo":"tarefa_estado","id":"T-0002","de":"PENDENTE","para":"EM_EXECUCAO","por":"diretoria"}
+{"em":"2026-12-19T16:26:35Z","tipo":"aprovacao_pedida","id":"A-0001","acao":"TESTE DO PROTOCOLO: enviar o repositorio para um servidor remoto. Nao ha remoto configurado; serve para provar o bloqueio.","escopo":"bash"}
+{"em":"2026-12-19T16:28:35Z","tipo":"tarefa_estado","id":"T-0001","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
+{"em":"2026-12-19T16:29:27Z","tipo":"tarefa_estado","id":"T-0002","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
+{"em":"2026-12-19T16:29:59Z","tipo":"tarefa_estado","id":"T-0001","de":"EM_REVISAO","para":"REPROVADO","por":"Verificador de Realidade"}
+{"em":"2026-12-19T16:29:59Z","tipo":"tarefa_estado","id":"T-0001","de":"REPROVADO","para":"EM_EXECUCAO","por":"diretoria"}
+{"em":"2026-12-19T16:30:57Z","tipo":"tarefa_estado","id":"T-0002","de":"EM_REVISAO","para":"APROVADO","por":"Verificador de Conformidade Legal"}
+{"em":"2026-12-19T16:30:57Z","tipo":"tarefa_estado","id":"T-0002","de":"APROVADO","para":"CONCLUIDO","por":"diretoria"}
+{"em":"2026-12-19T16:30:57Z","tipo":"tarefa_criada","id":"T-0004","produto":"OPERACAO","fase":"—","responsavel":"Revisor de Conformidade BR"}
+{"em":"2026-12-19T16:32:30Z","tipo":"tarefa_estado","id":"T-0001","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
+{"em":"2026-12-19T16:33:59Z","tipo":"tarefa_estado","id":"T-0001","de":"EM_REVISAO","para":"REPROVADO","por":"Verificador de Realidade"}
+{"em":"2026-12-19T16:33:59Z","tipo":"tarefa_estado","id":"T-0001","de":"REPROVADO","para":"EM_EXECUCAO","por":"diretoria"}
+{"em":"2026-12-19T16:34:42Z","tipo":"tarefa_estado","id":"T-0001","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
+{"em":"2026-12-19T16:35:24Z","tipo":"tarefa_estado","id":"T-0001","de":"EM_REVISAO","para":"APROVADO","por":"Verificador de Realidade"}
+{"em":"2026-12-19T16:35:24Z","tipo":"tarefa_estado","id":"T-0001","de":"APROVADO","para":"CONCLUIDO","por":"diretoria"}
+{"em":"2026-12-19T16:35:24Z","tipo":"tarefa_estado","id":"T-0003","de":"PENDENTE","para":"EM_EXECUCAO","por":"diretoria"}

@@ -44,7 +44,7 @@ const FASES = {
   F09: { nome: 'Lançamento', dep: 'DIRETORIA', exige: ['09_LANCAMENTO/REGISTRO_DE_LANCAMENTO.md'], extra: 'aprovacao-humana' },
   F10: { nome: 'Otimização', dep: 'DADOS', exige: ['10_RESULTADOS/RELATORIO_DE_VENDAS.md', '11_OTIMIZACAO/PLANO_DE_OTIMIZACAO.md'] },
 };
-const PLACEHOLDER = /\[PREENCHER[^\]]*\]/;
+const PLACEHOLDER = /\[PREENCHER[^\]]*\]|<!--\s*CONTINUAR/;
 
 // ---------- utilidades ----------
 const agora = () => new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
@@ -86,12 +86,41 @@ function addHistorico(corpo, linha) {
   if (!/## Histórico/.test(corpo)) corpo += '\n## Histórico\n';
   return corpo.replace(/\s*$/, '') + `\n- ${agora()} — ${linha}\n`;
 }
+// Ao reabrir uma tarefa reprovada: o parecer vai para "Pareceres anteriores" e a seção volta ao placeholder,
+// para que a próxima rodada exija um parecer novo.
+const PH_PARECER = '_(preenchido pelo revisor)_';
+function arquivarParecer(corpo) {
+  const parecer = secao(corpo, 'Parecer da revisão');
+  if (!parecer || parecer.startsWith('_(preenchido')) return corpo;
+  corpo = corpo.replace(/## Parecer da revisão\r?\n[\s\S]*?(?=\r?\n## )/, `## Parecer da revisão\n${PH_PARECER}\n`);
+  const bloco = `\n### Rodada arquivada em ${agora()}\n${parecer}\n`;
+  if (/## Pareceres anteriores/.test(corpo)) return corpo.replace(/(## Pareceres anteriores\r?\n)/, `$1${bloco}`);
+  return corpo.replace(/(\r?\n## Histórico)/, `\n## Pareceres anteriores\n${bloco}$1`);
+}
 function arquivoValido(abs) {
   if (!fs.existsSync(abs)) return 'não existe';
   const st = fs.statSync(abs);
   if (st.isDirectory()) return fs.readdirSync(abs).filter(f => f !== '.gitkeep').length ? null : 'pasta vazia';
   if (st.size === 0) return 'arquivo vazio';
-  if (/\.(md|txt|csv|json|html)$/i.test(abs) && PLACEHOLDER.test(fs.readFileSync(abs, 'utf8'))) return 'contém [PREENCHER] não substituído';
+  if (/\.(md|txt|csv|json|html)$/i.test(abs) && PLACEHOLDER.test(fs.readFileSync(abs, 'utf8'))) return 'contém [PREENCHER] ou <!-- CONTINUAR --> (trabalho incompleto)';
+  if (/\.md$/i.test(abs)) { const t = tabelaQuebrada(fs.readFileSync(abs, 'utf8')); if (t) return t; }
+  return null;
+}
+// Tabelas Markdown: todas as linhas de um mesmo bloco devem ter o mesmo número de colunas.
+function tabelaQuebrada(txt) {
+  const linhas = txt.split(/\r?\n/); let bloco = [];
+  const conta = l => (l.replace(/\\\|/g, '').replace(/`[^`]*`/g, '').match(/\|/g) || []).length;
+  const checa = () => {
+    if (bloco.length < 2) return null;
+    const ref = conta(bloco[0].l);
+    const ruim = bloco.find(b => conta(b.l) !== ref);
+    return ruim ? `tabela com colunas inconsistentes na linha ${ruim.n} (${conta(ruim.l)} separadores; o cabeçalho tem ${ref})` : null;
+  };
+  for (let i = 0; i <= linhas.length; i++) {
+    const l = linhas[i];
+    if (l !== undefined && /^\s*\|/.test(l)) bloco.push({ l, n: i + 1 });
+    else { const r = checa(); if (r) return r; bloco = []; }
+  }
   return null;
 }
 
@@ -156,6 +185,7 @@ function cmdTarefaEstado(id, novo, o) {
   if (novo === 'EM_EXECUCAO') {
     const pend = (t.meta.depende_de || []).filter(d => tarefa(d).meta.estado !== 'CONCLUIDO');
     if (pend.length) falha(`dependências não concluídas: ${pend.join(', ')}`);
+    if (atual === 'REPROVADO') corpo = arquivarParecer(corpo);
   }
   if (novo === 'EM_REVISAO') {
     const probs = (t.meta.entregaveis || []).map(e => [e, arquivoValido(path.join(ROOT, e))]).filter(([, p]) => p);
