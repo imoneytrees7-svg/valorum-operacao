@@ -1,6 +1,6 @@
 # Estado atual
 
-**Atualizado em:** 2026-12-19 · **Por:** Diretoria (fechamento de F01 e entrega de F02 para portão humano)
+**Atualizado em:** 2026-12-19 · **Por:** Diretoria (F02 no portão humano; SEC-01 implementada)
 
 ## Situação
 Infraestrutura implementada e validada (`OPERACAO/RELATORIO_VALIDACAO_FINAL.md`, motor `ops.mjs` com **57/57 testes passando**). Tarefas de base concluídas (`T-0001` a `T-0005`).
@@ -10,6 +10,8 @@ Infraestrutura implementada e validada (`OPERACAO/RELATORIO_VALIDACAO_FINAL.md`,
   - **`T-0007`** (`CONCLUIDO` — v2 aprovada pelo `Verificador de Realidade`) → `01_PESQUISA/VOZ_DO_CONSUMIDOR.md`.
   - **`T-0008`** (`CONCLUIDO` — aprovada pelo `Revisor de Código`) → `04_PRODUCAO/BASE_TECNICA.md`.
   - **`T-0009`** (`CONCLUIDO` — aprovada pelo `Arquiteto de Backend`) → `04_PRODUCAO/AUDITORIA_SEGURANCA.md`.
+  - **`T-0011`** (`CONCLUIDO` — rodada 2 aprovada pelo `Engenheiro de Segurança`) → `04_PRODUCAO/E2EE_SINCRONIZACAO.md` · criptografia de ponta a ponta na branch `e2ee-sync` de `C:\Users\User\Documents\VALORUM\valorum-app` (HEAD `6a1d695`, 66/66 testes). **Lançamento bloqueado** até R1–R4.
+  - **`T-0013`** (`PENDENTE`) → ajustes menores N1–N4 da criptografia.
   - **`T-0010`** (`AGUARDANDO_APROVACAO` — tecnicamente **APROVADA** pelo `Gerente de Produto`, recomendação **`AJUSTAR`**, pedido **`A-0002`**) → `02_VALIDACAO/VALIDACAO.md`.
 - **Rotina diária `2026-12-19` concluída:**
   - `RELATORIOS/PESQUISA_DIARIA/2026-12-19.md` (Top 3: `O-001` Valorum ativo, `O-002` Notion Concursos backlog, `O-003` Kit MEI backlog).
@@ -26,7 +28,7 @@ Infraestrutura implementada e validada (`OPERACAO/RELATORIO_VALIDACAO_FINAL.md`,
 ## Aguardando o humano
 - **`A-0002` (PORTÃO F02 → F03 — `PRODUTO_001_valorum`):** no seu terminal, rode:
   - `node OPERACAO/ops.mjs aprovar A-0002` (ou `reprovar A-0002 --nota "..."`)
-- **Decisão `SEC-01` (crítica para copy/LGPD):** implementar E2EE real na sincronização (`src/offline/sync.ts`) **ou** remover a promessa `"nem nós vemos seus números"`.
+- **Criptografia (D-009 implementada, T-0011) — decisões antes de lançar:** R1 separar senha de login e chave de cifragem (ou aceitar a limitação documentada); R2 política de senha mínima (hoje 6–8 caracteres); R3 autorizar um projeto Supabase de testes (staging) para validar a gravação do keyring; R4 trocar web e app ao mesmo tempo e bloquear versões antigas.
 - **Checklist do Supabase (`AUDITORIA_SEGURANCA.md` §3):** verificar tabelas legadas (`months`, `checklist_state`, `biz_months`, `biz_kpis`), RLS de `valorum_*` e `valorum_access_requests`, RPCs (`valorum_activate`, `valorum_decide_request`) e Edge Functions (`valorum-invitations`, `valorum-recovery`, `valorum-b3`).
 - **`A-0001`:** pedido de teste do protocolo de aprovação (aprovar/reprovar no terminal).
 - **Decisão jurídica (`H-003`):** termo inicial dos 7 dias de arrependimento (art. 49 CDC) + conferência manual do CONAR.

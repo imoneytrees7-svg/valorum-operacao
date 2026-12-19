@@ -71,3 +71,12 @@
 {"em":"2026-12-19T20:54:24Z","tipo":"tarefa_estado","id":"T-0011","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
 {"em":"2026-12-19T20:58:52Z","tipo":"tarefa_estado","id":"T-0011","de":"EM_REVISAO","para":"REPROVADO","por":"Engenheiro de Segurança"}
 {"em":"2026-12-19T20:58:52Z","tipo":"tarefa_estado","id":"T-0011","de":"REPROVADO","para":"EM_EXECUCAO","por":"diretoria"}
+{"em":"2026-12-19T21:31:18Z","tipo":"tarefa_criada","id":"T-0012","produto":"OPERACAO","fase":"—","responsavel":"Pesquisador de Tendências"}
+{"em":"2026-12-19T21:31:21Z","tipo":"tarefa_estado","id":"T-0012","de":"PENDENTE","para":"EM_EXECUCAO","por":"diretoria"}
+{"em":"2026-12-19T21:40:31Z","tipo":"tarefa_estado","id":"T-0011","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
+{"em":"2026-12-19T21:40:31Z","tipo":"tarefa_estado","id":"T-0012","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
+{"em":"2026-12-19T21:42:42Z","tipo":"tarefa_estado","id":"T-0012","de":"EM_REVISAO","para":"REPROVADO","por":"Verificador de Realidade"}
+{"em":"2026-12-19T21:42:42Z","tipo":"tarefa_estado","id":"T-0012","de":"REPROVADO","para":"EM_EXECUCAO","por":"diretoria"}
+{"em":"2026-12-19T21:55:15Z","tipo":"tarefa_estado","id":"T-0011","de":"EM_REVISAO","para":"APROVADO","por":"Engenheiro de Segurança"}
+{"em":"2026-12-19T21:55:15Z","tipo":"tarefa_estado","id":"T-0011","de":"APROVADO","para":"CONCLUIDO","por":"diretoria"}
+{"em":"2026-12-19T21:55:54Z","tipo":"tarefa_criada","id":"T-0013","produto":"PRODUTO_001_valorum","fase":"—","responsavel":"Desenvolvedor Frontend"}

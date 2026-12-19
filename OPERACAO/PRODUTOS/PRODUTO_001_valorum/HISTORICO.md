@@ -44,3 +44,9 @@
 - 2026-12-19T20:54:24Z — Tarefa T-0011: EM_EXECUCAO → EM_REVISAO
 - 2026-12-19T20:58:52Z — Tarefa T-0011: EM_REVISAO → REPROVADO
 - 2026-12-19T20:58:52Z — Tarefa T-0011: REPROVADO → EM_EXECUCAO
+- 2026-12-19T21:40:31Z — Tarefa T-0011: EM_EXECUCAO → EM_REVISAO
+- 2026-12-19T21:55:15Z — Tarefa T-0011: EM_REVISAO → APROVADO
+- 2026-12-19T21:55:15Z — Tarefa T-0011: APROVADO → CONCLUIDO
+- 2026-12-19T21:55:54Z — Tarefa T-0013 criada: E2EE: ajustes menores N1-N4 da revisão de segurança (Desenvolvedor Frontend)
+
+- 2026-12-19 · Diretoria · T-0011 CONCLUÍDA: criptografia de ponta a ponta na branch e2ee-sync (HEAD 6a1d695, 66/66 testes), aprovada pelo Engenheiro de Segurança na rodada 2. Lançamento bloqueado até decisões humanas R1–R4. Ajustes menores N1–N4 viraram T-0013.

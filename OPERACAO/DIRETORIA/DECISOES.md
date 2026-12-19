@@ -46,3 +46,9 @@
 - **Desenho (Diretoria):** chave de dados aleatória por usuário (AES-256-GCM); chave guardada no `user_metadata` do Supabase Auth somente cifrada (pela senha via PBKDF2 600 mil iterações e por um código de recuperação); cada documento cifrado com AAD ligada a usuário/tipo/mês; leitura de registros antigos em texto claro e regravação cifrada.
 - **Consequência aceita:** quem perder a senha **e** o código de recuperação perde os dados da nuvem; nem a Valorum consegue recuperar. Precisa ser dito claramente ao cliente.
 - **Bloqueio de lançamento:** a versão web em produção (25/10) e o app mobile 1.3.0 não leem dados cifrados; a ativação exige substituir as duas versões ao mesmo tempo.
+## D-010 — Novo produto como foco; Valorum em trilha separada
+- **Data:** 2026-12-19 · **Status:** APROVADA (direção) · **Decidido por:** humano (no chat: "Quero que faça com um novo produto, a Valorum vamos fazer a parte. Quero que visite a biblioteca de anúncios e veja quais são os produtos de low ticket que estão performando e me traga")
+- **Escolha:** a operação passa a buscar um novo produto digital low ticket, com base no que está rodando na biblioteca de anúncios. O Valorum (`PRODUTO_001_valorum`) segue à parte: `T-0011` (criptografia) termina a rodada em curso; `A-0002` continua parado aguardando o humano.
+- **Autorizado agora:** pesquisa e análise (sem gasto, sem anúncio, sem conta nova).
+- **Ainda exige aprovação humana:** abrir o novo produto (`novo-produto`). Como o Valorum ainda está ativo, a regra WIP = 1 exige `--permitir-paralelo <A-xxxx>` ou pausar o Valorum formalmente — decisão a apresentar junto com o ranking.
+- **Consulta à biblioteca de anúncios:** é pesquisa de mercado (Departamento de Pesquisa), não trabalho de tráfego pago; os agentes de paid-media seguem em stand-by.
