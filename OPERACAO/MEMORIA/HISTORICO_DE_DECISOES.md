@@ -5,3 +5,5 @@
 > Formato: data · ID · decisão · motivo · quem decidiu · substitui (ID ou —)
 
 - 2026-12-19 · H-001 · Padronizar formato de moeda, percentuais e datas (padrão P-001) · consistência entre departamentos e leitura pelo público brasileiro · Diretoria · —
+- 2026-12-19 · H-002 · Errata de um dígito aplicada pela Diretoria em MODELO_UNIT_ECONOMICS.md v2 ("14 a 44" → "13 a 44", Tabela C) após aprovação de T-0005, sem nova rodada · o revisor apontou como IMPORTANTE não bloqueante e a Diretoria conferiu na tabela (mínimo = 13); abrir rodada completa para um dígito não se justifica · Diretoria · —
+- 2026-12-19 · H-003 · Pendência IMPORTANTE de T-0004 (termo inicial dos 7 dias do art. 49 do CDC para conteúdo digital: compra ou acesso) não vira nova tarefa: é questão jurídica com discussão e fica para decisão humana / avaliação profissional · Diretoria · —

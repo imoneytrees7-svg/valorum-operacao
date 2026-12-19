@@ -1,6 +1,6 @@
 # Painel da operação
 
-> Gerado automaticamente por `node OPERACAO/ops.mjs painel` em 2026-12-19T16:42:29Z. **Não editar à mão.**
+> Gerado automaticamente por `node OPERACAO/ops.mjs painel` em 2026-12-19T16:49:43Z. **Não editar à mão.**
 > N/D = sem dado real disponível. Fontes: GESTAO/TAREFAS, GESTAO/LOG.jsonl, GESTAO/FINANCEIRO/LANCAMENTOS.csv, PRODUTOS/*/10_RESULTADOS/metricas.json.
 
 ## Indicadores
@@ -10,7 +10,7 @@
 | Produtos em desenvolvimento | 0 |
 | Produtos validados (F02 concluída) | 0 |
 | Produtos publicados | 0 |
-| Taxa de aprovação de qualidade (aprovações ÷ todas as revisões) | 60,0% |
+| Taxa de aprovação de qualidade (aprovações ÷ todas as revisões) | 71,4% |
 | Tempo médio de produção (dias) | N/D |
 | Custo de produção | N/D |
 | Taxa de conversão | N/D |
@@ -32,13 +32,13 @@ _Nenhum produto._
 ## Tarefas por estado
 | Estado | Qtd |
 |---|---|
-| PENDENTE | 2 |
+| PENDENTE | 0 |
 | EM_EXECUCAO | 0 |
 | EM_REVISAO | 0 |
 | AGUARDANDO_APROVACAO | 0 |
 | APROVADO | 0 |
 | REPROVADO | 0 |
-| CONCLUIDO | 3 |
+| CONCLUIDO | 5 |
 
 ## Problemas e pendências
 - Nenhuma tarefa reprovada ou parada.

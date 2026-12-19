@@ -1,6 +1,6 @@
 # Guia de afirmações permitidas e proibidas para copy
-- Produto: OPERACAO · Fase: — · Tarefa: T-0002
-- Autor: Revisor de Conformidade BR · Data: 2026-12-19 · Versão: v1
+- Produto: OPERACAO · Fase: — · Tarefa: T-0002 (v1), T-0004 (v2)
+- Autor: Revisor de Conformidade BR · Data: 2026-12-19 · Versão: v2 (ver seção "Alterações da v2" no fim)
 
 > **Natureza deste documento:** guia operacional de risco para o Marketing. **Não é parecer jurídico.** Ele identifica riscos e indica quando escalar ao humano ou a um advogado (REGRAS_OPERACIONAIS §2).
 > **Escopo:** produtos digitais de baixo custo (e-books, planilhas, templates, minicursos, checklists) vendidos online no Brasil.
@@ -32,14 +32,14 @@ Se alguma resposta for "não" ou "não sei", **não publique**: reescreva ou esc
 | CDC | Art. 36 | Publicidade deve ser identificada como tal, fácil e imediatamente | idem | [DADO OBSERVADO] 19/12/2026 |
 | CDC | Art. 37, caput e §§1º a 3º | Proíbe publicidade enganosa (inteira ou parcialmente falsa, ou que induza em erro, inclusive por omissão) e abusiva (explora medo, superstição, discriminação etc.) | idem | [DADO OBSERVADO] 19/12/2026 |
 | CDC | Art. 38 | Ônus da prova da veracidade é de quem patrocina a publicidade | idem | [DADO OBSERVADO] 19/12/2026 |
-| CDC | Art. 49 | Direito de arrependimento: 7 dias da contratação ou recebimento, em compras fora do estabelecimento, com devolução imediata e corrigida | idem | [DADO OBSERVADO] 19/12/2026 |
+| CDC | Art. 49 | Direito de arrependimento: 7 dias "a contar de sua assinatura ou do ato de recebimento do produto ou serviço", em compras fora do estabelecimento, com devolução imediata e corrigida. **A aplicação a conteúdo digital de acesso imediato tem discussão jurídica** (ver seção 4-A) | idem | [DADO OBSERVADO] 19/12/2026 quanto à letra da lei; a aplicação a conteúdo digital é [HIPÓTESE] interpretativa |
 | CDC | Arts. 66, 67 e 69 | **Crimes**: afirmação falsa ou enganosa; publicidade que sabe ou deveria saber enganosa; não organizar os dados que dão base à publicidade | idem | [DADO OBSERVADO] 19/12/2026 |
 | Decreto 7.962/2013 (e-commerce) | Arts. 2º, 4º e 5º | Identificação do fornecedor (nome, CPF/CNPJ, endereços), características essenciais, preço com todas as despesas, condições e restrições da oferta, atendimento eletrônico, meios claros para o arrependimento | https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm | [DADO OBSERVADO] aberto em 19/12/2026 |
-| LGPD (Lei 13.709/2018) | Art. 6º, I e VI; art. 7º, I; art. 8º | Finalidade e transparência; consentimento como base legal; consentimento para finalidade determinada, revogável e com ônus da prova do controlador | https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm | [DADO OBSERVADO] aberto em 19/12/2026 |
-| Código Brasileiro de Autorregulamentação Publicitária (CONAR) | Arts. 1º, 23, 27, 28, 32 e Anexo Q (testemunhais) | Veracidade, honestidade, comprovação de alegações objetivas, identificação publicitária, publicidade comparativa e testemunhais | http://www.conar.org.br/codigo/codigo.php | **NÃO VERIFICADO**: o site devolveu HTTP 429 em 3 tentativas em 19/12/2026. Os números de artigo aqui são [HIPÓTESE] e precisam ser conferidos antes de serem citados em parecer |
+| LGPD (Lei 13.709/2018) | Art. 5º, XII; art. 6º, I e VI; art. 7º, I; art. 8º, caput e §§1º a 5º; art. 9º, §3º | Consentimento é manifestação livre, informada e inequívoca "para uma finalidade determinada" (5º XII); por escrito, em cláusula destacada (8º §1º); ônus da prova do controlador (8º §2º); "as autorizações genéricas para o tratamento de dados pessoais serão nulas" (8º §4º); revogável a qualquer momento, por procedimento gratuito e facilitado (8º §5º); se o tratamento for condição para o fornecimento, o titular deve ser informado com destaque (9º §3º) | https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm | [DADO OBSERVADO] aberto em 19/12/2026 (reaberto na T-0004 para os arts. 5º XII, 7º I, 8º e 9º §3º) |
+| Código Brasileiro de Autorregulamentação Publicitária (CONAR) | Arts. 1º, 23, 27, 28, 32 e Anexo Q (testemunhais) | Veracidade, honestidade, comprovação de alegações objetivas, identificação publicitária, publicidade comparativa e testemunhais | http://www.conar.org.br/codigo/codigo.php | **NÃO VERIFICADO**: o site devolveu HTTP 429 em 3 tentativas na T-0002 e em mais 2 na T-0004 (página do Código e PDF https://www.conar.org.br/pdf/codigo-conar-2021_6pv.pdf), todas em 19/12/2026. Os números de artigo aqui são [HIPÓTESE] e precisam ser conferidos antes de serem citados em parecer |
 | Meta: Padrões de Publicidade, Práticas Comerciais Proibidas | Página da política | Proíbe, entre outros, "deceptive pricing", "unauthorized endorsements" e "guaranteed investment returns" | https://transparency.meta.com/policies/ad-standards/deceptive-content/prohibited-commercial-practices/ | [DADO OBSERVADO] aberto em 19/12/2026, mas o texto veio **truncado** |
 | Meta: Saúde e Bem-estar | Página da política (versão de 22/07/2026) | Proíbe antes/depois lado a lado em perda de peso, promessas de prazo sem ressalva, alegação de cura e autopercepção negativa | https://transparency.meta.com/policies/ad-standards/restricted-goods-services/health-wellness/ | [DADO OBSERVADO] aberto em 19/12/2026 |
-| Meta: Atributos pessoais | Página da política | Proíbe anúncio que afirme ou sugira atributos pessoais, como saúde ou situação financeira | https://transparency.meta.com/policies/ad-standards/objectionable-content/privacy-violations-personal-attributes/ | [DADO OBSERVADO]: confirmado só pelo índice da página-mãe em 19/12/2026; a página própria não foi aberta |
+| Meta: Privacy Violations and Personal Attributes | Página da política (EN-US) | Anúncios não podem afirmar ou sugerir, direta ou indiretamente, atributos pessoais: raça, etnia, religião, crenças, idade, orientação sexual, identidade de gênero, deficiência, saúde física ou mental, situação financeira vulnerável, situação eleitoral, filiação sindical, antecedentes criminais e nome. Exemplos da própria página: proibido "Depression getting you down? Get help now."; permitido "Depression counseling". O uso de "você" é permitido quando não menciona um atributo | https://transparency.meta.com/policies/ad-standards/objectionable-content/privacy-violations-personal-attributes/ | [DADO OBSERVADO] página própria aberta em 19/12/2026 (T-0004). Ressalva: o histórico de alterações mostra uma entrada "Today" sem data e outra de 26/06/2024, e o texto mistura duas versões; reconferir a redação vigente antes de cada campanha |
 | Google Ads: Deturpação | Subseções "Declarações não confiáveis", "Práticas desonestas de preço", "Anúncios clickbait", "Ofertas indisponíveis", "Design enganoso do anúncio" | Proíbe promessas de resultados improváveis, preço que cria falsa impressão de custo, sensacionalismo e ofertas que não existem no destino. Infração grave, com risco de suspensão sem aviso prévio | https://support.google.com/adspolicy/answer/6020955?hl=pt-BR | [DADO OBSERVADO] aberto em 19/12/2026 |
 | Hotmart: Política Geral de Uso Responsável (versão de 20/03/2026) | Itens 3.3 a 3.8, 4.4, 4.11, 4.19, 4.20 e 5.1 | Proíbe "lucros garantidos" ou ganho rápido sem esforço, ostentação para induzir a erro, informação sabidamente falsa, promessa de cura ou resultado garantido, depoimento simulado por tecnologia e página sem dados de contato. Permite restringir produtos com alto índice de reembolso | https://hotmart.com/pt-br/legal/politicas-de-uso | [DADO OBSERVADO] aberto em 19/12/2026 |
 | Kiwify, TikTok Ads | Políticas de anúncio e uso | N/D | N/D | **Não consultado** nesta tarefa |
@@ -59,9 +59,9 @@ Se alguma resposta for "não" ou "não sei", **não publique**: reescreva ou esc
 | G | Superlativo absoluto ou comparação sem prova | "O melhor", "o único", "mais completo que X" | CDC 37, 38; CONAR (comparativa) [HIPÓTESE quanto ao artigo] |
 | H | Conteúdo ou funcionalidade inexistente | Mockup ou bônus que não existe | REGRAS §1; CDC 30, 35, 37; Google (ofertas indisponíveis) |
 | I | Exploração de medo, vergonha ou insegurança | Publicidade abusiva e autopercepção negativa | CDC 37 §2º; Meta Saúde; Meta Atributos pessoais |
-| J | Restrição ao arrependimento | "Sem reembolso", "produto digital não tem devolução" | CDC 49; Dec. 7.962 art. 5º |
+| J | Restrição ao arrependimento | "Sem reembolso", "produto digital não tem devolução". A aplicação do art. 49 a conteúdo digital de acesso imediato tem discussão jurídica (seção 4-A); a operação adota a prática conservadora de sempre oferecer os 7 dias, e qualquer exceção é decisão humana | CDC 49 ([HIPÓTESE] interpretativa para conteúdo digital); Dec. 7.962 art. 5º |
 | K | Publicidade disfarçada | Anúncio que se apresenta como notícia, notificação ou conteúdo neutro | CDC 36; Google (design enganoso); CONAR (identificação) [HIPÓTESE quanto ao artigo] |
-| L | Coleta de dados sem finalidade ou consentimento | Lista de e-mail ou WhatsApp sem opt-in | LGPD 6º, 7º I, 8º |
+| L | Coleta de dados sem finalidade ou consentimento | Lista de e-mail ou WhatsApp sem opt-in; consentimento genérico ou embutido em outra ação | LGPD 5º XII, 6º, 7º I, 8º §§1º e 4º, 9º §3º |
 
 ---
 
@@ -92,14 +92,25 @@ Se alguma resposta for "não" ou "não sei", **não publique**: reescreva ou esc
 | 19 | H | "Inclui app exclusivo" (o app não existe) | Liste só o que existe no pacote de `04_PRODUCAO/`: "Inclui: PDF ({nº} págs.) + planilha .xlsx compatível com Google Sheets." | REGRAS §1; CDC 30, 35 |
 | 20 | I | "Você está falhando com sua família se não organizar suas finanças." | "Uma forma simples de visualizar para onde vai o seu dinheiro." | CDC 37 §2º; Meta Atributos pessoais |
 | 21 | I | "Cansado de ser gordo?" / "Você está endividado?" | "Quer organizar suas refeições da semana?" / "Quer organizar seu orçamento?" (sem afirmar atributo pessoal do leitor) | Meta Saúde e Atributos pessoais; CDC 37 §2º |
-| 22 | J | "Produto digital: não fazemos reembolso." | "Você tem 7 dias, a contar da compra, para pedir o reembolso integral pelo {canal}." | CDC 49; Dec. 7.962 art. 5º |
+| 22 | J | "Produto digital: não fazemos reembolso." | "Você tem 7 dias, a contar da compra ou do acesso ao produto, para pedir o reembolso integral pelo {canal}." (prática conservadora; ver seção 4-A) | CDC 49 ([HIPÓTESE] interpretativa para conteúdo digital); Dec. 7.962 art. 5º |
 | 23 | J | "Garantia incondicional de 30 dias!" (sem processo para cumprir) | Prometa só o prazo que a plataforma e a operação conseguem honrar, e no mínimo 7 dias. Prazo maior vincula (CDC 30) → registrar a decisão | CDC 30, 49 |
 | 24 | K | Anúncio no formato de "notícia urgente" ou de notificação do sistema | Criativo identificado como anúncio, com a marca e o produto visíveis | CDC 36; Google (design enganoso) |
-| 25 | L | "Baixe grátis" (o e-mail é usado depois para vender, sem avisar) | "Receba o material gratuito por e-mail. Ao se inscrever, você aceita receber nossos e-mails de conteúdo e ofertas e pode cancelar a qualquer momento. [Política de privacidade]" | LGPD 6º I e VI, 7º I, 8º |
+| 25 | L | "Baixe grátis" (o e-mail é usado depois para vender, sem avisar), ou aceite embutido: "Ao se inscrever, você aceita receber nossos e-mails de conteúdo e ofertas" | Texto do formulário: "Informe seu e-mail para receber o {material} gratuito." Abaixo, caixa **desmarcada por padrão** e **não obrigatória** para receber o material: "[ ] Quero receber também e-mails de conteúdo e ofertas de {marca}. Posso cancelar a qualquer momento pelo link em cada e-mail." + link para a [Política de privacidade]. Quem não marcar recebe o material e não entra na lista de ofertas. Guardar registro do aceite (data, hora, texto exibido). WhatsApp exige caixa própria, separada da de e-mail | LGPD 5º XII; 8º §§1º, 2º, 4º e 5º; 9º §3º |
 | 26 | — | "Método aprovado por especialistas." (sem especialista identificado) | Nomeie o autor e a qualificação verificável: "Escrito por {nome}, {qualificação comprovável}." Se não houver, **omita** | CDC 37, 38; Google (declarações enganosas) |
 | 27 | — | "Grátis" (com cobrança recorrente posterior) | "7 dias grátis; depois, R$ {x}/mês, com cancelamento a qualquer momento pelo {canal}." → **escalar** qualquer assinatura | CDC 31, 37 §3º; Google (preço); Dec. 7.962 art. 2º |
 
 Total: **27 pares**.
+
+---
+
+## 4-A. Tema com discussão jurídica: arrependimento (CDC art. 49) em conteúdo digital
+
+> **Status: [HIPÓTESE] interpretativa, encaminhada à avaliação humana.** Esta seção não resolve a questão e não é parecer jurídico.
+
+- **O que a lei diz** [DADO OBSERVADO, planalto.gov.br, 19/12/2026]: o art. 49 dá 7 dias para desistir em contratação fora do estabelecimento comercial, contados da assinatura ou do recebimento do produto ou serviço, com devolução imediata e corrigida dos valores pagos. O texto não faz exceção expressa para conteúdo digital.
+- **Onde está a discussão** [HIPÓTESE, sem fonte aberta nesta tarefa]: há quem defenda que o conteúdo digital acessado ou baixado na hora não pode ser "devolvido" e que o reembolso integral permitiria uso indevido; há quem defenda que a lei não excepciona e que o direito vale integralmente. Esta tarefa **não abriu doutrina nem jurisprudência**, por isso nenhuma das posições é apresentada como dominante.
+- **Prática adotada pela operação, até decisão humana:** a posição mais protetiva ao consumidor. Sempre oferecer 7 dias, contados da compra ou do acesso, com canal claro para o pedido (Dec. 7.962 art. 5º). Não usar na copy frases como "produto digital não tem devolução" (categoria J).
+- **Encaminhamento:** qualquer proposta de limitar, condicionar ou excluir o arrependimento em produto digital (por exemplo, "sem reembolso após o download") é decisão com consequência jurídica relevante (REGRAS §2 e §4) e deve ir ao humano, com recomendação de consulta a advogado. Ver item 11 da seção 6.
 
 ---
 
@@ -112,7 +123,7 @@ Total: **27 pares**.
 - [ ] Não há contador, escassez, "de/por" ou bônus com valor sem lastro real
 - [ ] Não há depoimento, nota ou número de alunos sem prova arquivada
 - [ ] Não há imagem de ostentação nem mockup que mostre algo que não é entregue
-- [ ] Os formulários informam a finalidade e têm opt-in com link para a política de privacidade
+- [ ] Os formulários informam a finalidade e têm opt-in com link para a política de privacidade; o aceite de e-mails de oferta é uma caixa separada, desmarcada e não obrigatória para receber o material (par 25)
 - [ ] A política da plataforma de anúncio e de checkout pretendida foi conferida na data
 
 ---
@@ -131,14 +142,18 @@ Nestes casos, **interrompa** e registre o pedido de decisão humana (REGRAS §2 
 8. **Público infantil ou adolescente**, ou produto voltado a menores.
 9. **Coleta de dados sensíveis** (saúde, religião, origem racial etc.) ou compartilhamento de leads com parceiros (LGPD).
 10. **Qualquer citação dos artigos do Código CONAR** neste guia antes da conferência na fonte oficial.
+11. **Qualquer limitação, condição ou exclusão do direito de arrependimento** em produto digital (seção 4-A). Tema com discussão jurídica: decisão humana, com recomendação de advogado.
+12. **Qualquer modelo de consentimento diferente do par 25** (aceite embutido, caixa pré-marcada, consentimento como condição para receber o material, uso dos leads para outra finalidade).
 
 ---
 
 ## 7. Limitações
 
 - **Não é parecer jurídico.** É um guia de identificação de risco. A decisão final, em caso de dúvida, é humana e, quando necessário, de um advogado.
-- **CONAR não verificado:** o site `conar.org.br` devolveu HTTP 429 (Too Many Requests) em todas as tentativas em 19/12/2026, tanto na página do Código quanto no PDF. As referências ao Código CONAR (arts. 1º, 23, 27, 28, 32 e Anexo Q) são **[HIPÓTESE]** baseadas em conhecimento prévio e devem ser conferidas antes do uso.
-- **Meta, Práticas Comerciais Proibidas:** a página abriu com texto truncado. Não foi possível confirmar, na fonte, a redação sobre "enriquecimento rápido" ou "resultados irreais". A página "Atributos pessoais" foi identificada só pelo índice.
+- **CONAR não verificado:** o site `conar.org.br` devolveu HTTP 429 (Too Many Requests) em todas as tentativas em 19/12/2026 (3 na T-0002 e 2 na T-0004), tanto na página do Código quanto no PDF. As referências ao Código CONAR (arts. 1º, 23, 27, 28, 32 e Anexo Q) são **[HIPÓTESE]** baseadas em conhecimento prévio e devem ser conferidas por um humano no navegador antes do uso.
+- **Meta, Práticas Comerciais Proibidas:** a página abriu com texto truncado. Não foi possível confirmar, na fonte, a redação sobre "enriquecimento rápido" ou "resultados irreais".
+- **Meta, Atributos pessoais:** página própria aberta na T-0004, mas o histórico de alterações é ambíguo (entrada "Today" sem data). A redação vigente deve ser reconferida.
+- **Arrependimento em conteúdo digital:** doutrina e jurisprudência não foram consultadas; a seção 4-A registra o tema como [HIPÓTESE] interpretativa.
 - **Não consultadas:** políticas da Kiwify e do TikTok Ads, a página da central de ajuda da Hotmart sobre reprovação de produtos (só o título carregou), normas setoriais (ANVISA, CVM, BACEN) e jurisprudência.
 - As políticas das plataformas mudam com frequência. Os textos foram consultados em 19/12/2026 e devem ser reconferidos a cada campanha.
 - Os pares "evitar → usar" são exemplos genéricos e não foram aplicados a um produto real da operação.
@@ -150,3 +165,19 @@ Nestes casos, **interrompa** e registre o pedido de decisão humana (REGRAS §2 
 3. Consultar as políticas da Kiwify e do TikTok Ads e as regras de anúncio da Meta sobre oportunidades de renda, e adicionar ao quadro da seção 2.
 4. Criar o template `OPERACAO/TEMPLATES/MAPA_DE_AFIRMACOES.md` (não existe hoje), para que cada afirmação da copy tenha fonte, data e evidência.
 5. Após aprovação, propor o registro deste guia como padrão em `MEMORIA/PADROES_APROVADOS.md`, com referência ao parecer.
+6. **Humano:** decidir sobre o tema da seção 4-A (arrependimento em conteúdo digital), com consulta a advogado se desejar alguma prática diferente da conservadora.
+
+---
+
+## Alterações da v2 (T-0004, 19/12/2026)
+
+Resolve as 3 pendências IMPORTANTES e a SUGESTÃO 1 do parecer de T-0002.
+
+| # | Pendência | O que mudou | Onde |
+|---|---|---|---|
+| 1 | IMPORTANTE 1: Meta "Atributos pessoais" sem página aberta | Página própria aberta em 19/12/2026; regra descrita com a lista de atributos e exemplos da página; ressalva sobre o histórico ambíguo | Seção 2 (linha Meta), seção 7 |
+| 2 | IMPORTANTE 2: par 25 com aceite embutido | Par 25 refeito: caixa separada, desmarcada e não obrigatória para ofertas, distinta do envio do material; base legal ampliada (LGPD 5º XII, 8º §§1º, 2º, 4º e 5º, 9º §3º), conferida no planalto.gov.br | Seção 2 (linha LGPD), categoria L, par 25, seção 5, seção 6 item 12 |
+| 3 | IMPORTANTE 3: art. 49 tratado como pacífico | Nova seção 4-A, com o tema como [HIPÓTESE] interpretativa e encaminhamento ao humano; categoria J e par 22 ajustados ("a contar da compra ou do acesso") | Seção 2 (linha art. 49), categoria J, par 22, seção 4-A, seção 6 item 11, seção 8 item 6 |
+| 4 | SUGESTÃO 1: conferir CONAR | Mais 2 tentativas (página e PDF), ambas com HTTP 429; artigos continuam [HIPÓTESE] | Seção 2 (linha CONAR), seção 7 |
+
+Não tratadas nesta versão: SUGESTÃO 2 (template MAPA_DE_AFIRMACOES) e SUGESTÃO 3 (ECA), fora dos critérios de T-0004.

@@ -8,5 +8,9 @@
 - 19/12/2026 · T-0002 · Contagem automática por padrão de texto (linhas com "→") deu 6; o revisor contou 27 pares em tabela. · Evidência: parecer de T-0002 · [RESULTADO COMPROVADO]
   → A Diretoria não deve tirar conclusões sobre um entregável por heurística de texto; abrir o arquivo ou delegar a contagem ao revisor.
 - 19/12/2026 · T-0002 · O site do CONAR recusou acesso automatizado (HTTP 429). · [DADO OBSERVADO]
-  → Referências ao Código CONAR exigem conferência humana ou nova tentativa; manter como [HIPÓTESE] até lá.
+  → Referências ao Código CONAR exigem conferência humana ou nova tentativa; manter como [HIPÓTESE] até lá. **Reconfirmado em T-0004** (mais 2 tentativas, HTTP 429): o acesso automatizado ao CONAR não é viável; conferência deve ser humana.
+- 19/12/2026 · T-0004 · O executor corrigiu o rótulo de um critério escrito pela Diretoria (LGPD art. 8º §4º = finalidade determinada; destaque do consentimento = art. 8º §1º e art. 9º §3º), e o revisor confirmou na lei. · Evidência: pareceres de T-0004 · [RESULTADO COMPROVADO]
+  → Ao escrever critérios jurídicos, a Diretoria descreve o objetivo ("consentimento específico e destacado") e deixa a citação exata para o agente conferir na fonte.
+- 19/12/2026 · T-0005 · Recalcular por script com tipo decimal e arredondar só na exibição encontrou 2 erros de centavo que passaram despercebidos na v1 (R$ 14,83→14,82; R$ 1,36→1,37). · [RESULTADO COMPROVADO]
+  → Padrão para qualquer entregável numérico: cálculo por script, sem arredondamento intermediário, e revisor recalcula de forma independente.
 - 19/12/2026 · Plataformas · Taxas confirmadas em páginas oficiais: Ticto e Lastlink 6,99% + R$ 2,49; Kiwify 8,99% + R$ 2,49; Hotmart 9,9% + R$ 2,49 (todas sem mensalidade). · Fonte: OPERACAO/DEPARTAMENTOS/COMERCIAL/PLATAFORMAS_DE_CHECKOUT.md · [DADO OBSERVADO] — reconferir antes de usar (taxas mudam).
