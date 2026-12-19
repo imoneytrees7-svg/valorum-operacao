@@ -1,0 +1,58 @@
+# Diagnóstico — Valorum (www.valorumdash.com.br)
+- Produto: (pré-produto, candidato a PRODUTO_001) · Autor: Diretoria · Data: 2026-12-19 · Versão: v1
+
+> Fontes: arquivo `valorum-main.zip` enviado pelo humano (lido integralmente) e o site em produção (HTML + bundle `assets/index-CKHwEiBq.js`, lidos em 19/12/2026). Nenhum teste de segurança ou chamada à API de produção foi feito.
+
+## 1. O que existe
+| | Zip enviado | Site no ar |
+|---|---|---|
+| Tecnologia | 1 `index.html` estático (protótipo navegável) | React + Vite, Supabase |
+| Login | Falso (qualquer e-mail + 6 caracteres; códigos de demonstração) | Real: cadastro, senha, login social, e-mail confirmado |
+| Acesso | — | Por **convite / aprovação manual** do admin (`valorum_access_requests`, RPC `valorum_decide_request`, `valorum_activate`, papéis user/admin) |
+| Dados financeiros | Fixos no código (`SEED`), edições perdidas ao recarregar | **Locais no navegador** (IndexedDB) **criptografados** (AES-GCM + PBKDF2), com exportar/importar backup e histórico de alterações |
+| Telas | Visão geral, Meses, Patrimônio, Cartões, Auditoria | Mesmas + Admin |
+| Página de vendas, preços, termos, privacidade | Não | **Não** — o site abre direto no login |
+| Cobrança / assinatura | Não | **Não** |
+
+**[DADO OBSERVADO]** O zip é uma versão antiga (protótipo). **Para qualquer alteração é preciso o código-fonte da versão React em produção.**
+
+## 2. Pontos fortes
+- Visual premium e diferenciado (identidade Valorum, microinterações) — atende "quem prefere algo visual a planilha".
+- Privacidade forte: dados ficam no aparelho e cifrados → custo de servidor quase zero por usuário e argumento de venda real ("nem nós vemos seus números").
+- Autenticação e painel de admin já funcionando.
+
+## 3. O que falta para vender assinatura
+| # | Lacuna | Por que importa | Departamento |
+|---|---|---|---|
+| 1 | Código-fonte da versão em produção | Sem ele nada pode ser alterado | Humano |
+| 2 | Cobrança recorrente + liberação automática | Hoje o acesso depende de aprovação manual; assinatura exige: pagou → libera; não renovou → bloqueia (com carência) | Tecnologia + Comercial |
+| 3 | Tabela de assinaturas e webhook | Registrar plano, status, fim do período; receber eventos do gateway (Supabase Edge Function) | Tecnologia |
+| 4 | Página de vendas com preço | Visitante hoje não sabe o que é nem quanto custa | Marketing + Design |
+| 5 | Termos de uso, política de privacidade, cancelamento fácil | LGPD (coleta e-mail), CDC/Decreto 7.962 (informação clara, cancelamento pelo mesmo canal), direito de arrependimento | Qualidade |
+| 6 | Risco de perda de dados | Dados só no navegador: trocar de celular ou limpar o navegador apaga tudo, e backup manual com PIN é técnico demais para quem tem dificuldade com planilha | Produto + Tecnologia |
+| 7 | Entrada de dados simples | O modelo "Meses" (previsto × real) lembra planilha; o público-alvo precisa de lançamento rápido, categorias prontas, uso no celular | Produto + Design |
+| 8 | Teste grátis / onboarding | Reduz barreira para assinatura de baixo custo | Comercial + Produto |
+| 9 | Métricas | Sem rastreamento de cadastro → teste → pagamento → cancelamento não há como medir conversão e churn | Dados |
+| 10 | Revisão de segurança | Conferir RLS das tabelas e permissões das RPCs (a chave anon do Supabase é pública por natureza); conferir se há resquícios de demonstração em produção (o bundle contém o texto "123456") | Tecnologia (Engenheiro de Segurança) |
+
+## 4. Caminho proposto (pelo ciclo da operação)
+**Etapa 0 — sem custo, pode começar já**
+- F01/F02: pesquisa de concorrentes (apps de controle financeiro no Brasil), preços de assinatura, dores do público "não sei usar planilha", disposição a pagar.
+- Auditoria técnica e de segurança do código-fonte (quando recebido).
+
+**Etapa 1 — assinatura funcionando** (exige aprovações: conta no gateway, termos)
+- Escolher gateway de assinatura (comparar taxas de cobrança recorrente por cartão e Pix — pesquisa nova; o mapa atual cobre vendas avulsas).
+- Tabela `valorum_subscriptions`, webhook, teste grátis, carência, cancelamento pelo próprio app; substituir aprovação manual por liberação automática (manter admin).
+- Página de vendas, termos, privacidade, e-mails transacionais.
+- Teste completo em sandbox.
+
+**Etapa 2 — produto para quem não gosta de planilha**
+- Lançamento rápido em 2 toques, categorias prontas, app instalável (PWA).
+- Backup automático em nuvem **criptografado no aparelho** (mantém a promessa de privacidade e resolve a troca de celular).
+
+**Etapa 3 — lançamento (aprovação humana) e otimização (F09–F10).**
+
+## 5. Decisões do humano
+1. Enviar o código-fonte da versão React em produção (caminho no computador ou repositório).
+2. Autorizar abrir `PRODUTO_001_valorum` e executar a Etapa 0.
+3. Mais adiante: gateway, preço, e se os dados continuam só no aparelho ou ganham backup em nuvem.
