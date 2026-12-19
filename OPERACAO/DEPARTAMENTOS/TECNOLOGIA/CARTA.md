@@ -9,6 +9,10 @@
 | Desenvolvedor Frontend | líder — página de vendas, páginas de obrigado, rastreamento básico |
 | Engenheiro de Integração PIX | pagamentos e conciliação no Brasil |
 | Testador de APIs | testa integrações, webhooks e entrega automática |
+| Engenheiro de Onboarding de Codebase | diagnóstico, versionamento e mapa de arquitetura (produtos de software/SaaS) |
+| Revisor de Código | revisão técnica de código e qualidade de implementação |
+| Engenheiro de Segurança | auditoria de autenticação, criptografia, RLS e segurança |
+| Arquiteto de Backend | revisão de arquitetura, isolamento de contas e integrações |
 
 ## Entradas necessárias
 - COPY_PAGINA_DE_VENDAS.md, KIT_DE_IDENTIDADE.md, OFERTA.md

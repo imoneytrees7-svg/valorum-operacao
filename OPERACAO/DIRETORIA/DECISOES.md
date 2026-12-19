@@ -29,3 +29,12 @@
 ## D-006 — Versionamento com Git local
 - **Data:** 2026-12-19 · **Status:** APROVADA · **Decidido por:** humano
 - Git 2.56 instalado via winget; repositório local sem remoto. Identidade local do git: "Operacao IA" <operacao@localhost>.
+
+## D-007 — Módulo complementar: rotina diária, WIP = 1 e ciclo pós-1ª-venda
+- **Data:** 2026-12-19 · **Status:** APROVADA · **Decidido por:** humano (módulo complementar)
+- Incorpora, sem alterar agentes/arquitetura existente: pesquisa diária (07:00, `America/Sao_Paulo`, ranking Top 3), revisão diária de melhoria contínua por departamento, trava técnica de **1 produto comercial ativo por vez** (`EM_ANDAMENTO`, exceção só com aprovação humana) e ciclo obrigatório de 7 passos após a 1ª venda real (pagamento aprovado). Documentado em `PROCESSOS/ROTINA_DIARIA.md`.
+
+## D-008 — Agendamento automático da pesquisa diária às 07:00
+- **Data:** 2026-12-19 · **Status:** PROPOSTA · **Decidido por:** aguardando humano
+- **Diagnóstico:** `claude` CLI não está instalado/no PATH; Windows Task Scheduler e fuso `E. South America Standard Time` (`-03:00`) estão disponíveis.
+- **Opções:** (A) Task Scheduler rodando `ops.mjs rotina preparar pesquisa` (gratuito, prepara o ciclo sem IA); (B) automação agendada no Antigravity (`/automation`); (C) instalar `claude` CLI para execução não interativa (envolve consumo diário de tokens e aprovação humana).

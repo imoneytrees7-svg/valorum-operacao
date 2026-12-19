@@ -71,3 +71,10 @@ Você é o revisor designado da tarefa OPERACAO/GESTAO/TAREFAS/<T-id>.md.
 
 ## Ao concluir um produto/projeto
 1. Consolidar resultados (F10). 2. Acertos e falhas. 3. `MEMORIA/APRENDIZADOS.md`. 4. Atualizar processos (propor, se for regra central). 5. Sugerir melhorias. 6. Oportunidades relacionadas em `DEPARTAMENTOS/PESQUISA/OPORTUNIDADES.md`. 7. Nada é apagado.
+
+## Rotina diária, priorização (WIP = 1) e primeira venda
+Ver `PROCESSOS/ROTINA_DIARIA.md`:
+- Apenas **1 produto comercial ativo (`EM_ANDAMENTO`)** por vez (`ops.mjs novo-produto` bloqueia o segundo sem aprovação humana).
+- Pesquisa diária às 07:00 (`America/Sao_Paulo`) com ranking Top 3 em `RELATORIOS/PESQUISA_DIARIA/`.
+- Revisão diária de melhoria contínua em `RELATORIOS/DIARIO/`.
+- Ciclo obrigatório de 7 passos após a **1ª venda real (pagamento aprovado)** (`ops.mjs ciclo-venda verificar <PRODUTO>`).

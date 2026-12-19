@@ -1,21 +1,35 @@
 # Estado atual
 
-**Atualizado em:** 2026-12-19 · **Por:** Diretoria
+**Atualizado em:** 2026-12-19 · **Por:** Diretoria (fechamento de F01 e entrega de F02 para portão humano)
 
 ## Situação
-Infraestrutura implementada e validada (relatório: `OPERACAO/RELATORIO_VALIDACAO_FINAL.md`). Todas as tarefas de base concluídas (T-0001 a T-0005). Nenhum produto iniciado. Nenhuma tarefa aberta.
+Infraestrutura implementada e validada (`OPERACAO/RELATORIO_VALIDACAO_FINAL.md`, motor `ops.mjs` com **57/57 testes passando**). Tarefas de base concluídas (`T-0001` a `T-0005`).
+- **Módulo complementar integrado (`D-007`):** rotina diária (`PROCESSOS/ROTINA_DIARIA.md`), trava técnica **WIP = 1**, `rotina status|preparar` (idempotentes) e `ciclo-venda verificar`.
+- **Produto ativo (`WIP = 1`):** `PRODUTO_001_valorum` (*Valorum — assinatura de controle financeiro visual*) — **F01 CONCLUÍDA**, **F02 AGUARDANDO APROVAÇÃO HUMANA (`A-0002`)**.
+  - **`T-0006`** (`CONCLUIDO` — v2 aprovada pelo `Verificador de Realidade`) → `01_PESQUISA/RELATORIO_DE_OPORTUNIDADES.md`.
+  - **`T-0007`** (`CONCLUIDO` — v2 aprovada pelo `Verificador de Realidade`) → `01_PESQUISA/VOZ_DO_CONSUMIDOR.md`.
+  - **`T-0008`** (`CONCLUIDO` — aprovada pelo `Revisor de Código`) → `04_PRODUCAO/BASE_TECNICA.md`.
+  - **`T-0009`** (`CONCLUIDO` — aprovada pelo `Arquiteto de Backend`) → `04_PRODUCAO/AUDITORIA_SEGURANCA.md`.
+  - **`T-0010`** (`AGUARDANDO_APROVACAO` — tecnicamente **APROVADA** pelo `Gerente de Produto`, recomendação **`AJUSTAR`**, pedido **`A-0002`**) → `02_VALIDACAO/VALIDACAO.md`.
+- **Rotina diária `2026-12-19` concluída:**
+  - `RELATORIOS/PESQUISA_DIARIA/2026-12-19.md` (Top 3: `O-001` Valorum ativo, `O-002` Notion Concursos backlog, `O-003` Kit MEI backlog).
+  - `RELATORIOS/DIARIO/2026-12-19.md` (revisão dos 8 departamentos).
 
 ## Ativos reutilizáveis aprovados
-- `DEPARTAMENTOS/COMERCIAL/PLATAFORMAS_DE_CHECKOUT.md` (v3) — taxas oficiais conferidas de Hotmart, Kiwify, Ticto, Lastlink, Monetizze, Eduzz.
-- `DEPARTAMENTOS/MARKETING/GUIA_DE_AFIRMACOES.md` (v2) — o que pode e o que não pode ser dito na comunicação, com base legal.
-- `DEPARTAMENTOS/COMERCIAL/MODELO_UNIT_ECONOMICS.md` (v2) — receita líquida, margem, CAC máximo e ponto de equilíbrio por preço e plataforma.
+- `DEPARTAMENTOS/COMERCIAL/PLATAFORMAS_DE_CHECKOUT.md` (v3)
+- `DEPARTAMENTOS/MARKETING/GUIA_DE_AFIRMACOES.md` (v2)
+- `DEPARTAMENTOS/COMERCIAL/MODELO_UNIT_ECONOMICS.md` (v2)
 
 ## Próximo passo
-Humano escolhe o primeiro tema e roda `/novo-produto <tema>`.
+**Parado no portão obrigatório F02 → F03.** Somente após sua decisão no terminal (`A-0002`), a Diretoria conclui `T-0010`/`F02` e abre `F03` (`PRODUCT_BRIEF.md`) — incorporando as 4 observações `IMPORTANTE` do `Gerente de Produto` (status final de `T-0009`, origem de `"65 strings"`, piso mensal `≥ R$ 19,90` vs `R$ 14,90` e amostra/janela da validação enxuta), os 2 itens `IMPORTANTE` do `Arquiteto de Backend` (`valorum-b3`, RLS de `valorum_access_requests`/`valorum_activate`) e os resultados do Checklist do Supabase.
 
 ## Aguardando o humano
-- **A-0001** — pedido de teste do protocolo de aprovação (aprovar/reprovar no terminal).
-- **Decisão jurídica:** termo inicial dos 7 dias de arrependimento (art. 49 CDC) para conteúdo digital — compra ou primeiro acesso? Recomendação: avaliação profissional antes da primeira oferta publicada (ver GUIA_DE_AFIRMACOES.md seção 4-A e H-003).
-- **CONAR:** conferir manualmente os artigos citados como [HIPÓTESE] no guia (site bloqueia acesso automatizado).
-- Metas numéricas (OBJETIVOS.md) — N/D.
-- Recomendação de segurança: adicionar `"onFailure": "block"` ao hook em `.claude/settings.json` (só o humano pode alterar).
+- **`A-0002` (PORTÃO F02 → F03 — `PRODUTO_001_valorum`):** no seu terminal, rode:
+  - `node OPERACAO/ops.mjs aprovar A-0002` (ou `reprovar A-0002 --nota "..."`)
+- **Decisão `SEC-01` (crítica para copy/LGPD):** implementar E2EE real na sincronização (`src/offline/sync.ts`) **ou** remover a promessa `"nem nós vemos seus números"`.
+- **Checklist do Supabase (`AUDITORIA_SEGURANCA.md` §3):** verificar tabelas legadas (`months`, `checklist_state`, `biz_months`, `biz_kpis`), RLS de `valorum_*` e `valorum_access_requests`, RPCs (`valorum_activate`, `valorum_decide_request`) e Edge Functions (`valorum-invitations`, `valorum-recovery`, `valorum-b3`).
+- **`A-0001`:** pedido de teste do protocolo de aprovação (aprovar/reprovar no terminal).
+- **Decisão jurídica (`H-003`):** termo inicial dos 7 dias de arrependimento (art. 49 CDC) + conferência manual do CONAR.
+- **Metas numéricas (`DIRETORIA/OBJETIVOS.md`):** N/D.
+- **Automação às 07:00 (`D-008`):** escolher opção A (Windows Task Scheduler + `ops.mjs rotina preparar pesquisa`), B (`/automation` no Antigravity) ou C (`claude` CLI).
+- **Segurança (arquivos protegidos — só o humano pode editar):** adicionar `"onFailure": "block"` ao hook em `.claude/settings.json` e corrigir `guardiao.mjs` (`catch` falhar fechado + falsos positivos).

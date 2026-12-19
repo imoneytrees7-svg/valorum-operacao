@@ -19,6 +19,8 @@ const P = {
   oportunidades: path.join(OP, 'DEPARTAMENTOS', 'PESQUISA', 'OPORTUNIDADES.md'),
   estado: path.join(OP, 'DIRETORIA', 'ESTADO_ATUAL.md'),
   templates: path.join(OP, 'TEMPLATES'),
+  pesquisaDiaria: path.join(OP, 'RELATORIOS', 'PESQUISA_DIARIA'),
+  revisaoDiaria: path.join(OP, 'RELATORIOS', 'DIARIO'),
 };
 
 const ESTADOS = ['PENDENTE', 'EM_EXECUCAO', 'EM_REVISAO', 'AGUARDANDO_APROVACAO', 'APROVADO', 'REPROVADO', 'CONCLUIDO'];
@@ -92,10 +94,24 @@ const PH_PARECER = '_(preenchido pelo revisor)_';
 function arquivarParecer(corpo) {
   const parecer = secao(corpo, 'Parecer da revisão');
   if (!parecer || parecer.startsWith('_(preenchido')) return corpo;
-  corpo = corpo.replace(/## Parecer da revisão\r?\n[\s\S]*?(?=\r?\n## )/, `## Parecer da revisão\n${PH_PARECER}\n`);
+  corpo = corpo.replace(/## Parecer da revisão\r?\n[\s\S]*?(?=\r?\n## |$)/, () => `## Parecer da revisão\n${PH_PARECER}\n`);
   const bloco = `\n### Rodada arquivada em ${agora()}\n${parecer}\n`;
-  if (/## Pareceres anteriores/.test(corpo)) return corpo.replace(/(## Pareceres anteriores\r?\n)/, `$1${bloco}`);
-  return corpo.replace(/(\r?\n## Histórico)/, `\n## Pareceres anteriores\n${bloco}$1`);
+  if (/## Pareceres anteriores/.test(corpo)) return corpo.replace(/(## Pareceres anteriores\r?\n)/, (_, h) => `${h}${bloco}`);
+  if (/## Histórico/.test(corpo)) return corpo.replace(/(\r?\n## Histórico)/, (_, h) => `\n## Pareceres anteriores\n${bloco}${h}`);
+  return corpo.replace(/\s*$/, '') + `\n\n## Pareceres anteriores\n${bloco}`;
+}
+const normPessoa = s => String(s || '').trim().toLowerCase();
+function dentroDaRaiz(relPath) {
+  const abs = path.resolve(ROOT, relPath);
+  const r = path.relative(ROOT, abs);
+  return r && !r.startsWith('..') && !path.isAbsolute(r) ? abs : null;
+}
+function ultimaDecisao(id) {
+  return registro().filter(x => x.id === id).pop() || null;
+}
+function aprovadoPeloHumano(id) {
+  const r = ultimaDecisao(id);
+  return Boolean(r && r.decisao === 'APROVADO' && r.por === 'humano');
 }
 function arquivoValido(abs) {
   if (!fs.existsSync(abs)) return 'não existe';
@@ -138,13 +154,15 @@ function proximoId(prefixo, dir) {
 
 function cmdTarefaCriar(o) {
   for (const k of ['titulo', 'departamento', 'responsavel', 'revisor', 'entregavel']) if (!o[k] || o[k] === true) falha(`--${k} é obrigatório`);
-  if (o.responsavel === o.revisor) falha('revisor deve ser diferente do responsável');
+  if (normPessoa(o.responsavel) === normPessoa(o.revisor)) falha('revisor deve ser diferente do responsável');
   const prod = o.produto || 'OPERACAO';
   if (prod !== 'OPERACAO' && !fs.existsSync(path.join(P.produtos, prod))) falha(`produto ${prod} não existe (use novo-produto)`);
   if (/TRAFEGO/i.test(o.departamento) && !o['pedido-humano']) falha('Departamento TRÁFEGO está em STAND-BY: só crie a tarefa com --pedido-humano "<citação do pedido explícito do humano>"');
   const deps = o['depende-de'] && o['depende-de'] !== true ? String(o['depende-de']).split(',').map(s => s.trim()) : [];
   for (const d of deps) if (!fs.existsSync(arqTarefa(d))) falha(`dependência ${d} não existe`);
-  const ents = String(o.entregavel).split(',').map(s => s.trim());
+  const ents = String(o.entregavel).split(',').map(s => s.trim()).filter(Boolean);
+  if (!ents.length) falha('--entregavel é obrigatório');
+  for (const e of ents) if (!dentroDaRaiz(e)) falha(`entregável fora da raiz do repositório: ${e}`);
   const id = proximoId('T', P.tarefas);
   const meta = {
     id, titulo: o.titulo, produto: prod, fase: o.fase || '—', departamento: o.departamento,
@@ -188,7 +206,7 @@ function cmdTarefaEstado(id, novo, o) {
     if (atual === 'REPROVADO') corpo = arquivarParecer(corpo);
   }
   if (novo === 'EM_REVISAO') {
-    const probs = (t.meta.entregaveis || []).map(e => [e, arquivoValido(path.join(ROOT, e))]).filter(([, p]) => p);
+    const probs = (t.meta.entregaveis || []).map(e => { const abs = dentroDaRaiz(e); return [e, abs ? arquivoValido(abs) : 'caminho fora da raiz do repositório']; }).filter(([, p]) => p);
     if (probs.length) falha(`entregáveis inválidos:\n${probs.map(([e, p]) => `  - ${e}: ${p}`).join('\n')}`);
     const relato = secao(corpo, 'Relato de execução');
     if (!relato || relato.startsWith('_(preenchido')) falha('preencha a seção "Relato de execução" antes de enviar para revisão');
@@ -196,8 +214,8 @@ function cmdTarefaEstado(id, novo, o) {
   if (novo === 'APROVADO' || novo === 'REPROVADO') {
     if (atual === 'EM_REVISAO') {
       if (!o.por || o.por === true) falha('--por "<revisor>" é obrigatório');
-      if (o.por === t.meta.responsavel) falha('o revisor não pode ser o executor');
-      if (o.por !== t.meta.revisor) falha(`revisor designado é "${t.meta.revisor}", não "${o.por}"`);
+      if (normPessoa(o.por) === normPessoa(t.meta.responsavel)) falha('o revisor não pode ser o executor');
+      if (normPessoa(o.por) !== normPessoa(t.meta.revisor)) falha(`revisor designado é "${t.meta.revisor}", não "${o.por}"`);
       const parecer = secao(corpo, 'Parecer da revisão');
       if (!parecer || parecer.startsWith('_(preenchido')) falha('o revisor precisa preencher a seção "Parecer da revisão"');
     }
@@ -247,8 +265,8 @@ ${acao}
 }
 function registro() { return lerJsonl(P.registro); }
 export function aprovacaoValida(id, escopo) {
-  const r = registro().filter(x => x.id === id).pop();
-  if (!r || r.decisao !== 'APROVADO') return false;
+  const r = ultimaDecisao(id);
+  if (!r || r.decisao !== 'APROVADO' || r.por !== 'humano') return false;
   if (r.expira_em && new Date(r.expira_em) < new Date()) return false;
   if (escopo && r.escopo !== escopo && r.escopo !== '*') return false;
   return true;
@@ -257,13 +275,14 @@ async function cmdDecidir(id, decisao, o) {
   const f = path.join(P.pedidos, `${id}.md`);
   if (!fs.existsSync(f)) falha(`pedido ${id} não existe`);
   if (!process.stdin.isTTY) falha('este comando só pode ser executado pelo humano em um terminal interativo.', 3);
+  const horas = o.validade === undefined ? 24 : Number(o.validade);
+  if (!Number.isFinite(horas) || horas <= 0) falha('--validade deve ser um número positivo de horas');
   const { meta } = lerFront(f);
   console.log(`\nPedido ${id}\n  Ação: ${meta.acao}\n  Tarefa: ${meta.tarefa}\n  Escopo técnico: ${meta.escopo}\n`);
   const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
   const palavra = decisao === 'APROVADO' ? 'APROVO' : 'REPROVO';
   const resp = await new Promise(res => rl.question(`Digite ${palavra} para confirmar: `, res)); rl.close();
   if (resp.trim().toUpperCase() !== palavra) falha('não confirmado; nada foi registrado.');
-  const horas = Number(o.validade || 24);
   const entrada = { id, tarefa: meta.tarefa, acao: meta.acao, escopo: meta.escopo, decisao, por: 'humano', em: agora(), expira_em: decisao === 'APROVADO' ? new Date(Date.now() + horas * 3600e3).toISOString() : null, nota: o.nota && o.nota !== true ? o.nota : '' };
   fs.appendFileSync(P.registro, JSON.stringify(entrada) + '\n');
   const { meta: m2, corpo } = lerFront(f); m2.estado = decisao; escreverFront(f, m2, corpo + `\n## Decisão\n${decisao} pelo humano em ${entrada.em}${entrada.expira_em ? ` (válida até ${entrada.expira_em})` : ''}\n`);
@@ -286,8 +305,15 @@ function historicoProduto(prod, linha) {
   const f = path.join(P.produtos, prod, 'HISTORICO.md');
   if (fs.existsSync(f)) fs.appendFileSync(f, `- ${agora()} — ${linha}\n`);
 }
-function cmdNovoProduto(slug, titulo) {
-  if (!slug || !/^[a-z0-9-]+$/.test(slug)) falha('uso: novo-produto <slug-minusculo-com-hifens> "<título provisório>"');
+function cmdNovoProduto(slug, titulo, o = {}) {
+  if (!slug || !/^[a-z0-9-]+$/.test(slug)) falha('uso: novo-produto <slug-minusculo-com-hifens> "<título provisório>" [--permitir-paralelo A-xxxx]');
+  const ativos = produtosAtivos();
+  if (ativos.length > 0) {
+    const pid = o['permitir-paralelo'];
+    if (!pid || pid === true || !aprovacaoValida(pid)) {
+      falha(`regra WIP = 1: já existe produto ativo (${ativos.map(p => p.meta.produto).join(', ')}). Registre a nova oportunidade em DEPARTAMENTOS/PESQUISA/OPORTUNIDADES.md. Para exceção em paralelo, passe --permitir-paralelo <A-xxxx> com aprovação humana válida.`);
+    }
+  }
   const n = fs.readdirSync(P.produtos).filter(f => /^PRODUTO_\d{3}/.test(f)).map(f => Number(f.slice(8, 11)));
   const nome = `PRODUTO_${String((n.length ? Math.max(...n) : 0) + 1).padStart(3, '0')}_${slug}`;
   const dir = path.join(P.produtos, nome);
@@ -299,6 +325,79 @@ function cmdNovoProduto(slug, titulo) {
   ok(nome);
 }
 function statusProduto(prod) { const f = path.join(P.produtos, prod, 'STATUS.md'); if (!fs.existsSync(f)) falha(`produto ${prod} não existe`); return { file: f, ...lerFront(f) }; }
+function produtosLista() { return fs.existsSync(P.produtos) ? fs.readdirSync(P.produtos).filter(f => /^PRODUTO_/.test(f)).map(statusProduto) : []; }
+function produtosAtivos() { return produtosLista().filter(p => p.meta.situacao === 'EM_ANDAMENTO'); }
+function dataHojeSP() {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+}
+function validarData(d) {
+  const s = d && d !== true ? String(d) : dataHojeSP();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) falha(`data inválida: ${s} (use AAAA-MM-DD)`);
+  return s;
+}
+function primeiraVendaConfirmada(prod) {
+  const lan = lancamentos().filter(l => l.produto === prod && l.categoria === 'receita_bruta' && l.valor > 0);
+  let pedidos = 0;
+  const mf = path.join(P.produtos, prod, '10_RESULTADOS', 'metricas.json');
+  if (fs.existsSync(mf)) {
+    try { const m = JSON.parse(fs.readFileSync(mf, 'utf8')); if (typeof m.pedidos === 'number' && Number.isFinite(m.pedidos)) pedidos = m.pedidos; } catch {}
+  }
+  return { confirmada: lan.length > 0 || pedidos >= 1, lancamentos: lan.length, pedidos };
+}
+function cmdRotinaStatus(o = {}) {
+  const data = validarData(o.data);
+  const ativos = produtosAtivos();
+  const arqPesq = path.join(P.pesquisaDiaria, `${data}.md`);
+  const arqRev = path.join(P.revisaoDiaria, `${data}.md`);
+  const stPesq = fs.existsSync(arqPesq) ? `CRIADA (${rel(arqPesq)})` : 'PENDENTE';
+  const stRev = fs.existsSync(arqRev) ? `CRIADA (${rel(arqRev)})` : 'PENDENTE';
+  console.log(`# Status da rotina diária — ${data} (America/Sao_Paulo)`);
+  console.log(`- Produto ativo (WIP = 1): ${ativos.length ? ativos.map(p => `${p.meta.produto} [${p.meta.fase_atual}]`).join(', ') : 'nenhum — recomendar Top 3 e pedir aprovação humana'}`);
+  console.log(`- Pesquisa diária (07:00): ${stPesq}`);
+  console.log(`- Revisão diária do projeto ativo: ${stRev}`);
+  for (const p of ativos) {
+    const v = primeiraVendaConfirmada(p.meta.produto);
+    console.log(`- 1ª venda real (${p.meta.produto}): ${v.confirmada ? `CONFIRMADA (lançamentos: ${v.lancamentos}, pedidos: ${v.pedidos})` : 'NÃO CONFIRMADA (sem pagamento aprovado registrado)'}`);
+  }
+  const ts = tarefas();
+  const emRev = ts.filter(t => t.meta.estado === 'EM_REVISAO').length;
+  const emExec = ts.filter(t => t.meta.estado === 'EM_EXECUCAO').length;
+  const repr = ts.filter(t => t.meta.estado === 'REPROVADO').length;
+  console.log(`- Tarefas prioritárias: ${emExec} em execução · ${repr} reprovadas · ${emRev} em revisão`);
+}
+function cmdRotinaPreparar(tipo, o = {}) {
+  const mapa = {
+    pesquisa: { dir: P.pesquisaDiaria, tpl: 'PESQUISA_DIARIA.md', nome: 'pesquisa diária' },
+    revisao: { dir: P.revisaoDiaria, tpl: 'REVISAO_DIARIA.md', nome: 'revisão diária' },
+  };
+  const cfg = mapa[String(tipo || '').toLowerCase()];
+  if (!cfg) falha('uso: rotina preparar pesquisa|revisao [--data AAAA-MM-DD] [--dry-run]');
+  const data = validarData(o.data);
+  const destino = path.join(cfg.dir, `${data}.md`);
+  if (fs.existsSync(destino)) return ok(`JA_EXISTE: ${rel(destino)} (nenhum arquivo sobrescrito)`);
+  if (o['dry-run']) return ok(`DRY_RUN: criaria ${rel(destino)} a partir de TEMPLATES/${cfg.tpl}`);
+  const tplPath = path.join(P.templates, cfg.tpl);
+  if (!fs.existsSync(tplPath)) falha(`template ausente: ${rel(tplPath)}`);
+  fs.mkdirSync(cfg.dir, { recursive: true });
+  const conteudo = fs.readFileSync(tplPath, 'utf8').replaceAll('[DATA]', data);
+  fs.writeFileSync(destino, conteudo);
+  log({ tipo: 'rotina_preparada', rotina: tipo, data, arquivo: rel(destino) });
+  ok(`CRIADO: ${rel(destino)}`);
+}
+function cmdCicloVendaVerificar(prod) {
+  if (!prod || !fs.existsSync(path.join(P.produtos, prod))) falha(`produto ${prod} não existe em OPERACAO/PRODUTOS`);
+  const probs = [];
+  const v = primeiraVendaConfirmada(prod);
+  if (!v.confirmada) probs.push('nenhuma venda real com pagamento aprovado registrada (LANCAMENTOS.csv receita_bruta > 0 ou 10_RESULTADOS/metricas.json pedidos >= 1)');
+  const relPos = path.join(P.produtos, prod, '10_RESULTADOS', 'POS_PRIMEIRA_VENDA.md');
+  const validRel = arquivoValido(relPos);
+  if (validRel) probs.push(`10_RESULTADOS/POS_PRIMEIRA_VENDA.md: ${validRel}`);
+  if (probs.length) {
+    console.log(`${prod} ciclo pós-1ª-venda: PENDÊNCIAS\n${probs.map(p => `  - ${p}`).join('\n')}`);
+    process.exit(5);
+  }
+  ok(`${prod} ciclo pós-1ª-venda: OK (pagamento confirmado e relatório validado)`);
+}
 function checarFase(prod, fase) {
   const F = FASES[fase]; if (!F) falha(`fase inválida: ${fase}`);
   const dir = path.join(P.produtos, prod); const probs = [];
@@ -308,7 +407,8 @@ function checarFase(prod, fase) {
   if (F.extra === 'aprovacao-humana') {
     const f = path.join(dir, '09_LANCAMENTO/REGISTRO_DE_LANCAMENTO.md');
     const m = fs.existsSync(f) ? fs.readFileSync(f, 'utf8').match(/APROVACAO:\s*(A-\d{4})/) : null;
-    if (!m) probs.push('REGISTRO_DE_LANCAMENTO.md sem "APROVACAO: A-xxxx"'); else if (!registro().some(r => r.id === m[1] && r.decisao === 'APROVADO')) probs.push(`${m[1]} não foi aprovado pelo humano`);
+    if (!m) probs.push('REGISTRO_DE_LANCAMENTO.md sem "APROVACAO: A-xxxx"');
+    else if (!aprovadoPeloHumano(m[1])) probs.push(`${m[1]} não está com última decisão APROVADO pelo humano`);
   }
   const abertas = tarefas().filter(t => t.meta.produto === prod && t.meta.fase === fase && t.meta.estado !== 'CONCLUIDO');
   if (abertas.length) probs.push(`tarefas da fase não concluídas: ${abertas.map(t => `${t.meta.id}(${t.meta.estado})`).join(', ')}`);
@@ -338,9 +438,19 @@ const ND = 'N/D';
 const fmt = (v, tipo) => v === null || v === undefined || Number.isNaN(v) || !Number.isFinite(v) ? ND : tipo === 'R$' ? `R$ ${v.toFixed(2).replace('.', ',')}` : tipo === '%' ? `${(v * 100).toFixed(1).replace('.', ',')}%` : tipo === 'x' ? `${v.toFixed(2).replace('.', ',')}x` : String(v);
 function lancamentos() {
   if (!fs.existsSync(P.lancamentos)) return [];
-  const [cab, ...linhas] = fs.readFileSync(P.lancamentos, 'utf8').split(/\r?\n/).filter(Boolean);
+  const linhasArquivo = fs.readFileSync(P.lancamentos, 'utf8').split(/\r?\n/).filter(l => l.trim());
+  if (!linhasArquivo.length) return [];
+  const [cab, ...linhas] = linhasArquivo;
   const cols = cab.split(';');
-  return linhas.map(l => Object.fromEntries(l.split(';').map((v, i) => [cols[i], v]))).map(r => ({ ...r, valor: Number(String(r.valor).replace(',', '.')) }));
+  return linhas.map((l, idx) => {
+    const r = Object.fromEntries(l.split(';').map((v, i) => [cols[i], v]));
+    const valor = Number(String(r.valor ?? '').replace(',', '.'));
+    if (!Number.isFinite(valor)) {
+      console.error(`AVISO: valor inválido em LANCAMENTOS.csv linha ${idx + 2} (${r.valor}); linha ignorada.`);
+      return null;
+    }
+    return { ...r, valor };
+  }).filter(Boolean);
 }
 function cmdPainel() {
   const ts = tarefas(); const prods = fs.readdirSync(P.produtos).filter(f => /^PRODUTO_/.test(f)).map(statusProduto);
@@ -354,8 +464,10 @@ function cmdPainel() {
   for (const p of prods) {
     const f = path.join(P.produtos, p.meta.produto, '10_RESULTADOS', 'metricas.json');
     if (!fs.existsSync(f)) continue;
-    const m = JSON.parse(fs.readFileSync(f, 'utf8'));
-    const add = (acc, v) => (typeof v === 'number' ? (acc || 0) + v : acc);
+    let m;
+    try { m = JSON.parse(fs.readFileSync(f, 'utf8')); }
+    catch { console.error(`AVISO: metricas.json inválido em ${p.meta.produto}; ignorado.`); continue; }
+    const add = (acc, v) => (typeof v === 'number' && Number.isFinite(v) ? (acc || 0) + v : acc);
     pedidos = add(pedidos, m.pedidos); visitantes = add(visitantes, m.visitantes); entregas = add(entregas, m.entregas_ok); reembolsosQtd = add(reembolsosQtd, m.reembolsos);
   }
   const revs = evs.filter(e => e.tipo === 'tarefa_estado' && e.de === 'EM_REVISAO');
@@ -399,6 +511,11 @@ ${pend.length ? pend.map(t => `- ${t.meta.id} (${t.meta.estado}) — ${t.meta.ti
 
 ## Aprovações humanas aguardando
 ${pedidosAbertos.length ? pedidosAbertos.map(m => `- ${m.id} — ${m.acao} (rode no seu terminal: \`node OPERACAO/ops.mjs aprovar ${m.id}\`)`).join('\n') : '- Nenhuma.'}
+
+## Rotina diária e priorização (WIP = 1)
+- Produto ativo prioritário: ${(() => { const a = produtosAtivos(); return a.length ? a.map(p => `${p.meta.produto} (${p.meta.fase_atual})`).join(', ') : 'nenhum'; })()}
+- Pesquisa diária (${dataHojeSP()}): ${fs.existsSync(path.join(P.pesquisaDiaria, `${dataHojeSP()}.md`)) ? 'CRIADA' : 'PENDENTE'}
+- Revisão diária (${dataHojeSP()}): ${fs.existsSync(path.join(P.revisaoDiaria, `${dataHojeSP()}.md`)) ? 'CRIADA' : 'PENDENTE'}
 `;
   fs.writeFileSync(P.painel, md);
   ok(`painel atualizado: ${rel(P.painel)}`);
@@ -407,8 +524,9 @@ ${pedidosAbertos.length ? pedidosAbertos.map(m => `- ${m.id} — ${m.acao} (rode
 // ---------- retomada e verificação ----------
 function cmdRetomar() {
   const ts = tarefas();
+  const byId = new Map(ts.map(t => [t.meta.id, t]));
   const grupo = e => ts.filter(t => t.meta.estado === e);
-  const prontas = grupo('PENDENTE').filter(t => (t.meta.depende_de || []).every(d => tarefa(d).meta.estado === 'CONCLUIDO'));
+  const prontas = grupo('PENDENTE').filter(t => (t.meta.depende_de || []).every(d => byId.get(d)?.meta.estado === 'CONCLUIDO'));
   const bloqueadas = grupo('PENDENTE').filter(t => !prontas.includes(t));
   const sec = (titulo, xs, dica) => console.log(`\n## ${titulo} (${xs.length})${xs.length ? '\n' + xs.map(t => `- ${t.meta.id} [${t.meta.produto} ${t.meta.fase}] ${t.meta.responsavel}: ${t.meta.titulo}${dica ? ` → ${dica}` : ''}`).join('\n') : ''}`);
   console.log('# Retomada da operação');
@@ -419,7 +537,12 @@ function cmdRetomar() {
   sec('Aguardando aprovação humana — NÃO avançar', grupo('AGUARDANDO_APROVACAO'));
   sec('Aprovadas — concluir', grupo('APROVADO'));
   sec('Prontas para iniciar', prontas);
-  sec('Bloqueadas por dependência', bloqueadas);
+  const blqLinhas = bloqueadas.map(t => {
+    const faltando = (t.meta.depende_de || []).filter(d => !byId.has(d));
+    return faltando.length ? `- ${t.meta.id} [${t.meta.produto} ${t.meta.fase}] ${t.meta.responsavel}: ${t.meta.titulo} → ATENÇÃO: dependência inexistente (${faltando.join(', ')})`
+      : `- ${t.meta.id} [${t.meta.produto} ${t.meta.fase}] ${t.meta.responsavel}: ${t.meta.titulo}`;
+  });
+  console.log(`\n## Bloqueadas por dependência (${bloqueadas.length})${blqLinhas.length ? '\n' + blqLinhas.join('\n') : ''}`);
 }
 function cmdVerificar() {
   const probs = [];
@@ -427,8 +550,12 @@ function cmdVerificar() {
     for (const k of ['id', 'titulo', 'estado', 'responsavel', 'revisor']) if (!t.meta[k]) probs.push(`${path.basename(t.file)}: campo ${k} ausente`);
     if (t.meta.estado && !ESTADOS.includes(t.meta.estado)) probs.push(`${t.meta.id}: estado inválido ${t.meta.estado}`);
     for (const d of t.meta.depende_de || []) if (!fs.existsSync(arqTarefa(d))) probs.push(`${t.meta.id}: dependência ${d} inexistente`);
-    if (['EM_REVISAO', 'APROVADO', 'CONCLUIDO'].includes(t.meta.estado)) for (const e of t.meta.entregaveis || []) { const p = arquivoValido(path.join(ROOT, e)); if (p) probs.push(`${t.meta.id} (${t.meta.estado}): entregável ${e} ${p}`); }
-    if (t.meta.estado === 'CONCLUIDO' && t.meta.aprovacao_humana === 'sim' && !registro().some(r => r.id === t.meta.pedido_aprovacao && r.decisao === 'APROVADO')) probs.push(`${t.meta.id}: CONCLUIDO sem aprovação humana registrada`);
+    if (['EM_REVISAO', 'APROVADO', 'CONCLUIDO'].includes(t.meta.estado)) for (const e of t.meta.entregaveis || []) {
+      const abs = dentroDaRaiz(e);
+      const p = abs ? arquivoValido(abs) : 'caminho fora da raiz do repositório';
+      if (p) probs.push(`${t.meta.id} (${t.meta.estado}): entregável ${e} ${p}`);
+    }
+    if (t.meta.estado === 'CONCLUIDO' && t.meta.aprovacao_humana === 'sim' && !aprovadoPeloHumano(t.meta.pedido_aprovacao)) probs.push(`${t.meta.id}: CONCLUIDO sem última decisão APROVADO pelo humano`);
   }
   if (probs.length) { console.log(`INCONSISTÊNCIAS (${probs.length}):\n${probs.map(p => `- ${p}`).join('\n')}`); process.exit(6); }
   ok(`OK — ${tarefas().length} tarefas consistentes.`);
@@ -438,9 +565,12 @@ function cmdVerificar() {
 const AJUDA = `Uso: node OPERACAO/ops.mjs <comando>
 
   retomar                                   O que está em andamento e o que fazer a seguir
+  rotina status [--data AAAA-MM-DD]         Estado diário (America/Sao_Paulo), WIP=1 e 1ª venda
+  rotina preparar pesquisa|revisao [--data AAAA-MM-DD] [--dry-run]  Prepara relatório diário (idempotente)
+  ciclo-venda verificar <produto>           Confere 1ª venda real aprovada e relatório pós-venda
   painel                                    Regenera GESTAO/PAINEL.md
   verificar                                 Checa consistência de todas as tarefas
-  novo-produto <slug> "<título>"            Cria PRODUTOS/PRODUTO_NNN_<slug> com as 11 pastas
+  novo-produto <slug> "<título>" [--permitir-paralelo A-xxxx]  Cria PRODUTOS/PRODUTO_NNN_<slug> (WIP=1)
   fase verificar|concluir <produto> <Fxx>   Confere entregáveis obrigatórios / conclui a fase
   tarefa criar --titulo .. --departamento .. --responsavel .. --revisor .. --entregavel <caminho[,caminho]>
                [--produto ..] [--fase Fxx] [--depende-de T-0001,T-0002] [--objetivo ..] [--entradas "a; b"]
@@ -463,9 +593,21 @@ if (isMain) {
   const { pos, opt } = args([sub, ...resto].filter(x => x !== undefined));
   switch (cmd) {
     case 'retomar': cmdRetomar(); break;
+    case 'rotina': {
+      const a = args(resto);
+      if (sub === 'status') cmdRotinaStatus(a.opt);
+      else if (sub === 'preparar') cmdRotinaPreparar(a.pos[0], a.opt);
+      else falha('uso: rotina status|preparar pesquisa|revisao [--data AAAA-MM-DD] [--dry-run]');
+      break;
+    }
+    case 'ciclo-venda': {
+      if (sub === 'verificar') cmdCicloVendaVerificar(pos[1]);
+      else falha('uso: ciclo-venda verificar <produto>');
+      break;
+    }
     case 'painel': cmdPainel(); break;
     case 'verificar': cmdVerificar(); break;
-    case 'novo-produto': cmdNovoProduto(pos[0], pos[1]); break;
+    case 'novo-produto': cmdNovoProduto(pos[0], pos[1], opt); break;
     case 'fase': cmdFase(pos[0], pos[1], pos[2]); break;
     case 'tarefa': {
       const a = args(resto);

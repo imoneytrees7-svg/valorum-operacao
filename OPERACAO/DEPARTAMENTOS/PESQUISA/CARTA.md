@@ -18,6 +18,7 @@
 ## Entregáveis obrigatórios (dentro de `PRODUTOS/<produto>/` salvo indicação)
 - `01_PESQUISA/RELATORIO_DE_OPORTUNIDADES.md` (modelo TEMPLATES/PESQUISA_DE_MERCADO.md)
 - `02_VALIDACAO/VALIDACAO.md` (modelo TEMPLATES/VALIDACAO_DE_PRODUTO.md)
+- `RELATORIOS/PESQUISA_DIARIA/AAAA-MM-DD.md` (modelo `TEMPLATES/PESQUISA_DIARIA.md`) — rotina diária às 07:00 (`America/Sao_Paulo`), ranking Top 3 diferenciando venda comprovada, indicador indireto e estimativa/hipótese, sem interromper o produto ativo.
 
 ## Critérios de qualidade e aprovação
 - Toda afirmação de mercado tem fonte (URL + data de acesso) ou está marcada **[HIPÓTESE]**
