@@ -66,3 +66,8 @@
 {"em":"2026-12-19T19:52:56Z","tipo":"tarefa_estado","id":"T-0010","de":"EM_REVISAO","para":"APROVADO","por":"Gerente de Produto"}
 {"em":"2026-12-19T19:52:57Z","tipo":"aprovacao_pedida","id":"A-0002","tarefa":"T-0010","acao":"Portão F02→F03 (PRODUTO_001_valorum): decidir SEGUIR COM AJUSTES (escopo enxuto + Checklist do Supabase + decisão SEC-01 + validação de demanda), PAUSAR ou DESCARTAR","escopo":"nenhum"}
 {"em":"2026-12-19T19:52:57Z","tipo":"tarefa_estado","id":"T-0010","de":"APROVADO","para":"AGUARDANDO_APROVACAO","por":"diretoria"}
+{"em":"2026-12-19T20:43:22Z","tipo":"tarefa_criada","id":"T-0011","produto":"PRODUTO_001_valorum","fase":"—","responsavel":"Desenvolvedor Frontend"}
+{"em":"2026-12-19T20:43:46Z","tipo":"tarefa_estado","id":"T-0011","de":"PENDENTE","para":"EM_EXECUCAO","por":"diretoria"}
+{"em":"2026-12-19T20:54:24Z","tipo":"tarefa_estado","id":"T-0011","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
+{"em":"2026-12-19T20:58:52Z","tipo":"tarefa_estado","id":"T-0011","de":"EM_REVISAO","para":"REPROVADO","por":"Engenheiro de Segurança"}
+{"em":"2026-12-19T20:58:52Z","tipo":"tarefa_estado","id":"T-0011","de":"REPROVADO","para":"EM_EXECUCAO","por":"diretoria"}

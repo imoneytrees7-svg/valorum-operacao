@@ -38,3 +38,11 @@
 - **Data:** 2026-12-19 · **Status:** PROPOSTA · **Decidido por:** aguardando humano
 - **Diagnóstico:** `claude` CLI não está instalado/no PATH; Windows Task Scheduler e fuso `E. South America Standard Time` (`-03:00`) estão disponíveis.
 - **Opções:** (A) Task Scheduler rodando `ops.mjs rotina preparar pesquisa` (gratuito, prepara o ciclo sem IA); (B) automação agendada no Antigravity (`/automation`); (C) instalar `claude` CLI para execução não interativa (envolve consumo diário de tokens e aprovação humana).
+
+## D-009 — Valorum: criptografia de ponta a ponta na sincronização (SEC-01)
+- **Data:** 2026-12-19 · **Status:** APROVADA · **Decidido por:** humano (no chat: "Implementar criptografia")
+- **Escolha:** cifrar no aparelho os dados enviados a `valorum_documents`, em vez de remover a promessa de privacidade.
+- **Escopo autorizado agora:** implementação e testes na cópia de trabalho local `C:\Users\User\Documents\VALORUM\valorum-app`, em branch própria. **Não** autoriza deploy, alteração no Supabase de produção nem o portão F02→F03 (`A-0002` continua aguardando o humano no terminal).
+- **Desenho (Diretoria):** chave de dados aleatória por usuário (AES-256-GCM); chave guardada no `user_metadata` do Supabase Auth somente cifrada (pela senha via PBKDF2 600 mil iterações e por um código de recuperação); cada documento cifrado com AAD ligada a usuário/tipo/mês; leitura de registros antigos em texto claro e regravação cifrada.
+- **Consequência aceita:** quem perder a senha **e** o código de recuperação perde os dados da nuvem; nem a Valorum consegue recuperar. Precisa ser dito claramente ao cliente.
+- **Bloqueio de lançamento:** a versão web em produção (25/10) e o app mobile 1.3.0 não leem dados cifrados; a ativação exige substituir as duas versões ao mesmo tempo.

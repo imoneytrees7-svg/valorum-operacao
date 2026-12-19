@@ -37,3 +37,10 @@
 - 2026-12-19T19:46:10Z — Tarefa T-0009: APROVADO → CONCLUIDO
 - 2026-12-19T19:52:56Z — Tarefa T-0010: EM_REVISAO → APROVADO
 - 2026-12-19T19:52:57Z — Tarefa T-0010: APROVADO → AGUARDANDO_APROVACAO
+
+- 2026-12-19 · Humano · SEC-01: decidiu implementar criptografia de ponta a ponta na sincronização (D-009). Execução na cópia de trabalho local, sem deploy.
+- 2026-12-19T20:43:22Z — Tarefa T-0011 criada: SEC-01: criptografia de ponta a ponta na sincronização do Valorum (Desenvolvedor Frontend)
+- 2026-12-19T20:43:46Z — Tarefa T-0011: PENDENTE → EM_EXECUCAO
+- 2026-12-19T20:54:24Z — Tarefa T-0011: EM_EXECUCAO → EM_REVISAO
+- 2026-12-19T20:58:52Z — Tarefa T-0011: EM_REVISAO → REPROVADO
+- 2026-12-19T20:58:52Z — Tarefa T-0011: REPROVADO → EM_EXECUCAO

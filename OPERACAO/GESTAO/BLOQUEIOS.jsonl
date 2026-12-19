@@ -2,3 +2,4 @@
 {"em":"2026-12-19T16:26:21.916Z","ferramenta":"PowerShell","motivo":"ação externa \"git push\" exige aprovação humana (marque o comando com APROVACAO=A-xxxx de um pedido aprovado com escopo \"bash\")."}
 {"em":"2026-12-19T16:26:38.740Z","ferramenta":"PowerShell","motivo":"registrar aprovação/reprovação é exclusivo do humano, no terminal dele."}
 {"em":"2026-12-19T16:42:20.004Z","ferramenta":"PowerShell","motivo":"o registro de aprovações não pode ser manipulado por comando."}
+{"em":"2026-12-19T20:40:38.288Z","ferramenta":"PowerShell","motivo":"o registro de aprovações não pode ser manipulado por comando."}
