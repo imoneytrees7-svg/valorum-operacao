@@ -64,6 +64,11 @@
 - **Defasagem [DADO OBSERVADO]:** dos 168 textos de interface em português do site no ar, 65 não existem no código local. A produção tem recursos posteriores: investimentos com proventos da B3 (função `valorum-b3`, DY, data-com), correção de saldo, busca de páginas e lançamentos, calendário, envio de convites por e-mail, validações novas.
 - **Conclusão:** o código local é base útil, mas **não é** a versão publicada. Trabalhar a partir do bundle (engenharia reversa) não é recomendado.
 
+## 4-C. Vercel (projeto `imoneytrees7-svg/valorum-dash`, consultado em 19/12/2026 com login do humano)
+- [DADO OBSERVADO] Todos os deploys listados são `vercel deploy` (CLI), de 25/10, sem Git conectado. Build de 2 s com `buildCommand` vazio: foram enviados **apenas arquivos compilados** (`index.html`, `assets/`, `sw.js`, `administracao.html`, `manifest.webmanifest`, ícones, `vercel.json` com CSP).
+- O código-fonte nunca foi para a Vercel. Neste computador não há pasta `.vercel`, `administracao.*` nem a CLI da Vercel → o deploy de 25/10 saiu de **outra máquina ou de um ambiente em nuvem** (ferramenta de IA).
+- O `vercel.json` de produção já tem cabeçalhos de segurança bons (CSP restrita ao Supabase, X-Frame-Options DENY, nosniff).
+
 ## 5. Decisões do humano
 1. Localizar o código-fonte da versão em produção — **nem o zip nem o repositório Valorum-Dash são essa versão**. Onde procurar: painel da Vercel → projeto do valorumdash.com.br → Settings → Git (mostra o repositório/branch conectado; se não houver, o deploy foi feito por upload/CLI a partir de uma pasta local); outro projeto no Bolt.new; ou outra ferramenta (Lovable, Cursor etc.).
 2. Autorizar abrir `PRODUTO_001_valorum` e executar a Etapa 0.
