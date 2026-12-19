@@ -52,7 +52,13 @@
 
 **Etapa 3 — lançamento (aprovação humana) e otimização (F09–F10).**
 
+## 4-A. Repositório GitHub `imoneytrees7-svg/Valorum-Dash` (analisado em 19/12/2026)
+- **[DADO OBSERVADO]** É uma **terceira versão**, mais antiga: "RichLayer-Dashboard" criada no Bolt.new (4 commits, último em 05/09/2026, só a branch `main`). React + Supabase, painéis pessoal e empresarial, consultor por regras (sem IA externa), **sem login**, dados nas tabelas `months`, `checklist_state`, `biz_months`, `biz_kpis`.
+- **Não contém** a versão em produção (sem tabelas `valorum_*`, sem criptografia local, sem login social, sem Admin).
+- **Segredos:** nenhum exposto no código nem no histórico (chaves vêm de `.env`, que está no `.gitignore`). Repositório público não vaza credenciais.
+- **RISCO DE SEGURANÇA:** as migrations criam políticas RLS `USING (true)` para `anon` em SELECT/INSERT/UPDATE/DELETE nas 4 tabelas → **qualquer pessoa com a URL e a chave anon pode ler, alterar e apagar todas as linhas**. Se essas tabelas existirem no projeto Supabase (inclusive o de produção) com dados reais, eles estão expostos. **Ação do humano:** no painel do Supabase, verificar se as tabelas existem e têm dados; se não forem usadas, removê-las ou restringir as políticas. A Diretoria **não** testou a API de produção.
+
 ## 5. Decisões do humano
-1. Enviar o código-fonte da versão React em produção (caminho no computador ou repositório).
+1. Localizar o código-fonte da versão em produção — **nem o zip nem o repositório Valorum-Dash são essa versão**. Onde procurar: painel da Vercel → projeto do valorumdash.com.br → Settings → Git (mostra o repositório/branch conectado; se não houver, o deploy foi feito por upload/CLI a partir de uma pasta local); outro projeto no Bolt.new; ou outra ferramenta (Lovable, Cursor etc.).
 2. Autorizar abrir `PRODUTO_001_valorum` e executar a Etapa 0.
 3. Mais adiante: gateway, preço, e se os dados continuam só no aparelho ou ganham backup em nuvem.
