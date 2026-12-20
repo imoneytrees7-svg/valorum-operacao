@@ -271,7 +271,8 @@ ul, ol { padding: 0; list-style: none; }
 
 /* Etapas */
 .hero-right { position: relative; padding-top: 56px; }
-.spark { position: absolute; fill: var(--gold); }
+.spark { position: absolute; display: block; fill: var(--gold); } /* wrapper: gira com o scroll */
+.spark-in { display: block; width: 100%; height: 100%; } /* interno: animação de entrada */
 .spark.s1 { width: 34px; height: 34px; top: 0; right: 18%; }
 .spark.s2 { width: 18px; height: 18px; top: 34px; right: 6%; fill: var(--gold-hi); }
 .steps { display: grid; gap: 30px; counter-reset: step; }
@@ -520,7 +521,7 @@ ul, ol { padding: 0; list-style: none; }
   padding: clamp(64px, 9vw, 120px) 0 clamp(8px, 2vw, 24px);
 }
 .foot-glow { /* brilho suave atrás da logo (camada de fundo do parallax) */
-  content: ""; position: absolute; left: 50%; top: 52%; width: min(900px, 120vw); aspect-ratio: 2 / 1;
+  position: absolute; left: 50%; top: 52%; width: min(900px, 120vw); aspect-ratio: 2 / 1;
   translate: -50% -50%; pointer-events: none;
   background: radial-gradient(closest-side, rgba(199, 170, 112, .16), rgba(199, 170, 112, .05) 55%, transparent 100%);
 }
@@ -531,7 +532,7 @@ ul, ol { padding: 0; list-style: none; }
   display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px);
   align-items: end; padding: clamp(40px, 6vw, 72px) 0; border-bottom: 1px solid var(--line-d);
 }
-.foot-cta h2 { font-size: clamp(32px, 4.8vw, 60px); }
+.foot-cta h2 { font-size: clamp(32px, 4.8vw, 60px); padding-block: .16em; } /* folga para o contorno dos glifos */ /* folga para acentos e descendentes */
 .form { display: grid; gap: 14px; }
 .form label { font: 600 13px/1 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
 .form-row { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -607,7 +608,7 @@ ul, ol { padding: 0; list-style: none; }
   .dots { grid-auto-flow: column; justify-content: center; order: 2; }
   .faq-who small { display: none; }
   .foot-lockup { width: 88vw; }
-  .foot-lockup .lk-sub { font-size: 28px; letter-spacing: 2.4px; } /* legível no celular (≈9px) */
+  .foot-lockup .lk-sub { font-size: 36px; letter-spacing: 1.5px; } /* ≥ 11px no celular (88vw de 1000 unidades) */
   .foot-lockup .lk-subg line { display: none; }
   .p1 { --dx: -26%; --r: -9deg; }
   .p3 { --dx: 26%; --r: 9deg; }
@@ -751,8 +752,8 @@ ul, ol { padding: 0; list-style: none; }
         </figure>
 
         <div class="hero-right">
-          <svg class="spark s1" aria-hidden="true"><use href="#i-spark"/></svg>
-          <svg class="spark s2" aria-hidden="true"><use href="#i-spark"/></svg>
+          <span class="spark s1" aria-hidden="true"><svg class="spark-in"><use href="#i-spark"/></svg></span>
+          <span class="spark s2" aria-hidden="true"><svg class="spark-in"><use href="#i-spark"/></svg></span>
           <h2 class="sr-only">Como começar</h2>
           <ol class="steps">
             <li>
@@ -1306,7 +1307,7 @@ ul, ol { padding: 0; list-style: none; }
       .from('.hero-title .line', { yPercent: 60, opacity: 0, duration: 0.9, stagger: 0.12 })
       .from('.panel', { y: 240, rotation: i => [11, 0, -11][i], opacity: 0, duration: 1.1, stagger: 0.12, ease: 'power4.out' }, '-=0.5')
       .from('.hero-left > *', { y: 26, opacity: 0, duration: 0.6, stagger: 0.08 }, '-=0.9')
-      .from('.spark', { scale: 0, rotation: -120, transformOrigin: '50% 50%', duration: 0.7, ease: 'back.out(2.2)', stagger: 0.15 }, '-=0.8')
+      .from('.spark-in', { scale: 0, rotation: -120, transformOrigin: '50% 50%', duration: 0.7, ease: 'back.out(2.2)', stagger: 0.15 }, '-=0.8')
       .from('.steps li', { y: 24, scale: 0.94, opacity: 0, duration: 0.5, stagger: 0.12 }, '-=0.6')
       .from('.hero-caption', { opacity: 0, duration: 0.4 }, '-=0.3');
 
@@ -1318,7 +1319,7 @@ ul, ol { padding: 0; list-style: none; }
     gsap.to('.hero-left', { y: -60, ease: 'none', scrollTrigger: heroST });
     gsap.to('.stage', { y: -150, ease: 'none', scrollTrigger: heroST });
     gsap.to('.hero-right', { y: -100, ease: 'none', scrollTrigger: heroST });
-    gsap.to('.hero-right .spark', { rotation: 180, transformOrigin: '50% 50%', ease: 'none', scrollTrigger: heroST });
+    gsap.fromTo('.hero-right .spark', { rotation: 0 }, { rotation: 180, transformOrigin: '50% 50%', ease: 'none', scrollTrigger: heroST });
 
     /* Revelação das seções: entra ao descer, sai ao subir (scrub, sem "once").
        data-reveal="N" define o deslocamento (camadas com profundidades diferentes). */

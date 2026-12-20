@@ -117,3 +117,9 @@
 {"em":"2026-12-20T11:57:56Z","tipo":"tarefa_criada","id":"T-0021","produto":"PRODUTO_001_valorum","fase":"—","responsavel":"Desenvolvedor Frontend"}
 {"em":"2026-12-20T12:00:08Z","tipo":"tarefa_estado","id":"T-0018","de":"EM_REVISAO","para":"APROVADO","por":"Engenheiro de Segurança"}
 {"em":"2026-12-20T12:00:08Z","tipo":"tarefa_estado","id":"T-0018","de":"APROVADO","para":"CONCLUIDO","por":"diretoria"}
+{"em":"2026-12-20T12:03:50Z","tipo":"tarefa_estado","id":"T-0020","de":"EM_REVISAO","para":"APROVADO","por":"Revisor de Código"}
+{"em":"2026-12-20T12:03:50Z","tipo":"tarefa_estado","id":"T-0020","de":"APROVADO","para":"CONCLUIDO","por":"diretoria"}
+{"em":"2026-12-20T12:06:34Z","tipo":"tarefa_estado","id":"T-0015","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
+{"em":"2026-12-20T12:11:03Z","tipo":"tarefa_estado","id":"T-0015","de":"EM_REVISAO","para":"APROVADO","por":"Revisor de Código"}
+{"em":"2026-12-20T12:11:03Z","tipo":"tarefa_estado","id":"T-0015","de":"APROVADO","para":"CONCLUIDO","por":"diretoria"}
+{"em":"2026-12-20T12:11:04Z","tipo":"tarefa_estado","id":"T-0021","de":"PENDENTE","para":"EM_EXECUCAO","por":"diretoria"}

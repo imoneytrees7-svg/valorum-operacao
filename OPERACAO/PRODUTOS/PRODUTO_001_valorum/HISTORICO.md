@@ -84,3 +84,9 @@
 - 2026-12-20T11:57:56Z — Tarefa T-0021 criada: Valorum: juntar branches (e2ee-sync + paridade-a/b/c) e corrigir menores de Cartões (herança [] , lançamento rápido sobrescreve cartões, associação em cópia, cards=[] no seletor, cardsForMonth malformado, validação no importBackup) (Desenvolvedor Frontend)
 - 2026-12-20T12:00:08Z — Tarefa T-0018: EM_REVISAO → APROVADO
 - 2026-12-20T12:00:08Z — Tarefa T-0018: APROVADO → CONCLUIDO
+- 2026-12-20T12:03:50Z — Tarefa T-0020: EM_REVISAO → APROVADO
+- 2026-12-20T12:03:50Z — Tarefa T-0020: APROVADO → CONCLUIDO
+- 2026-12-20T12:06:34Z — Tarefa T-0015: EM_EXECUCAO → EM_REVISAO
+- 2026-12-20T12:11:03Z — Tarefa T-0015: EM_REVISAO → APROVADO
+- 2026-12-20T12:11:03Z — Tarefa T-0015: APROVADO → CONCLUIDO
+- 2026-12-20T12:11:04Z — Tarefa T-0021: PENDENTE → EM_EXECUCAO
