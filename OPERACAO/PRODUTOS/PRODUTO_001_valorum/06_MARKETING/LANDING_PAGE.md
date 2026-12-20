@@ -1,0 +1,128 @@
+# Landing page da Valorum — rascunho privado
+- Produto: PRODUTO_001_valorum · Tarefa: T-0017 · Departamento: MARKETING
+- Autor: Designer de UI · Data: 2026-12-19 · Versão: v1
+- Arquivo: `06_MARKETING/landing/index.html` (um arquivo autocontido, 86.103 bytes)
+- Entradas: `06_MARKETING/BRIEFING_LANDING.md` (Parte 1 = regras; Parte 2 = prompt do humano), `referencia-tela-login.png`, `DIRETORIA/ANALISE_VALORUM.md`, `04_PRODUCAO/BASE_TECNICA.md`, `02_VALIDACAO/VALIDACAO.md`, `valorum-app/src/index.css` e `valorum-app/public/brand/`.
+
+> Situação: **rascunho para o humano ver**. Não foi publicado nem implantado. Antes de qualquer publicação pública, passa pelo Revisor de Conformidade BR e pelas pendências listadas no fim.
+
+## 1. Identidade aplicada
+
+| Elemento | Valor usado | Origem |
+|---|---|---|
+| Fundo escuro | `#08172b` (navy do app), com gradiente até `#0c1d35` e glow radial dourado e azul no hero | `index.css` (`--valorum-navy`) + prompt (gradiente radial sutil) |
+| Cards escuros | `#12233d`, borda `rgba(255,255,255,.09)` ou dourada `rgba(199,170,112,.5)` no estado ativo | Prompt (`#141E30`) ajustado ao navy do app |
+| Dourado principal | `#c7aa70` (app), com gradiente `#dcc28c → #c7aa70 → #b9995e` nos botões, como o botão "Entrar" da tela de login | `index.css` (`--valorum-gold`) + captura. O `#D4A853` do prompt foi trocado pelo dourado real do app |
+| Dourado para texto em fundo claro | `#8a6a2b` | O `#B88933` do prompt tem 3,15:1 sobre branco (reprova AA para texto pequeno). `#8a6a2b` dá 5,03:1 no branco e 4,60:1 no cinza gelo |
+| Fundos claros | `#ffffff` e `#f3f5f8`, alternados | Prompt |
+| Textos | `#f8fafc` / `#94a3b8` no escuro; `#08172b` / `#475569` no claro; navy sobre dourado | Prompt |
+| Wordmark | "VALORUM" em Libre Baskerville, tracking .16em, dourado | `index.css` usa Baskerville; Libre Baskerville é a versão do Google Fonts, com Baskerville e Georgia de fallback |
+| Emblema | PNG `public/brand/email-symbol.png` (6 KB, fundo transparente) embutido uma única vez como data: URI no CSS (`.emblem`) | `symbol.svg`/`lockup.svg` são máscaras com JPEG/PNG de 85–180 KB embutidos; o PNG de 6 KB é o mesmo desenho, bem mais leve |
+| Títulos | Space Grotesk 700, caixa alta, tracking -0,02em, entrelinha 0,98 | Prompt |
+| Corpo | Inter 400/500/600 | Prompt |
+| CTA | Pílula dourada com texto navy + círculo satélite com seta ↗; no hover, faixa de brilho metálico e seta gira 45° | Prompt |
+
+## 2. Seções e o que cada uma mostra
+
+| # | Seção | Fundo | Conteúdo e interação |
+|---|---|---|---|
+| A | Header | transparente → navy translúcido ao rolar | Emblema + VALORUM + "GESTÃO FINANCEIRA E PATRIMONIAL"; links Funcionalidades, Benefícios, Privacidade, Perguntas; "Entrar ↗" para https://www.valorumdash.com.br. Abaixo de 900px, botão "Menu" (aria-expanded, fecha com Esc) |
+| B | Hero | navy com glow radial | Headline "SEU PATRIMÔNIO / À VISTA, MÊS A MÊS"; subtítulo; CTA "Solicitar convite"; ponto dourado pulsante + "Acesso por convite" + 4 círculos com ícones dos módulos. Centro: fan-out 3D de 3 painéis do app (Visão do mês, Patrimônio, Cartões), feitos em HTML/CSS/SVG, com o rótulo "Exemplo ilustrativo de telas do app"; abrem mais no hover. Direita: 2 estrelas de 4 pontas e 3 etapas ligadas por linhas anguladas (↗ Solicite o convite, → Ative sua conta, ↘ Acompanhe mês a mês). Ao carregar: fade-up da headline, painéis sobem e abrem em leque, estrelas com scale-in, etapas em pop-in escalonado |
+| C | Sobre | branco | "SOBRE A VALORUM / CONHEÇA A VALORUM" + parágrafo do que a Valorum é e não é. Grid 50/25/25: card dourado "12 meses lado a lado" (com barras decorativas J–D), card navy "Funciona sem internet", card gelo "Cópia local criptografada". Entrada em cascata |
+| D | Funcionalidades | cinza gelo | "O MÊS E O PATRIMÔNIO NA MESMA PLATAFORMA". Lista 01–04 (Meses e lançamentos; Patrimônio e investimentos; Cartões e compras parceladas; Planejamento e checklist). Hover (desktop) ou clique/toque: a linha vira navy com borda dourada, o círculo fica dourado com a seta girando, e surge o card flutuante com barra segmentada, legenda e lista com ícone, nome, data e badge (dourado = Pago/Recebido/Feito; navy = Pendente/Previsto/A fazer), rotulado "Exemplo ilustrativo". Setas ↑ ↓ navegam. No celular vira acordeão |
+| E | Benefícios | branco | 3 dots verticais (role=tablist; ativo dourado com anel externo; setas e Home/End) + composição de 2 peças em pé que trocam com rotação: (1) duas telas do app, (2) dois cartões genéricos sem marca ("Seu cartão"), (3) tela de cofre bloqueado + arquivo de backup. Direita: "SEM PLANILHA, SEM FÓRMULA" / "SEUS CARTÕES, ORGANIZADOS" / "PRIVADO POR PADRÃO", 3 itens com ícones em círculos gelo, CTA dourado |
+| F | Privacidade | navy | "PRIVACIDADE / SEUS DADOS, SUA CHAVE". Bento: coluna com "256 bits" (AES-GCM, PBKDF2 600 mil iterações) e a nota "Na nova versão: sincronização com a nuvem criptografada de ponta a ponta"; grade 2×2 alternando dourado e navy com borda dourada (Sem senha do banco, Funciona offline, Backup protegido, Acesso individual), scale leve no hover; chamada "QUER ORGANIZAR O SEU PATRIMÔNIO?" + pílula gelo "Solicitar convite" |
+| G | Perguntas frequentes | cinza gelo | Eyebrow dourado escuro + aspas douradas grandes; pergunta em caixa alta e resposta em texto grande navy; rodapé com emblema + "Valorum" e botões ← → (fade/slide), contador 01/06, setas do teclado. 6 perguntas: é banco?, senha do banco?, sem internet?, como ter acesso?, quanto custa?, dados protegidos? |
+| H | Footer (opção B) | navy | Wordmark "valorum" gigante em 3D extrudado dourado (10 camadas de text-shadow + sombra), sobrepondo a transição gelo → navy e subindo com o scroll; "ASSUMA O CONTROLE DO SEU FUTURO PATRIMONIAL"; formulário "Solicitar convite" (não envia nada); 4 colunas (Soluções, Empresa, Recursos, Suporte) com âncoras internas; termos e privacidade como texto "(em preparação)"; "© 2026 Valorum · Não é banco nem instituição financeira." Sem ícones de redes sociais |
+
+## 3. Pedido do prompt → como foi atendido
+
+| Pedido no prompt | Como foi atendido / o que foi trocado e por quê (Parte 1) |
+|---|---|
+| Paleta Midnight Navy & Champagne Gold | Atendido com os valores reais do app (`#08172b`, `#c7aa70`), que batem com a tela de login. `#B88933` escurecido para `#8a6a2b` por contraste AA |
+| Wordmark serifado + emblema + subtítulo com tracking largo | Atendido (Libre Baskerville + emblema PNG do app) |
+| Títulos Space Grotesk caixa alta; corpo Inter | Atendido |
+| CTA pílula dourada + círculo ↗ com brilho e rotação no hover | Atendido |
+| Header com 4 links (Soluções, Funcionalidades, Benefícios, Parceiros) | Trocado por Funcionalidades, Benefícios, Privacidade, Perguntas: são as seções reais. "Parceiros" não existe (Parte 1) |
+| Headline "PROTEJA E MULTIPLIQUE SEU PATRIMÔNIO" | Trocada por "SEU PATRIMÔNIO / À VISTA, MÊS A MÊS": promessa de multiplicar é promessa de enriquecimento (proibida) |
+| "Clientes Ativos 95K+" com avatares | Trocado por ponto dourado pulsante + "Acesso por convite" + 4 círculos com ícones dos módulos, na mesma posição e com a mesma animação. Número inventado e sem avatares de pessoas |
+| 3 cartões Valorum (dourado, platina, navy) em fan-out 3D | Mantido o fan-out 3D com 3 **painéis do app** (Visão do mês, Patrimônio, Cartões), rotulados "Exemplo ilustrativo". Cartões com a marca sugeririam que a Valorum emite cartão |
+| Etapas Diagnóstico / Estruturação / Gestão contínua | Trocadas pelo fluxo real: solicitar convite → ativar a conta (nome de usuário e senha) → acompanhar mês a mês |
+| Métricas 500k / 98% / 24K | Trocadas por fatos do produto: "12 meses lado a lado", "Funciona sem internet", "Cópia local criptografada". Sem porcentagens |
+| Título "PLATAFORMA COMPLETA PARA SEU PATRIMÔNIO" | Trocado por "O MÊS E O PATRIMÔNIO NA MESMA PLATAFORMA": "completa" é afirmação sem como comprovar |
+| Funcionalidades (transações seguras, integração em tempo real, monitoramento) | Trocadas pelos 4 módulos reais: meses e lançamentos, patrimônio e investimentos, cartões e parcelas, planejamento e checklist |
+| Card flutuante com 67% / 14% / 19% e pessoas | Mantido como mockup: barra segmentada sem porcentagens, lançamentos de uma pessoa (Aluguel, Mercado, Fatura do cartão etc.), rótulo "Exemplo ilustrativo". Badges dourado/navy como pedido |
+| Benefícios com 2 cartões Valorum e "EXPERIÊNCIA INTERNACIONAL" | Três slides com benefícios reais; o slide de cartões usa cartões genéricos "Seu cartão", sem marca, com rótulo "cartões genéricos, sem marca". "Experiência internacional" não existe e virou "SEM PLANILHA, SEM FÓRMULA" |
+| Parceiros: 98%, logos de meios de pagamento, "VAMOS TRABALHAR JUNTOS" | Virou "Privacidade / Seus dados, sua chave" com o mesmo bento (coluna com destaque grande + 2×2 + chamada com pílula branca). Sem logos de terceiros nem porcentagem; CTA "Solicitar convite" |
+| Depoimentos com avatar, nome e cargo | Viraram "Perguntas frequentes" no mesmo layout (aspas, texto grande, setas ← →). Sem nome, cargo ou foto de pessoa |
+| CTA "COMEÇAR AGORA" | Trocado por "SOLICITAR CONVITE"; "ENTRAR" leva a https://www.valorumdash.com.br. Sem preço, plano, "grátis" ou garantia |
+| Footer 3D, opção A ou B | Opção B (navy com wordmark dourado), como pedido pela Diretoria |
+| Ícones sociais e links do footer | Sem redes sociais (não existem perfis confirmados); links são âncoras internas; Termos e Política de privacidade como texto "(em preparação)" |
+| Formulário | Não existia no prompt; foi incluído para o CTA ter destino. O envio é bloqueado (preventDefault) e a mensagem diz "Pedido não enviado: esta é uma página de demonstração" e aponta a opção "Solicitar convite" da tela de entrada do app. Nada é guardado |
+| React / Next.js + Tailwind + Framer Motion | Adaptado: um `index.html` com CSS próprio e GSAP 3.12.5 + ScrollTrigger (cdnjs), porque instalar pacotes exige aprovação. Tailwind CDN não foi usado (CSS escrito à mão é menor e não depende de compilação no navegador). Port para Next.js fica pendente |
+
+## 4. Afirmações comerciais da página e fonte interna
+
+| Afirmação na página | Fonte | Depende da nova versão? |
+|---|---|---|
+| App de controle financeiro e patrimonial pessoal; não é banco, não guarda dinheiro, não emite cartão, não faz transações | BRIEFING Parte 1; ANALISE §1 (não há cobrança, transação ou integração bancária) | Não |
+| Não pede a senha do banco; nada é puxado da conta bancária; você registra | BASE_TECNICA §3 (entradas = formulários, backup JSON; sem integração bancária); VALIDACAO §4 ("sem senha do banco") | Não |
+| Acesso individual, por convite; cada pedido é analisado antes da liberação | ANALISE §1 (convite/aprovação manual); BASE_TECNICA §3.3 itens 1, 5 e 6; tela de login ("Acesso individual") | Não |
+| Conta liberada com e-mail confirmado | BASE_TECNICA §3.3 item 5 (`email_confirmed_at`) | Não |
+| Ativação: escolher nome de usuário e senha | BASE_TECNICA §3.3 itens 2 e 5 (`updateUser({password})`, `valorum_activate`) | Não |
+| Pedir acesso na tela de entrada ("Solicitar convite") | BASE_TECNICA §3.3 item 1 (modo `request`); tela de login | Não |
+| Funciona sem internet depois do primeiro acesso no aparelho; sincroniza quando a conexão volta | BASE_TECNICA §3.3 itens 7 e 10 (modo offline com cofre local; sync quando a conexão volta) e §4.2; tela de login ("Acesso offline") | Não |
+| Cópia local criptografada, chave derivada da senha | BASE_TECNICA §3.3 item 7 (AES-GCM 256, PBKDF2-SHA-256 600.000 iterações); ANALISE §1; tela de login | Não |
+| "256 bits", "PBKDF2, 600 mil iterações", chave só na memória enquanto o app está aberto | BASE_TECNICA §3.3 item 7 (chave "só em memória") | Não |
+| Backup protegido, exportar e importar cópia cifrada, senha de backup de 12 a 128 caracteres | BASE_TECNICA resumo ("backup cifrado ou legível"); ANALISE §1; `valorum-app/src/offline` (mensagem "Use uma senha de backup de 12 a 128 caracteres.") | Não |
+| **Sincronização com a nuvem criptografada de ponta a ponta** | D-009 / T-0011 (E2EE implementado na versão nova). Na produção atual o payload sincronizado é JSON legível (BASE_TECNICA §3.4; VALIDACAO R1) | **Sim.** Aparece sempre com "na nova versão" (bento de Privacidade e pergunta 6). Se a página for ao ar antes do lançamento, manter a ressalva; se o lançamento não acontecer, retirar |
+| 12 meses lado a lado / painel anual | BASE_TECNICA §3.2 (`DashboardAnual`) e §4.1 ("Meses do ano", "Consolidado dos meses") | Não |
+| Receitas e despesas por categoria, previsto e realizado, saldo anterior transportado | ANALISE §3 item 7 ("Meses" previsto × real); BASE_TECNICA §4.1 (lançamento com categoria, "Transportar o último saldo anterior") | Só existem na produção (25/10), não na base local; a nova versão precisa manter |
+| Ações, FIIs, renda fixa, evolução patrimonial, proventos, planejador de renda e aportes | BASE_TECNICA §4.1 (módulo Patrimônio da produção) | Idem: produção, não na base local |
+| Cadastro de cartões, compras parceladas, valor da parcela, parcelas nos meses seguintes | BASE_TECNICA §4.1 (Cartões da produção) e §3.2 (`installments.ts`) | Idem |
+| Projeções do ano e checklist mensal | BASE_TECNICA §3.2 (`FinancialForecast`, `Checklist`) | Não |
+| Distribuição da renda e sobra do mês; gráficos prontos | BASE_TECNICA §4.1 ("Distribuição da renda mensal", "Sobra do mês"); §3.2 (`MonthPieChart`) | Produção |
+| Ocultar valores | BASE_TECNICA §4.1 ("Ocultar valores") | Produção |
+| O preço ainda não foi definido; pedir convite não gera cobrança | ANALISE §1 (sem cobrança); A-0002 pendente | Não. Atualizar quando o preço for aprovado |
+
+Valores dentro dos mockups (R$ 1.350, R$ 84.200, 48%/32%/20%, parcelas 3/10 etc.) são exemplos de interface, não resultados nem números da empresa, e estão rotulados "Exemplo ilustrativo".
+
+Não aparecem na página: número de clientes, depoimentos, parceiros, porcentagem de satisfação, escassez, urgência, "grátis", garantia, preço, promessa de ganho e a frase "nem nós vemos seus números".
+
+## 5. Bibliotecas e recursos externos
+
+| Recurso | Versão / origem | Uso |
+|---|---|---|
+| GSAP | 3.12.5, `cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js` | Timeline do hero, parallax |
+| ScrollTrigger | 3.12.5, mesmo caminho | Revelação em cascata (`batch`) e subida do wordmark 3D |
+| Google Fonts | Inter, Libre Baskerville, Space Grotesk via `fonts.googleapis.com` | Tipografia |
+| Emblema | PNG do app em data: URI (1 ocorrência) | Header, perguntas, rodapé |
+
+Sem fetch, sem imagens remotas, sem service worker, sem alert. Único link externo: `https://www.valorumdash.com.br` (3 ocorrências). Se o GSAP não carregar, a página fica inteira visível e estática (o conteúdo só é escondido para animar quando o GSAP está presente). O script principal fica no fim do body, envolto em `{ }`. Há também o script padrão de restauração de campos do ambiente de prévia (`claude.hot`), que só repõe o e-mail digitado se a prévia recarregar.
+
+## 6. Testes feitos (2026-12-19)
+
+Feitos com Microsoft Edge headless (playwright-core da cópia `valorum-app`, sem instalar nada), abrindo o arquivo local.
+
+| Teste | Resultado |
+|---|---|
+| Largura sem estouro (`scrollWidth = innerWidth`) | OK em 360, 414, 768, 1024, 1280, 1440 e 1920 px. Na primeira rodada, 360px estourava (wordmark 3D com mínimo de 84px e slides de perguntas deslocados); corrigido com `clamp(64px, 20vw, 290px)`, `overflow-x: clip` no footer e `overflow: hidden` no palco das perguntas |
+| Erros de JavaScript | Nenhum em todas as larguras |
+| Interações | Clique em 03 abre o card (aria-expanded=true); dot 2 troca o slide e o painel; → nas perguntas vai para 02/06; envio do formulário mostra "Pedido não enviado: esta é uma página de demonstração…" e nada sai da página |
+| Alvos de toque | Todos os links, botões e campos com 44px ou mais (marca e link "Entrar" do formulário corrigidos para 44px) |
+| Movimento reduzido | Com `prefers-reduced-motion: reduce`, o GSAP não roda e o CSS zera animações e transições (inclusive o pulso); a página fica completa e estática (conferido em 1440px) |
+| Foco visível | Contorno 2px dourado claro nas seções escuras e dourado escuro (`#8a6a2b`) nas claras; link "Pular para o conteúdo" |
+| Contraste (WCAG 2.x) | Navy sobre dourado 8,06:1 (gradiente: 6,66 a 10,39); dourado sobre navy 8,06:1 e sobre card 7,06:1; `#8a6a2b` sobre branco 5,03:1 e sobre gelo 4,60:1; `#94a3b8` sobre navy 7,01:1 e sobre card 6,14:1; `#475569` sobre branco 7,58:1 e sobre gelo 6,94:1; texto `#1f2a37` no card dourado 6,52:1; links do rodapé 12,11:1; placeholder 5,46:1. Todos AA |
+| Capturas conferidas | Página inteira em 1280 e 360 px; hero, benefícios e rodapé em 360 px |
+
+Não testado: leitor de tela real, Safari/iOS e Firefox, e o ambiente de prévia com CSP (a Diretoria publica).
+
+## 7. Pendências
+
+1. **Port para Next.js + Tailwind + Framer Motion**: depende de aprovar a instalação de pacotes. A estrutura (tokens, seções, estados) já está pronta para virar componentes.
+2. **Termos de uso e Política de privacidade**: não existem; aparecem como texto "(em preparação)". Obrigatórios antes de coletar e-mail de verdade (LGPD) e antes de vender (CDC).
+3. **Preço**: aguarda A-0002. A página diz que o preço não foi definido; atualizar a pergunta "Quanto custa?" quando houver decisão.
+4. **Afirmação de E2EE**: só com "na nova versão" até o lançamento da versão com D-009. Revisar no dia do lançamento.
+5. **Formulário de convite**: hoje não envia nada. Ligar ao fluxo real (`valorum_access_requests` ou link para a tela de entrada) exige decisão e revisão de LGPD.
+6. **Recursos da produção (25/10)**: Patrimônio, Cartões, ocultar valores e lançamento rápido estão na produção mas não na base local. Se a nova versão sair da base local sem esses módulos, as seções 02/03 e os benefícios precisam ser revistos.
+7. **Revisão de conformidade (Revisor de Conformidade BR)** antes de qualquer publicação pública: CDC, LGPD, CONAR e a coerência das afirmações da seção 4.

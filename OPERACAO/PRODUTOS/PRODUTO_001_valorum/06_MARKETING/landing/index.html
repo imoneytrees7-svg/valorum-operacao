@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valorum — Gestão financeira e patrimonial</title>
+<meta name="claude:search" content="Landing page da Valorum, app de controle financeiro e patrimonial pessoal com acesso por convite. Apresenta meses e lançamentos, patrimônio, cartões parcelados, planejamento e a cópia local criptografada, em azul-marinho e dourado. Tem lista interativa de funcionalidades, perguntas frequentes e um rodapé com o nome valorum em 3D.">
+<meta name="description" content="Valorum: controle financeiro e patrimonial pessoal, visual e sem planilha. Acesso individual, por convite.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Baskerville:wght@400;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   Design tokens — Valorum (Midnight Navy & Champagne Gold)
+   Navy e dourado vêm do app (src/index.css): #08172b e #c7aa70.
+   ========================================================= */
+:root {
+  color-scheme: dark;
+  --navy: #08172b;          /* fundo principal (app) */
+  --navy-2: #0c1d35;        /* gradiente do hero */
+  --surface: #12233d;       /* cards escuros */
+  --surface-2: #182c48;
+  --line-d: rgba(255, 255, 255, 0.09);
+  --line-gold: rgba(199, 170, 112, 0.5);
+  --gold: #c7aa70;          /* dourado do app */
+  --gold-hi: #dcc28c;       /* brilho do botão (tela de login) */
+  --gold-lo: #a88b52;       /* borda dourada do app */
+  --gold-ink: #8a6a2b;      /* dourado escuro para texto em fundo claro (AA 5,0:1) */
+  --white: #ffffff;
+  --ice: #f3f5f8;
+  --ink: #08172b;           /* títulos em fundo claro */
+  --ink-2: #475569;         /* descrições em fundo claro */
+  --text-d: #f8fafc;        /* títulos em fundo escuro */
+  --muted-d: #94a3b8;       /* labels em fundo escuro */
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-brand: "Libre Baskerville", Baskerville, "Baskerville Old Face", Georgia, serif;
+  --radius: 20px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --focus: var(--gold-hi);
+}
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body {
+  margin: 0;
+  background: var(--navy);
+  color: var(--text-d);
+  font: 16px/1.6 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+h1, h2, h3, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 8px; }
+.light { --focus: var(--gold-ink); }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip {
+  position: absolute; left: 16px; top: -60px; z-index: 100;
+  background: var(--gold); color: var(--navy); padding: 12px 18px; border-radius: 10px;
+  font-weight: 600; text-decoration: none;
+}
+.skip:focus { top: 12px; }
+
+.wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
+.ico { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* ---------- Tipografia ---------- */
+.display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+}
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font: 600 12px/1 var(--font-display);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 18px;
+}
+.eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; }
+.light .eyebrow { color: var(--gold-ink); }
+.h2 { font-size: clamp(32px, 5vw, 56px); }
+.lede { font-size: 17px; color: var(--ink-2); max-width: 46ch; }
+.dark .lede { color: var(--muted-d); }
+.tag-ilustr {
+  display: inline-block; font-size: 12px; letter-spacing: .02em;
+  color: var(--muted-d); border: 1px dashed rgba(148, 163, 184, .45);
+  border-radius: 999px; padding: 3px 10px;
+}
+.light .tag-ilustr { color: var(--ink-2); border-color: rgba(71, 85, 105, .4); }
+
+/* ---------- Botões ---------- */
+.cta {
+  display: inline-flex; align-items: center; gap: 6px;
+  text-decoration: none; border: 0; background: none; padding: 0; cursor: pointer;
+  border-radius: 999px;
+}
+.cta-label {
+  position: relative; overflow: hidden;
+  display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--gold-hi) 0%, var(--gold) 55%, #b9995e 100%);
+  color: var(--navy);
+  font: 700 14px/1 var(--font-display);
+  letter-spacing: 0.08em; text-transform: uppercase;
+  box-shadow: 0 10px 30px -12px rgba(199, 170, 112, .55), inset 0 1px 0 rgba(255,255,255,.35);
+}
+.cta-label::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.55) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform .7s var(--ease);
+}
+.cta-orb {
+  width: 52px; height: 52px; border-radius: 50%; flex: none;
+  display: grid; place-items: center;
+  background: var(--gold); color: var(--navy);
+  transition: transform .35s var(--ease), background .3s;
+}
+.cta-orb .ico { transition: transform .35s var(--ease); }
+.cta:hover .cta-label::after, .cta:focus-visible .cta-label::after { transform: translateX(120%); }
+.cta:hover .cta-orb, .cta:focus-visible .cta-orb { background: var(--gold-hi); transform: translateX(3px); }
+.cta:hover .cta-orb .ico, .cta:focus-visible .cta-orb .ico { transform: rotate(45deg); }
+.cta--light .cta-label { background: var(--ice); color: var(--navy); box-shadow: none; }
+.cta--light .cta-orb { background: var(--white); }
+
+/* ---------- Header ---------- */
+.top {
+  position: sticky; top: 0; z-index: 50;
+  transition: background .35s, box-shadow .35s, backdrop-filter .35s;
+}
+.top.scrolled {
+  background: rgba(8, 23, 43, .86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 1px 0 var(--line-d);
+}
+.top-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; }
+.brand { display: flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; color: var(--gold); }
+.emblem {
+  display: block; width: 44px; aspect-ratio: 280 / 185; flex: none;
+  background: url("data:image/png;base64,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") center / contain no-repeat;
+}
+.brand-txt { display: flex; flex-direction: column; line-height: 1; }
+.wordmark { font: 400 21px/1 var(--font-brand); letter-spacing: .16em; color: var(--gold); }
+.brand-sub { margin-top: 6px; font: 600 8px/1 var(--font-body); letter-spacing: .2em; color: #cbb889; }
+.nav { display: flex; gap: 4px; }
+.nav a {
+  text-decoration: none; font-size: 14px; font-weight: 500; color: #cbd5e1;
+  padding: 0 14px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 999px;
+  transition: color .2s, background .2s;
+}
+.nav a:hover { color: var(--white); background: rgba(255,255,255,.06); }
+.top-act { display: flex; align-items: center; gap: 8px; }
+.enter {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px;
+  border: 1px solid var(--line-gold); border-radius: 999px;
+  color: var(--gold-hi); text-decoration: none; font: 600 14px/1 var(--font-display); letter-spacing: .04em;
+  transition: background .25s, color .25s;
+}
+.enter .ico { width: 16px; height: 16px; transition: transform .3s var(--ease); }
+.enter:hover { background: var(--gold); color: var(--navy); }
+.enter:hover .ico { transform: rotate(45deg); }
+.menu-btn {
+  display: none; min-height: 44px; min-width: 44px; padding: 0 14px;
+  background: transparent; border: 1px solid var(--line-d); border-radius: 999px; cursor: pointer;
+  font-size: 14px; font-weight: 500;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  margin-top: -76px; padding: 120px 0 72px;
+  background:
+    radial-gradient(60% 55% at 72% 18%, rgba(199, 170, 112, .13), transparent 70%),
+    radial-gradient(55% 60% at 18% 85%, rgba(32, 72, 128, .45), transparent 70%),
+    linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%);
+  overflow: hidden;
+}
+.hero::after { /* granulado sutil */
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background-image: radial-gradient(rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 3px 3px;
+}
+.hero .wrap { position: relative; z-index: 1; }
+.hero-title { font-size: clamp(40px, 8.6vw, 124px); color: var(--text-d); }
+.hero-title .line { display: block; }
+.hero-title .line + .line { padding-left: clamp(0px, 9vw, 150px); }
+.hero-grid {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 48px); align-items: center; margin-top: clamp(28px, 4vw, 52px);
+}
+.hero-left { display: grid; gap: 28px; align-content: start; }
+.hero-left p { color: var(--muted-d); font-size: 17px; max-width: 34ch; }
+.hero-left p strong { color: var(--text-d); font-weight: 600; }
+.invite { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.pulse { position: relative; width: 12px; height: 12px; flex: none; }
+.pulse::before, .pulse::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--gold); }
+.pulse::after { animation: pulse 2.2s var(--ease) infinite; }
+@keyframes pulse { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(3.2); opacity: 0; } }
+.invite-txt { font: 600 14px/1.2 var(--font-display); letter-spacing: .06em; text-transform: uppercase; }
+.invite-txt small { display: block; margin-top: 4px; font: 400 13px/1.3 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--muted-d); }
+.mods { display: flex; }
+.mods span {
+  width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--surface); border: 2px solid var(--navy); color: var(--gold);
+  margin-left: -8px;
+}
+.mods span:first-child { margin-left: 0; }
+.mods .ico { width: 18px; height: 18px; }
+
+/* Fan-out dos painéis */
+.fan { position: relative; display: grid; justify-items: center; gap: 14px; }
+.stage { position: relative; width: 100%; height: clamp(330px, 36vw, 440px); perspective: 1400px; }
+.panel {
+  --w: min(236px, 54vw);
+  position: absolute; left: 50%; top: 4%;
+  width: var(--w); padding: 16px;
+  translate: calc(-50% + var(--dx)) var(--dy);
+  rotate: var(--r);
+  border-radius: 22px;
+  background: linear-gradient(160deg, #152a47 0%, #0e1f37 100%);
+  border: 1px solid var(--line-d);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(255,255,255,.06);
+  color: var(--text-d);
+  font-size: 12px; line-height: 1.35;
+  transition: translate .6s var(--ease), rotate .6s var(--ease);
+}
+.p1 { --dx: -34%; --dy: 8%; --r: -11deg; z-index: 1; }
+.p2 { --dx: 0%; --dy: 0%; --r: 0deg; z-index: 3; border-color: var(--line-gold); }
+.p3 { --dx: 34%; --dy: 8%; --r: 11deg; z-index: 2; }
+.stage:hover .p1 { --dx: -42%; --r: -15deg; }
+.stage:hover .p3 { --dx: 42%; --r: 15deg; }
+.pn-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.pn-title { font: 600 13px/1 var(--font-display); letter-spacing: .02em; }
+.pn-chip { font-size: 12px; color: var(--gold); border: 1px solid var(--line-gold); border-radius: 999px; padding: 2px 8px; }
+.pn-big { font: 700 24px/1 var(--font-display); margin: 4px 0 2px; }
+.pn-muted { color: var(--muted-d); }
+.pn-row { display: flex; justify-content: space-between; gap: 8px; padding: 7px 0; border-top: 1px solid var(--line-d); }
+.pn-bar { height: 6px; border-radius: 6px; background: rgba(255,255,255,.08); margin-top: 6px; overflow: hidden; }
+.pn-bar i { display: block; height: 100%; border-radius: inherit; background: var(--gold); }
+.pn-bar i.n { background: #5b7bab; }
+.pn-chart { width: 100%; height: 70px; margin: 6px 0 8px; }
+.gcard {
+  height: 64px; border-radius: 12px; margin-bottom: 10px; padding: 10px 12px;
+  background: linear-gradient(135deg, #1d3557, #0f2340); border: 1px solid var(--line-d);
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.chip { width: 26px; height: 19px; border-radius: 5px; background: linear-gradient(135deg, var(--gold-hi), var(--gold-lo)); }
+.hero-caption { display: flex; justify-content: center; }
+
+/* Etapas */
+.hero-right { position: relative; padding-top: 56px; }
+.spark { position: absolute; fill: var(--gold); }
+.spark.s1 { width: 34px; height: 34px; top: 0; right: 18%; }
+.spark.s2 { width: 18px; height: 18px; top: 34px; right: 6%; fill: var(--gold-hi); }
+.steps { display: grid; gap: 30px; counter-reset: step; }
+.steps li { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; align-items: start; }
+.steps li:nth-child(2) { margin-left: clamp(0px, 2vw, 26px); }
+.steps li:nth-child(3) { margin-left: clamp(0px, 4vw, 52px); }
+.steps li + li::before { /* linha fina angulada ligando as etapas */
+  content: ""; position: absolute; left: 21px; top: -30px; width: 1px; height: 30px;
+  background: linear-gradient(var(--gold), transparent);
+  transform: skewX(-38deg); transform-origin: bottom;
+}
+.step-ic {
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  border: 1px solid var(--line-gold); color: var(--gold); font: 600 18px/1 var(--font-display);
+  background: rgba(199, 170, 112, .06);
+}
+.step-k { font: 600 12px/1 var(--font-display); letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+.steps strong { display: block; margin: 6px 0 4px; font: 600 18px/1.2 var(--font-display); }
+.steps p { color: var(--muted-d); font-size: 14px; }
+
+/* ---------- Seções ---------- */
+.sec { padding: clamp(72px, 10vw, 128px) 0; }
+.light { color: var(--ink); }
+.bg-white { background: var(--white); }
+.bg-ice { background: var(--ice); }
+.bg-navy {
+  background:
+    radial-gradient(50% 60% at 85% 0%, rgba(199,170,112,.08), transparent 70%),
+    var(--navy);
+}
+.sec-head {
+  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(20px, 5vw, 80px); align-items: end; margin-bottom: clamp(40px, 6vw, 72px);
+}
+
+/* Sobre — grid assimétrico */
+.stats { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
+.stat {
+  position: relative; overflow: hidden;
+  border-radius: var(--radius); padding: clamp(24px, 3vw, 36px);
+  display: flex; flex-direction: column; gap: 18px; min-height: 300px;
+  transition: transform .4s var(--ease), box-shadow .4s var(--ease);
+}
+.stat:hover { transform: translateY(-4px); box-shadow: 0 24px 50px -28px rgba(8, 23, 43, .45); }
+.stat-ic { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; }
+.stat-big { font: 700 clamp(30px, 3.6vw, 46px)/1 var(--font-display); letter-spacing: -.02em; text-transform: uppercase; }
+.stat p { font-size: 15px; max-width: 40ch; }
+.stat--navy .stat-big, .stat--ice .stat-big { font-size: clamp(24px, 2.3vw, 32px); overflow-wrap: anywhere; }
+.stat--gold { background: linear-gradient(140deg, var(--gold-hi), var(--gold) 60%, #b89a60); color: var(--navy); }
+.stat--gold .stat-ic { background: var(--navy); color: var(--gold); }
+.stat--gold p { color: #1f2a37; }
+.stat--navy { background: var(--navy); color: var(--text-d); --focus: var(--gold-hi); }
+.stat--navy .stat-ic { background: var(--surface-2); color: var(--gold); }
+.stat--navy p { color: var(--muted-d); }
+.stat--ice { background: var(--ice); color: var(--ink); }
+.stat--ice .stat-ic { background: var(--white); color: var(--gold-ink); }
+.stat--ice p { color: var(--ink-2); }
+.months { margin-top: auto; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; align-items: end; height: 92px; }
+.months span { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; height: 100%; font: 600 12px/1 var(--font-display); }
+.months i { display: block; width: 100%; border-radius: 6px 6px 3px 3px; background: rgba(8, 23, 43, .82); }
+.months span:nth-child(odd) i { background: rgba(8, 23, 43, .55); }
+
+/* Funcionalidades — lista interativa */
+.feat-list { border-top: 1px solid rgba(8, 23, 43, .12); }
+.feat { position: relative; border-bottom: 1px solid rgba(8, 23, 43, .12); }
+.feat-row {
+  width: 100%; display: grid; grid-template-columns: 64px minmax(0, 1fr) 56px;
+  align-items: center; gap: 20px; text-align: left; cursor: pointer;
+  background: transparent; border: 1px solid transparent; border-radius: 18px;
+  padding: 26px clamp(12px, 2vw, 28px); margin: 6px 0;
+  color: var(--ink);
+  transition: background .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease);
+}
+.feat-n { font: 600 15px/1 var(--font-display); color: var(--gold-ink); letter-spacing: .08em; }
+.feat-t { display: block; font: 700 clamp(22px, 2.8vw, 34px)/1.05 var(--font-display); text-transform: uppercase; letter-spacing: -.01em; }
+.feat-d { display: block; margin-top: 8px; font-size: 15px; color: var(--ink-2); max-width: 44ch; transition: color .35s; }
+.orb {
+  width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
+  border: 1px solid rgba(8, 23, 43, .2); color: var(--ink);
+  transition: background .35s, color .35s, border-color .35s, transform .35s var(--ease);
+}
+.feat.on .feat-row { background: var(--navy); color: var(--text-d); border-color: var(--line-gold); --focus: var(--gold-hi); }
+.feat.on .feat-n { color: var(--gold); }
+.feat.on .feat-d { color: var(--muted-d); }
+.feat.on .orb { background: var(--gold); border-color: var(--gold); color: var(--navy); transform: rotate(45deg); }
+.feat-pop {
+  position: absolute; z-index: 6; right: 104px; top: 50%; width: min(340px, 34%);
+  translate: 0 -50%;
+  background: var(--white); color: var(--ink);
+  border-radius: 18px; padding: 18px;
+  box-shadow: 0 30px 60px -24px rgba(8, 23, 43, .45), 0 0 0 1px rgba(8, 23, 43, .06);
+  opacity: 0; visibility: hidden; transform: translateY(16px) scale(.96);
+  transition: opacity .35s var(--ease), transform .45s var(--ease), visibility 0s linear .45s;
+  pointer-events: none;
+}
+.feat.on .feat-pop { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; pointer-events: auto; }
+.pop-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+.pop-head strong { font: 600 14px/1.2 var(--font-display); }
+.seg { display: flex; gap: 4px; height: 8px; margin: 4px 0 6px; }
+.seg i { border-radius: 4px; background: #dfe4ec; }
+.seg i.g { background: var(--gold); }
+.seg i.n { background: var(--navy); }
+.seg-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--ink-2); margin-bottom: 8px; }
+.seg-legend span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; background: #dfe4ec; vertical-align: 0; }
+.seg-legend .g::before { background: var(--gold); }
+.seg-legend .n::before { background: var(--navy); }
+.pop-list li { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 9px 0; border-top: 1px solid #edf0f4; }
+.pop-ic { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--ice); color: var(--gold-ink); }
+.pop-ic .ico { width: 17px; height: 17px; }
+.pop-list b { display: block; font-size: 14px; font-weight: 600; }
+.pop-list small { font-size: 12px; color: var(--ink-2); }
+.badge { font: 700 11px/1 var(--font-display); letter-spacing: .08em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; white-space: nowrap; }
+.badge.ok { background: var(--gold); color: var(--navy); }
+.badge.wait { background: var(--navy); color: var(--white); }
+.pop-foot { margin-top: 10px; display: flex; justify-content: flex-end; }
+
+/* Benefícios */
+.ben { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+.ben-vis { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: clamp(12px, 3vw, 36px); align-items: center; }
+.dots { display: grid; gap: 6px; justify-items: center; }
+.dot {
+  width: 44px; height: 44px; display: grid; place-items: center; cursor: pointer;
+  background: none; border: 0; border-radius: 50%;
+}
+.dot span { width: 10px; height: 10px; border-radius: 50%; background: #c5ccd6; transition: background .3s, box-shadow .3s, transform .3s; }
+.dot[aria-selected="true"] span { background: var(--gold); box-shadow: 0 0 0 5px var(--white), 0 0 0 6.5px var(--gold); transform: scale(1.1); }
+.ben-stage { position: relative; height: clamp(360px, 42vw, 480px); perspective: 1200px; }
+.ben-slide { position: absolute; inset: 0; }
+.piece {
+  position: absolute; top: 50%; left: 50%;
+  border-radius: 26px; padding: 18px; font-size: 12px; line-height: 1.35;
+  transition: opacity .6s var(--ease), transform .8s var(--ease);
+  opacity: 0;
+}
+.piece.front { transform: translate(-30%, -46%) rotate(10deg) translateY(30px); z-index: 2; }
+.piece.back { transform: translate(-78%, -54%) rotate(-14deg) translateY(30px); z-index: 1; }
+.ben-slide.on .piece { opacity: 1; }
+.ben-slide.on .piece.front { transform: translate(-30%, -46%) rotate(5deg); }
+.ben-slide.on .piece.back { transform: translate(-78%, -54%) rotate(-7deg); }
+.phone {
+  width: min(200px, 44vw); aspect-ratio: 9 / 18;
+  background: linear-gradient(170deg, #142948, var(--navy));
+  border: 1px solid rgba(8,23,43,.4); color: var(--text-d);
+  box-shadow: 0 40px 60px -30px rgba(8, 23, 43, .65), inset 0 0 0 6px #0a1a30;
+  padding: 22px 16px;
+}
+.phone.paper { background: var(--white); color: var(--ink); box-shadow: 0 40px 60px -30px rgba(8, 23, 43, .45), inset 0 0 0 6px #e6eaf0; }
+.notch { width: 56px; height: 6px; border-radius: 6px; background: rgba(255,255,255,.18); margin: 0 auto 16px; }
+.phone.paper .notch { background: #d7dde6; }
+.donut { width: 110px; height: 110px; margin: 10px auto 14px; border-radius: 50%;
+  background: conic-gradient(var(--gold) 0 46%, #5b7bab 46% 74%, #2b4a74 74% 100%);
+  -webkit-mask: radial-gradient(circle, transparent 46%, #000 47%); mask: radial-gradient(circle, transparent 46%, #000 47%);
+}
+.ph-row { display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line-d); }
+.phone.paper .ph-row { border-color: #edf0f4; }
+.ph-key { font: 700 20px/1.1 var(--font-display); margin: 4px 0 10px; }
+.pcard {
+  width: min(250px, 54vw); aspect-ratio: 1.586; padding: 18px 20px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  border-radius: 16px; font: 600 12px/1.2 var(--font-display); letter-spacing: .1em; text-transform: uppercase;
+}
+.pcard.c1 { background: linear-gradient(135deg, #e8e2d4, #b9b4aa); color: #1f2937; }
+.pcard.c2 { background: linear-gradient(135deg, #22324a, #0c1a2e); color: #e2e8f0; border: 1px solid rgba(255,255,255,.1); }
+.pcard .num { font: 500 15px/1 var(--font-display); letter-spacing: .2em; }
+.lockface { display: grid; place-items: center; gap: 12px; text-align: center; margin-top: 30px; }
+.lockface .ring { width: 86px; height: 86px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line-gold); color: var(--gold); }
+.lockface .ring .ico { width: 34px; height: 34px; }
+.filecard { width: min(210px, 46vw); background: var(--white); color: var(--ink); border: 1px solid #e3e8ef; box-shadow: 0 30px 50px -30px rgba(8,23,43,.5); }
+.filecard .fi { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: var(--ice); color: var(--gold-ink); margin-bottom: 12px; }
+.ben-txt { display: grid; gap: 28px; align-content: start; }
+.ben-panels { display: grid; }
+.ben-panel { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .5s var(--ease), transform .5s var(--ease), visibility 0s linear .5s; }
+.ben-panel.on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.ben-list { display: grid; gap: 22px; margin-top: 30px; }
+.ben-list li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 16px; align-items: start; }
+.ben-ic { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--ice); color: var(--gold-ink); }
+.ben-list strong { display: block; font: 600 18px/1.25 var(--font-display); margin-bottom: 4px; }
+.ben-list p { color: var(--ink-2); font-size: 15px; }
+
+/* Privacidade — bento */
+.bento { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 18px; }
+.b-main {
+  border-radius: var(--radius); padding: clamp(24px, 3vw, 36px);
+  background: var(--surface); border: 1px solid var(--line-d);
+  display: flex; flex-direction: column; gap: 18px;
+}
+.b-ic { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: rgba(199,170,112,.12); color: var(--gold); }
+.b-big { font: 700 clamp(56px, 7vw, 96px)/.9 var(--font-display); color: var(--gold); letter-spacing: -.03em; }
+.b-main p { color: var(--muted-d); font-size: 15px; }
+.b-main p strong { color: var(--text-d); font-weight: 600; }
+.b-note { margin-top: auto; font-size: 13px; color: var(--muted-d); border-top: 1px solid var(--line-d); padding-top: 16px; }
+.b-note b { color: var(--gold-hi); font-weight: 600; }
+.b-right { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.tile {
+  border-radius: var(--radius); padding: clamp(20px, 2.6vw, 30px); min-height: 220px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+  transition: transform .4s var(--ease), box-shadow .4s var(--ease);
+}
+.tile:hover { transform: scale(1.025); }
+.tile h3 { font: 700 clamp(20px, 2.2vw, 26px)/1.1 var(--font-display); text-transform: uppercase; letter-spacing: -.01em; }
+.tile p { font-size: 15px; margin-top: 8px; }
+.tile-ic { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; }
+.tile--gold { background: linear-gradient(140deg, var(--gold-hi), var(--gold) 60%, #b89a60); color: var(--navy); }
+.tile--gold p { color: #1f2a37; }
+.tile--gold .tile-ic { background: var(--navy); color: var(--gold); }
+.tile--dark { background: var(--surface); border: 1px solid var(--line-gold); color: var(--text-d); }
+.tile--dark p { color: var(--muted-d); }
+.tile--dark .tile-ic { background: rgba(199,170,112,.12); color: var(--gold); }
+.b-cta {
+  grid-column: 2; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;
+  padding: 8px 4px 0;
+}
+.b-cta p { font: 700 clamp(20px, 2.4vw, 30px)/1.1 var(--font-display); text-transform: uppercase; max-width: 20ch; }
+
+/* Perguntas frequentes */
+.faq-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+.quote { width: clamp(64px, 9vw, 120px); height: auto; fill: var(--gold); flex: none; }
+.faq-stage { display: grid; margin: clamp(24px, 4vw, 48px) 0; min-height: 240px; overflow: hidden; }
+.faq-item { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateX(28px); transition: opacity .5s var(--ease), transform .5s var(--ease), visibility 0s linear .5s; }
+.faq-item.on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.faq-item.out { transform: translateX(-28px); }
+.faq-q { font: 600 15px/1.3 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-ink); margin-bottom: 18px; }
+.faq-a { font: 700 clamp(24px, 3.6vw, 46px)/1.18 var(--font-display); color: var(--ink); letter-spacing: -.015em; max-width: 30ch; }
+.faq-foot { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; border-top: 1px solid rgba(8,23,43,.12); padding-top: 24px; }
+.faq-who { display: flex; align-items: center; gap: 14px; }
+.faq-who .av { width: 52px; height: 52px; border-radius: 50%; background: var(--navy); display: grid; place-items: center; }
+.faq-who .av .emblem { width: 32px; }
+.faq-who b { display: block; font: 600 16px/1.2 var(--font-display); }
+.faq-who small { color: var(--ink-2); font-size: 14px; }
+.faq-nav { display: flex; align-items: center; gap: 12px; }
+.faq-count { font: 600 14px/1 var(--font-display); color: var(--ink-2); min-width: 64px; text-align: center; letter-spacing: .08em; }
+.round {
+  width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  background: var(--white); border: 1px solid rgba(8,23,43,.18); color: var(--ink);
+  transition: background .25s, color .25s, border-color .25s;
+}
+.round:hover { background: var(--navy); color: var(--white); border-color: var(--navy); }
+.round.next { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+.round.next:hover { background: var(--navy); color: var(--gold); border-color: var(--navy); }
+
+/* ---------- Footer com wordmark 3D ---------- */
+.foot { position: relative; background: var(--navy); padding-bottom: 28px; --fs: clamp(64px, 20vw, 290px); overflow-x: clip; }
+.mega {
+  position: relative; z-index: 2; text-align: center; white-space: nowrap;
+  font: 700 var(--fs)/0.9 var(--font-brand);
+  letter-spacing: -0.03em;
+  margin-top: calc(var(--fs) * -0.5);
+  pointer-events: none; user-select: none;
+}
+.mega span {
+  display: inline-block;
+  color: var(--gold-hi);
+  text-shadow:
+    0 0.006em 0 #d1b67e,
+    0 0.012em 0 #c7aa70,
+    0 0.018em 0 #bc9e64,
+    0 0.024em 0 #b09259,
+    0 0.030em 0 #a4864e,
+    0 0.036em 0 #977a44,
+    0 0.042em 0 #8a6e3b,
+    0 0.048em 0 #7c6233,
+    0 0.054em 0 #6e562c,
+    0 0.060em 0 #604b26,
+    0 0.08em 0.06em rgba(0, 0, 0, .45),
+    0 0.14em 0.16em rgba(0, 0, 0, .35);
+}
+.foot-cta {
+  display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px);
+  align-items: end; padding: clamp(40px, 6vw, 72px) 0; border-bottom: 1px solid var(--line-d);
+}
+.foot-cta h2 { font-size: clamp(32px, 4.8vw, 60px); }
+.form { display: grid; gap: 14px; }
+.form label { font: 600 13px/1 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.form-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.form input {
+  flex: 1 1 220px; min-height: 52px; padding: 0 20px; font: 16px var(--font-body); color: var(--text-d);
+  background: #0a1a30; border: 1px solid rgba(255,255,255,.16); border-radius: 999px;
+}
+.form input::placeholder { color: #8391a7; }
+.form input:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 2px; border-color: var(--gold); }
+.form-msg { min-height: 1.5em; font-size: 14px; color: var(--muted-d); }
+.form-msg.warn { color: var(--gold-hi); }
+.form-alt { font-size: 14px; color: var(--muted-d); }
+.form-alt a { display: inline-flex; align-items: center; min-height: 44px; color: var(--gold-hi); text-underline-offset: 3px; }
+.foot-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; padding: 48px 0; }
+.foot-cols h3 { font: 600 13px/1 var(--font-display); letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+.foot-cols li a, .foot-cols li span { display: inline-flex; align-items: center; min-height: 44px; color: #cbd5e1; text-decoration: none; font-size: 15px; }
+.foot-cols li a:hover { color: var(--white); text-decoration: underline; text-underline-offset: 4px; }
+.foot-cols li span { color: var(--muted-d); }
+.foot-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; border-top: 1px solid var(--line-d); padding-top: 24px; font-size: 13px; color: var(--muted-d); }
+.foot-bar .brand .emblem { width: 34px; }
+.foot-bar .wordmark { font-size: 17px; }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 1080px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .hero-right { grid-column: 1 / -1; padding-top: 40px; }
+  .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .steps li { grid-template-columns: 1fr; margin-left: 0 !important; }
+  .steps li + li::before { display: none; }
+  .spark.s1 { right: 4%; }
+  .stats { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .stat--gold { grid-column: 1 / -1; }
+}
+@media (max-width: 900px) {
+  .nav {
+    display: none; position: absolute; left: 16px; right: 16px; top: 72px;
+    flex-direction: column; padding: 10px; border-radius: 18px;
+    background: rgba(12, 29, 53, .98); border: 1px solid var(--line-d);
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,.6);
+  }
+  .nav.open { display: flex; }
+  .nav a { min-height: 48px; }
+  .menu-btn { display: inline-flex; align-items: center; }
+  .sec-head { grid-template-columns: 1fr; align-items: start; }
+  .feat-row { grid-template-columns: 44px minmax(0, 1fr) 48px; gap: 12px; padding: 20px 14px; }
+  .orb { width: 48px; height: 48px; }
+  .feat-pop { position: static; translate: none; width: auto; margin: 0 0 14px; display: none; transform: none; }
+  .feat.on .feat-pop { display: block; }
+  .ben { grid-template-columns: 1fr; }
+  .bento { grid-template-columns: 1fr; }
+  .b-cta { grid-column: 1; }
+  .foot-cta { grid-template-columns: 1fr; }
+  .foot-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .brand-sub { display: none; }
+  .wordmark { font-size: 18px; }
+  .emblem { width: 38px; }
+  .enter span { display: none; }
+  .enter { padding: 0 12px; min-width: 44px; justify-content: center; }
+  .hero { padding-top: 108px; }
+  .hero-title .line + .line { padding-left: 0; }
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-right { grid-column: auto; padding-top: 48px; }
+  .steps { grid-template-columns: 1fr; gap: 26px; }
+  .steps li { grid-template-columns: 44px minmax(0, 1fr); }
+  .steps li + li::before { display: block; }
+  .stats { grid-template-columns: 1fr; }
+  .stat { min-height: 0; }
+  .months { height: 72px; gap: 4px; }
+  .b-right { grid-template-columns: 1fr; }
+  .tile { min-height: 0; }
+  .ben-vis { grid-template-columns: 1fr; }
+  .dots { grid-auto-flow: column; justify-content: center; order: 2; }
+  .faq-who small { display: none; }
+  .p1 { --dx: -26%; --r: -9deg; }
+  .p3 { --dx: 26%; --r: 9deg; }
+  .stage:hover .p1 { --dx: -26%; --r: -9deg; }
+  .stage:hover .p3 { --dx: 26%; --r: 9deg; }
+}
+@media (max-width: 420px) {
+  .cta-label { padding: 0 18px; font-size: 13px; letter-spacing: .06em; }
+  .round { width: 48px; height: 48px; }
+  .foot-cols { grid-template-columns: 1fr; gap: 8px; }
+}
+
+/* ---------- Movimento reduzido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .pulse::after { display: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- Ícones (sprite SVG inline) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M7.5 13.5h3M13.5 13.5h3M7.5 17h3"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8M14 7h7v7"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5L7.5 11M3.5 18l1.5 1.5L7.5 17"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11M12 15v2.5"/></symbol>
+  <symbol id="i-offline" viewBox="0 0 24 24"><path d="m3 3 18 18M8.5 16.4a5 5 0 0 1 7 0M5 12.6a10 10 0 0 1 5-2.7M19 12.6a10 10 0 0 0-2.4-1.8M2 8.9a15 15 0 0 1 4.4-2.8M22 8.9A15 15 0 0 0 10.8 5.1M12 20h.01"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 20 6v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M16 7l3 3M14 9l2 2"/></symbol>
+  <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 10h18M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18M12 3l9 5H3z"/></symbol>
+  <symbol id="i-backup" viewBox="0 0 24 24"><path d="M4 8h16v12H4zM4 8l2-4h12l2 4M12 11.5v5.5M9 14.5l3 3 3-3"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="m3 3 18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A10 10 0 0 1 12 5c5 0 9 4.5 10 7a13 13 0 0 1-2.6 3.6M6.6 6.6C4.4 8 2.8 10 2 12c1 2.5 5 7 10 7a10 10 0 0 0 5.4-1.6"/></symbol>
+  <symbol id="i-pie" viewBox="0 0 24 24"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v5c0 1.7 2.7 3 6 3M3 12v5c0 1.7 2.7 3 6 3"/><ellipse cx="16" cy="13" rx="5" ry="2.5"/><path d="M11 13v5c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5v-5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/></symbol>
+</svg>
+
+<header class="top" id="topo">
+  <div class="wrap top-in">
+    <a class="brand" href="#inicio" aria-label="Valorum, voltar ao início">
+      <span class="emblem" aria-hidden="true"></span>
+      <span class="brand-txt" aria-hidden="true">
+        <span class="wordmark">VALORUM</span>
+        <span class="brand-sub">GESTÃO FINANCEIRA E PATRIMONIAL</span>
+      </span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Seções da página">
+      <a href="#funcionalidades">Funcionalidades</a>
+      <a href="#beneficios">Benefícios</a>
+      <a href="#privacidade">Privacidade</a>
+      <a href="#perguntas">Perguntas</a>
+    </nav>
+    <div class="top-act">
+      <a class="enter" href="https://www.valorumdash.com.br" aria-label="Entrar no app Valorum (abre valorumdash.com.br)">
+        <span>Entrar</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero dark" id="inicio" aria-labelledby="hero-title">
+    <div class="wrap">
+      <h1 class="hero-title display" id="hero-title">
+        <span class="line">Seu patrimônio</span>
+        <span class="line">à vista, mês a mês</span>
+      </h1>
+
+      <div class="hero-grid">
+        <div class="hero-left">
+          <p><strong>Controle financeiro e patrimonial pessoal</strong>, visual e sem planilha: meses, cartões, investimentos e planejamento no mesmo lugar.</p>
+          <div>
+            <a class="cta" href="#convite">
+              <span class="cta-label">Solicitar convite</span>
+              <span class="cta-orb" aria-hidden="true"><svg class="ico"><use href="#i-arrow"/></svg></span>
+            </a>
+          </div>
+          <div class="invite">
+            <span class="pulse" aria-hidden="true"></span>
+            <span class="invite-txt">Acesso por convite<small>Individual. Cada pedido é analisado antes da liberação.</small></span>
+            <span class="mods" aria-label="Módulos: meses, patrimônio, cartões e planejamento" role="img">
+              <span><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg></span>
+              <span><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg></span>
+              <span><svg class="ico" aria-hidden="true"><use href="#i-card"/></svg></span>
+              <span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>
+            </span>
+          </div>
+        </div>
+
+        <figure class="fan" style="margin:0">
+          <div class="stage" aria-hidden="true">
+            <!-- Painel 1: visão do mês -->
+            <div class="panel p1">
+              <div class="pn-head"><span class="pn-title">Visão do mês</span><span class="pn-chip">Dez</span></div>
+              <div class="pn-muted">Sobra do mês</div>
+              <div class="pn-big">R$ 1.350</div>
+              <div class="pn-row"><span>Receitas</span><span>R$ 6.200</span></div>
+              <div class="pn-bar"><i style="width:100%"></i></div>
+              <div class="pn-row" style="margin-top:8px"><span>Despesas</span><span>R$ 4.850</span></div>
+              <div class="pn-bar"><i class="n" style="width:78%"></i></div>
+              <div class="pn-row" style="margin-top:8px"><span>Fixas</span><span class="pn-muted">R$ 3.100</span></div>
+            </div>
+            <!-- Painel 2: patrimônio -->
+            <div class="panel p2">
+              <div class="pn-head"><span class="pn-title">Patrimônio</span><span class="pn-chip">2026</span></div>
+              <div class="pn-muted">Evolução registrada</div>
+              <div class="pn-big">R$ 84.200</div>
+              <svg class="pn-chart" viewBox="0 0 200 70" preserveAspectRatio="none">
+                <defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c7aa70" stop-opacity=".45"/><stop offset="1" stop-color="#c7aa70" stop-opacity="0"/></linearGradient></defs>
+                <path d="M0 58 L20 54 L40 56 L60 46 L80 44 L100 38 L120 40 L140 30 L160 26 L180 20 L200 14 L200 70 L0 70Z" fill="url(#ga)"/>
+                <path d="M0 58 L20 54 L40 56 L60 46 L80 44 L100 38 L120 40 L140 30 L160 26 L180 20 L200 14" fill="none" stroke="#c7aa70" stroke-width="2"/>
+              </svg>
+              <div class="pn-row"><span>Renda fixa</span><span>48%</span></div>
+              <div class="pn-row"><span>Ações</span><span>32%</span></div>
+              <div class="pn-row"><span>FIIs</span><span>20%</span></div>
+            </div>
+            <!-- Painel 3: cartões (genérico, sem marca) -->
+            <div class="panel p3">
+              <div class="pn-head"><span class="pn-title">Cartões</span><span class="pn-chip">Jan</span></div>
+              <div class="gcard"><span class="chip"></span><span class="pn-muted">Seu cartão</span></div>
+              <div class="pn-row"><span>Notebook</span><span class="pn-muted">3/10</span></div>
+              <div class="pn-row"><span>Geladeira</span><span class="pn-muted">6/12</span></div>
+              <div class="pn-row"><span>Total em janeiro</span><span>R$ 1.180</span></div>
+            </div>
+          </div>
+          <figcaption class="hero-caption"><span class="tag-ilustr">Exemplo ilustrativo de telas do app</span></figcaption>
+        </figure>
+
+        <div class="hero-right">
+          <svg class="spark s1" aria-hidden="true"><use href="#i-spark"/></svg>
+          <svg class="spark s2" aria-hidden="true"><use href="#i-spark"/></svg>
+          <h2 class="sr-only">Como começar</h2>
+          <ol class="steps">
+            <li>
+              <span class="step-ic" aria-hidden="true">↗</span>
+              <div><span class="step-k">Etapa 1</span><strong>Solicite o convite</strong><p>Peça acesso na tela de entrada do app.</p></div>
+            </li>
+            <li>
+              <span class="step-ic" aria-hidden="true">→</span>
+              <div><span class="step-k">Etapa 2</span><strong>Ative sua conta</strong><p>Com o pedido aprovado, escolha seu nome de usuário e sua senha.</p></div>
+            </li>
+            <li>
+              <span class="step-ic" aria-hidden="true">↘</span>
+              <div><span class="step-k">Etapa 3</span><strong>Acompanhe mês a mês</strong><p>Registre receitas, despesas, cartões e investimentos e veja o ano tomar forma.</p></div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SOBRE ===================== -->
+  <section class="sec light bg-white" id="sobre" aria-labelledby="sobre-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div data-reveal>
+          <p class="eyebrow">Sobre a Valorum</p>
+          <h2 class="display h2" id="sobre-title">Conheça a Valorum</h2>
+        </div>
+        <p class="lede" data-reveal>A Valorum é um app de controle financeiro e patrimonial pessoal. Não é banco, não movimenta dinheiro e não pede a senha do seu banco: você registra receitas, despesas, cartões e investimentos e vê tudo organizado.</p>
+      </div>
+
+      <div class="stats">
+        <article class="stat stat--gold" data-reveal>
+          <span class="stat-ic"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg></span>
+          <div>
+            <h3 class="stat-big">12 meses lado a lado</h3>
+            <p style="margin-top:12px">O painel anual mostra o ano inteiro, mês a mês, numa tela só.</p>
+          </div>
+          <div class="months" aria-hidden="true">
+            <span><i style="height:42%"></i>J</span><span><i style="height:55%"></i>F</span><span><i style="height:48%"></i>M</span>
+            <span><i style="height:62%"></i>A</span><span><i style="height:58%"></i>M</span><span><i style="height:70%"></i>J</span>
+            <span><i style="height:66%"></i>J</span><span><i style="height:74%"></i>A</span><span><i style="height:69%"></i>S</span>
+            <span><i style="height:80%"></i>O</span><span><i style="height:76%"></i>N</span><span><i style="height:88%"></i>D</span>
+          </div>
+        </article>
+        <article class="stat stat--navy" data-reveal>
+          <span class="stat-ic"><svg class="ico" aria-hidden="true"><use href="#i-offline"/></svg></span>
+          <h3 class="stat-big">Funciona sem internet</h3>
+          <p>Depois do primeiro acesso no aparelho, a cópia local abre offline. As alterações sincronizam quando a conexão volta.</p>
+        </article>
+        <article class="stat stat--ice" data-reveal>
+          <span class="stat-ic"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></span>
+          <h3 class="stat-big">Cópia local criptografada</h3>
+          <p>Os dados guardados no aparelho ficam cifrados com uma chave derivada da sua senha.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FUNCIONALIDADES ===================== -->
+  <section class="sec light bg-ice" id="funcionalidades" aria-labelledby="func-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div data-reveal>
+          <p class="eyebrow">Funcionalidades</p>
+          <h2 class="display h2" id="func-title">O mês e o patrimônio na mesma plataforma</h2>
+        </div>
+        <p class="lede" data-reveal>Quatro módulos que conversam entre si. Passe o mouse ou toque em cada um para ver um exemplo da tela.</p>
+      </div>
+
+      <div class="feat-list" data-reveal>
+        <div class="feat on">
+          <button class="feat-row" type="button" id="fb1" aria-expanded="true" aria-controls="fp1">
+            <span class="feat-n">01</span>
+            <span><span class="feat-t">Meses e lançamentos</span><span class="feat-d">Receitas e despesas por categoria, previsto e realizado, e o saldo anterior transportado para o mês seguinte.</span></span>
+            <span class="orb" aria-hidden="true"><svg class="ico"><use href="#i-arrow"/></svg></span>
+          </button>
+          <div class="feat-pop" id="fp1" role="region" aria-labelledby="fb1">
+            <div class="pop-head"><strong>Contas de dezembro</strong><span class="tag-ilustr">Exemplo ilustrativo</span></div>
+            <div class="seg" aria-hidden="true"><i class="g" style="flex:2"></i><i class="n" style="flex:1"></i><i style="flex:1"></i></div>
+            <div class="seg-legend"><span class="g">Pago</span><span class="n">Pendente</span><span>A vencer</span></div>
+            <ul class="pop-list">
+              <li><span class="pop-ic"><svg class="ico" aria-hidden="true"><use href="#i-bank"/></svg></span><span><b>Aluguel</b><small>Venceu dia 05</small></span><span class="badge ok">Pago</span></li>
+              <li><span class="pop-ic"><svg class="ico" aria-hidden="true"><use href="#i-coins"/></svg></span><span><b>Mercado</b><small>Dia 12</small></span><span class="badge ok">Pago</span></li>
+              <li><span class="pop-ic"><svg class="ico" aria-hidden="true"><use href="#i-card"/></svg></span><span><b>Fatura do cartão</b><small>Vence dia 20</small></span><span class="badge wait">Pendente</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="feat">
+          <button class="feat-row" type="button" id="fb2" aria-expanded="false" aria-controls="fp2">
+            <span class="feat-n">02</span>
+            <span><span class="feat-t">Patrimônio e investimentos</span><span class="feat-d">Ações, FIIs e renda fixa, evolução patrimonial, proventos e um planejador de renda e aportes.</span></span>
+            <span class="orb" aria-hidden="true"><svg class="ico"><use href="#i-arrow"/></svg></span>
+          </button>
+          <div class="feat-pop" id="fp2" role="region" aria-labelledby="fb2">
+            <div class="pop-head"><strong>Proventos do mês</strong><span class="tag-ilustr">Exemplo ilustrativo</span></div>
+            <div class="seg" aria-hidden="true"><i class="g" style="flex:1"></i><i class="n" style="flex:1"></i><i style="flex:1"></i></div>
+            <div class="seg-legend"><span class="g">Recebido</span><span class="n">Previsto</span><span>Sem data</span></div>
+            <ul class="pop-list">
+              <li><span class="pop-ic"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg></span><span><b>Fundo imobiliário</b><small>Dia 14</small></span><span class="badge ok">Recebido</span></li>
+              <li><span class="pop-ic"><svg class="ico" aria-hidden="true"><use href="#i-coins"/></svg></span><span><b>Ação · dividendos</b><small>Dia 22</small></span><span class="badge wait">Previsto</span></li>
+              <li><span class="pop-ic"><svg class="ico" aria-hidden="true"><use href="#i-pie"/></svg></span><span><b>Aporte em renda fixa</b><small>Dia 28</small></span><span class="badge wait">Previsto</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="feat">
+          <button class="feat-row" type="button" id="fb3" aria-expanded="false" aria-controls="fp3">
+            <span class="feat-n">03</span>
+            <span><span class="feat-t">Cartões e compras parceladas</span><span class="feat-d">Cadastre seus cartões, registre compras parceladas e veja as parcelas nos meses seguintes.</span></span>
+            <span class="orb" aria-hidden="true"><svg class="ico"><use href="#i-arrow"/></svg></span>
+          </button>
+          <div class="feat-pop" id="fp3" role="region" aria-labelledby="fb3">
+            <div class="pop-head"><strong>Parcelas em janeiro</strong><span class="tag-ilustr">Exemplo ilustrativo</span></div>
+            <div class="seg" aria-hidden="true"><i class="g" style="flex:3"></i><i class="n" style="flex:2"></i><i style="flex:5"></i></div>
+            <div class="seg-legend"><span class="g">Pagas</span><span class="n">Neste mês</span><span>Restantes</span></div>
+            <ul class="pop-list">
+              <li><span class="pop-ic"><svg class="ico" aria-hidden="true"><use href="#i-card"/></svg></span><span><b>Notebook</b><small>Parcela 3 de 10</small></span><span class="badge wait">Pendente</span></li>
+              <li><span class="pop-ic"><svg class="ico" aria-hidden="true"><use href="#i-card"/></svg></span><span><b>Geladeira</b><small>Parcela 6 de 12</small></span><span class="badge wait">Pendente</span></li>
+              <li><span class="pop-ic"><svg class="ico" aria-hidden="true"><use href="#i-card"/></svg></span><span><b>Curso on-line</b><small>Parcela 4 de 4</small></span><span class="badge ok">Paga</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="feat">
+          <button class="feat-row" type="button" id="fb4" aria-expanded="false" aria-controls="fp4">
+            <span class="feat-n">04</span>
+            <span><span class="feat-t">Planejamento e checklist</span><span class="feat-d">Projeções do ano e um checklist mensal para revisar o que ficou para trás.</span></span>
+            <span class="orb" aria-hidden="true"><svg class="ico"><use href="#i-arrow"/></svg></span>
+          </button>
+          <div class="feat-pop" id="fp4" role="region" aria-labelledby="fb4">
+            <div class="pop-head"><strong>Checklist do mês</strong><span class="tag-ilustr">Exemplo ilustrativo</span></div>
+            <div class="seg" aria-hidden="true"><i class="g" style="flex:2"></i><i class="n" style="flex:1"></i><i style="flex:1"></i></div>
+            <div class="seg-legend"><span class="g">Feito</span><span class="n">Em andamento</span><span>A fazer</span></div>
+            <ul class="pop-list">
+              <li><span class="pop-ic"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Conferi as contas fixas</b><small>Dia 05</small></span><span class="badge ok">Feito</span></li>
+              <li><span class="pop-ic"><svg class="ico" aria-hidden="true"><use href="#i-coins"/></svg></span><span><b>Separei a reserva do mês</b><small>Dia 10</small></span><span class="badge ok">Feito</span></li>
+              <li><span class="pop-ic"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg></span><span><b>Revisar a projeção do ano</b><small>Até dia 30</small></span><span class="badge wait">A fazer</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== BENEFÍCIOS ===================== -->
+  <section class="sec light bg-white" id="beneficios" aria-labelledby="ben-title">
+    <div class="wrap ben">
+      <div class="ben-vis" data-reveal>
+        <div class="dots" role="tablist" aria-label="Benefícios" aria-orientation="vertical">
+          <button class="dot" type="button" role="tab" id="bt1" aria-selected="true" aria-controls="bp1" aria-label="Sem planilha, sem fórmula"><span></span></button>
+          <button class="dot" type="button" role="tab" id="bt2" aria-selected="false" aria-controls="bp2" aria-label="Seus cartões, organizados" tabindex="-1"><span></span></button>
+          <button class="dot" type="button" role="tab" id="bt3" aria-selected="false" aria-controls="bp3" aria-label="Privado por padrão" tabindex="-1"><span></span></button>
+        </div>
+        <div>
+          <div class="ben-stage" aria-hidden="true">
+            <!-- Slide 1: telas do app -->
+            <div class="ben-slide on">
+              <div class="piece phone back">
+                <div class="notch"></div>
+                <div class="pn-muted">Distribuição da renda</div>
+                <div class="donut"></div>
+                <div class="ph-row"><span>Moradia</span><span>46%</span></div>
+                <div class="ph-row"><span>Mercado</span><span>28%</span></div>
+                <div class="ph-row"><span>Outros</span><span>26%</span></div>
+              </div>
+              <div class="piece phone paper front">
+                <div class="notch"></div>
+                <div style="color:var(--ink-2)">Registrar despesa</div>
+                <div class="ph-key">R$ 86,40</div>
+                <div class="ph-row"><span>Categoria</span><b>Mercado</b></div>
+                <div class="ph-row"><span>Tipo</span><b>Custo variável</b></div>
+                <div class="ph-row"><span>Data</span><b>12/12</b></div>
+                <div style="margin-top:14px;background:var(--gold);color:var(--navy);border-radius:999px;text-align:center;padding:9px;font-weight:700">Salvar lançamento</div>
+              </div>
+            </div>
+            <!-- Slide 2: cartões genéricos, sem marca -->
+            <div class="ben-slide">
+              <div class="piece pcard c2 back"><span>Seu cartão</span><span class="chip"></span><span class="num">•••• ••••</span></div>
+              <div class="piece pcard c1 front"><span>Seu cartão</span><span class="chip"></span><span class="num">•••• ••••</span></div>
+            </div>
+            <!-- Slide 3: privacidade -->
+            <div class="ben-slide">
+              <div class="piece filecard back">
+                <div class="fi"><svg class="ico" aria-hidden="true"><use href="#i-backup"/></svg></div>
+                <b>Backup protegido</b>
+                <div style="color:var(--ink-2);margin-top:4px">Arquivo cifrado com a sua senha de backup</div>
+              </div>
+              <div class="piece phone front">
+                <div class="notch"></div>
+                <div class="lockface">
+                  <span class="ring"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></span>
+                  <b style="font-family:var(--font-display);font-size:15px">Cópia local criptografada</b>
+                  <span class="pn-muted">Desbloqueie com a sua senha</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p style="text-align:center"><span class="tag-ilustr">Exemplo ilustrativo; cartões genéricos, sem marca</span></p>
+        </div>
+      </div>
+
+      <div class="ben-txt" data-reveal>
+        <p class="eyebrow" style="margin-bottom:0">Benefícios</p>
+        <h2 class="sr-only" id="ben-title">Benefícios da Valorum</h2>
+        <div class="ben-panels">
+          <div class="ben-panel on" id="bp1" role="tabpanel" aria-labelledby="bt1">
+            <h3 class="display h2">Sem planilha, sem fórmula</h3>
+            <ul class="ben-list">
+              <li><span class="ben-ic"><svg class="ico" aria-hidden="true"><use href="#i-edit"/></svg></span><div><strong>Lançamento em poucos campos</strong><p>Valor, categoria e data. O app faz as contas.</p></div></li>
+              <li><span class="ben-ic"><svg class="ico" aria-hidden="true"><use href="#i-pie"/></svg></span><div><strong>Gráficos prontos</strong><p>Distribuição da renda e sobra do mês sem montar nada.</p></div></li>
+              <li><span class="ben-ic"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg></span><div><strong>O ano inteiro em uma tela</strong><p>Os doze meses lado a lado no painel anual.</p></div></li>
+            </ul>
+          </div>
+          <div class="ben-panel" id="bp2" role="tabpanel" aria-labelledby="bt2" aria-hidden="true">
+            <h3 class="display h2">Seus cartões, organizados</h3>
+            <ul class="ben-list">
+              <li><span class="ben-ic"><svg class="ico" aria-hidden="true"><use href="#i-card"/></svg></span><div><strong>Cadastre seus cartões</strong><p>Cada cartão com as suas compras.</p></div></li>
+              <li><span class="ben-ic"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg></span><div><strong>Compras parceladas</strong><p>Informe o número de parcelas e o valor de cada uma.</p></div></li>
+              <li><span class="ben-ic"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg></span><div><strong>Parcelas nos próximos meses</strong><p>Veja quanto já está comprometido antes de o mês chegar.</p></div></li>
+            </ul>
+          </div>
+          <div class="ben-panel" id="bp3" role="tabpanel" aria-labelledby="bt3" aria-hidden="true">
+            <h3 class="display h2">Privado por padrão</h3>
+            <ul class="ben-list">
+              <li><span class="ben-ic"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></span><div><strong>Cópia local criptografada</strong><p>Os dados no aparelho ficam cifrados com a sua senha.</p></div></li>
+              <li><span class="ben-ic"><svg class="ico" aria-hidden="true"><use href="#i-backup"/></svg></span><div><strong>Backup protegido</strong><p>Exporte uma cópia cifrada com uma senha de backup.</p></div></li>
+              <li><span class="ben-ic"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg></span><div><strong>Ocultar valores</strong><p>Esconda os números da tela quando houver alguém por perto.</p></div></li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <a class="cta" href="#convite">
+            <span class="cta-label">Solicitar convite</span>
+            <span class="cta-orb" aria-hidden="true"><svg class="ico"><use href="#i-arrow"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PRIVACIDADE ===================== -->
+  <section class="sec dark bg-navy" id="privacidade" aria-labelledby="priv-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div data-reveal>
+          <p class="eyebrow">Privacidade</p>
+          <h2 class="display h2" id="priv-title">Seus dados, sua chave</h2>
+        </div>
+        <p class="lede" data-reveal>A Valorum foi feita para funcionar no seu aparelho. Você registra tudo à mão, sem conectar conta bancária, e a cópia local fica cifrada com uma chave que vem da sua senha.</p>
+      </div>
+
+      <div class="bento">
+        <article class="b-main" data-reveal>
+          <span class="b-ic"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg></span>
+          <div class="b-big">256 bits</div>
+          <p><strong>Criptografia AES-GCM na cópia local</strong>, com chave derivada da sua senha (PBKDF2, 600 mil iterações). A chave fica só na memória enquanto o app está aberto.</p>
+          <p class="b-note"><b>Na nova versão:</b> sincronização com a nuvem criptografada de ponta a ponta.</p>
+        </article>
+        <div>
+          <div class="b-right">
+            <article class="tile tile--gold" data-reveal>
+              <span class="tile-ic"><svg class="ico" aria-hidden="true"><use href="#i-bank"/></svg></span>
+              <div><h3>Sem senha do banco</h3><p>Nada é puxado da sua conta bancária. Você decide o que registrar.</p></div>
+            </article>
+            <article class="tile tile--dark" data-reveal>
+              <span class="tile-ic"><svg class="ico" aria-hidden="true"><use href="#i-offline"/></svg></span>
+              <div><h3>Funciona offline</h3><p>Abra e edite sem conexão. A sincronização acontece quando a internet volta.</p></div>
+            </article>
+            <article class="tile tile--dark" data-reveal>
+              <span class="tile-ic"><svg class="ico" aria-hidden="true"><use href="#i-backup"/></svg></span>
+              <div><h3>Backup protegido</h3><p>Exporte e importe uma cópia cifrada, com senha de backup de 12 a 128 caracteres.</p></div>
+            </article>
+            <article class="tile tile--gold" data-reveal>
+              <span class="tile-ic"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg></span>
+              <div><h3>Acesso individual</h3><p>Conta individual, liberada por convite e com e-mail confirmado.</p></div>
+            </article>
+          </div>
+        </div>
+        <div class="b-cta" data-reveal>
+          <p>Quer organizar o seu patrimônio?</p>
+          <a class="cta cta--light" href="#convite">
+            <span class="cta-label">Solicitar convite</span>
+            <span class="cta-orb" aria-hidden="true"><svg class="ico"><use href="#i-arrow"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PERGUNTAS FREQUENTES ===================== -->
+  <section class="sec light bg-ice" id="perguntas" aria-labelledby="faq-title" style="padding-bottom:clamp(120px, 20vw, 260px)">
+    <div class="wrap">
+      <div class="faq-top" data-reveal>
+        <div>
+          <p class="eyebrow">Perguntas frequentes</p>
+          <h2 class="sr-only" id="faq-title">Perguntas frequentes</h2>
+        </div>
+        <svg class="quote" viewBox="0 0 64 48" aria-hidden="true"><path d="M0 48V28C0 12 8 2 24 0l2 7C17 10 13 15 13 22h11v26zm36 0V28C36 12 44 2 60 0l2 7c-9 3-13 8-13 15h11v26z"/></svg>
+      </div>
+
+      <div class="faq-stage" id="faq-stage" aria-live="polite" data-reveal>
+        <div class="faq-item on"><p class="faq-q">A Valorum é um banco?</p><p class="faq-a">Não. É um app de controle financeiro e patrimonial. Não guarda dinheiro, não emite cartão e não faz transações: você registra e acompanha.</p></div>
+        <div class="faq-item" aria-hidden="true"><p class="faq-q">Preciso informar a senha do meu banco?</p><p class="faq-a">Não. Receitas, despesas, cartões e investimentos são registrados por você. Nada é puxado da sua conta bancária.</p></div>
+        <div class="faq-item" aria-hidden="true"><p class="faq-q">Funciona sem internet?</p><p class="faq-a">Sim. Depois do primeiro acesso no aparelho, a cópia local abre offline, e as alterações sincronizam quando a conexão volta.</p></div>
+        <div class="faq-item" aria-hidden="true"><p class="faq-q">Como consigo acesso?</p><p class="faq-a">O acesso é individual e por convite. Peça o seu na tela de entrada do app; cada pedido é analisado antes da liberação.</p></div>
+        <div class="faq-item" aria-hidden="true"><p class="faq-q">Quanto custa?</p><p class="faq-a">O preço ainda não foi definido. Pedir convite não gera nenhuma cobrança.</p></div>
+        <div class="faq-item" aria-hidden="true"><p class="faq-q">Meus dados ficam protegidos?</p><p class="faq-a">A cópia no aparelho é criptografada com uma chave derivada da sua senha. A sincronização criptografada de ponta a ponta chega na nova versão.</p></div>
+      </div>
+
+      <div class="faq-foot">
+        <div class="faq-who">
+          <span class="av" aria-hidden="true"><span class="emblem"></span></span>
+          <span><b>Valorum</b><small>Gestão financeira e patrimonial</small></span>
+        </div>
+        <div class="faq-nav">
+          <button class="round prev" id="faq-prev" type="button" aria-label="Pergunta anterior"><svg class="ico" aria-hidden="true"><use href="#i-left"/></svg></button>
+          <span class="faq-count" id="faq-count" aria-hidden="true">01 / 06</span>
+          <button class="round next" id="faq-next" type="button" aria-label="Próxima pergunta"><svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="foot dark" id="contato">
+  <div class="mega" aria-hidden="true"><span>valorum</span></div>
+  <div class="wrap">
+    <div class="foot-cta">
+      <div>
+        <p class="eyebrow">Comece pelo convite</p>
+        <h2 class="display">Assuma o controle do seu futuro patrimonial</h2>
+      </div>
+      <form class="form" id="convite" novalidate aria-describedby="conv-note">
+        <label for="conv-email">Seu e-mail</label>
+        <div class="form-row">
+          <input id="conv-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="voce@exemplo.com.br" required>
+          <button class="cta" type="submit">
+            <span class="cta-label">Solicitar convite</span>
+            <span class="cta-orb" aria-hidden="true"><svg class="ico"><use href="#i-arrow"/></svg></span>
+          </button>
+        </div>
+        <p class="form-msg" id="conv-msg" role="status"></p>
+        <p class="form-alt" id="conv-note">Já tem conta? <a href="https://www.valorumdash.com.br">Entrar em valorumdash.com.br ↗</a></p>
+      </form>
+    </div>
+
+    <nav class="foot-cols" aria-label="Rodapé">
+      <div>
+        <h3>Soluções</h3>
+        <ul>
+          <li><a href="#funcionalidades">Meses e lançamentos</a></li>
+          <li><a href="#funcionalidades">Patrimônio</a></li>
+          <li><a href="#funcionalidades">Cartões</a></li>
+          <li><a href="#funcionalidades">Planejamento</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Empresa</h3>
+        <ul>
+          <li><a href="#sobre">Sobre a Valorum</a></li>
+          <li><a href="#privacidade">Privacidade</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Recursos</h3>
+        <ul>
+          <li><a href="#beneficios">Benefícios</a></li>
+          <li><a href="#perguntas">Perguntas frequentes</a></li>
+          <li><a href="#inicio">Como começar</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Suporte</h3>
+        <ul>
+          <li><a href="https://www.valorumdash.com.br">Entrar no app ↗</a></li>
+          <li><span>Termos de uso (em preparação)</span></li>
+          <li><span>Política de privacidade (em preparação)</span></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="foot-bar">
+      <a class="brand" href="#inicio" aria-label="Valorum, voltar ao início">
+        <span class="emblem" aria-hidden="true"></span>
+        <span class="wordmark" aria-hidden="true">VALORUM</span>
+      </a>
+      <span>© 2026 Valorum · Gestão financeira e patrimonial · Não é banco nem instituição financeira.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+  /* ---------- Header: fundo ao rolar + menu mobile ---------- */
+  const top = $('#topo');
+  const onScroll = () => top.classList.toggle('scrolled', window.scrollY > 24);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const menuBtn = $('#menu-btn');
+  const nav = $('#nav');
+  const closeMenu = () => { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); };
+  menuBtn.addEventListener('click', () => {
+    const open = !nav.classList.contains('open');
+    nav.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    if (open) nav.querySelector('a').focus();
+  });
+  $$('a', nav).forEach(a => a.addEventListener('click', closeMenu));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { closeMenu(); menuBtn.focus(); } });
+
+  /* ---------- CTAs "Solicitar convite": levam ao formulário e focam o campo ---------- */
+  $$('a[href="#convite"]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const form = $('#convite');
+    form.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    setTimeout(() => $('#conv-email').focus({ preventScroll: true }), reduce ? 0 : 600);
+  }));
+
+  /* ---------- Funcionalidades: lista interativa ---------- */
+  const feats = $$('.feat');
+  const canHover = window.matchMedia('(hover: hover) and (min-width: 901px)');
+  const setFeat = i => feats.forEach((f, j) => {
+    const on = j === i;
+    f.classList.toggle('on', on);
+    $('.feat-row', f).setAttribute('aria-expanded', String(on));
+  });
+  feats.forEach((f, i) => {
+    const row = $('.feat-row', f);
+    row.addEventListener('click', () => setFeat(i));
+    row.addEventListener('mouseenter', () => { if (canHover.matches) setFeat(i); });
+    row.addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        const n = (i + (e.key === 'ArrowDown' ? 1 : -1) + feats.length) % feats.length;
+        $('.feat-row', feats[n]).focus();
+        setFeat(n);
+      }
+    });
+  });
+
+  /* ---------- Benefícios: abas verticais ---------- */
+  const tabs = $$('.dot');
+  const slides = $$('.ben-slide');
+  const panels = $$('.ben-panel');
+  const setBen = i => {
+    tabs.forEach((t, j) => { t.setAttribute('aria-selected', String(j === i)); t.tabIndex = j === i ? 0 : -1; });
+    slides.forEach((s, j) => s.classList.toggle('on', j === i));
+    panels.forEach((p, j) => { p.classList.toggle('on', j === i); p.setAttribute('aria-hidden', String(j !== i)); });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => setBen(i));
+    t.addEventListener('keydown', e => {
+      const k = e.key;
+      if (['ArrowDown', 'ArrowRight', 'ArrowUp', 'ArrowLeft', 'Home', 'End'].includes(k)) {
+        e.preventDefault();
+        let n = i;
+        if (k === 'ArrowDown' || k === 'ArrowRight') n = (i + 1) % tabs.length;
+        if (k === 'ArrowUp' || k === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
+        if (k === 'Home') n = 0;
+        if (k === 'End') n = tabs.length - 1;
+        tabs[n].focus();
+        setBen(n);
+      }
+    });
+  });
+
+  /* ---------- Perguntas frequentes: navegação ← → ---------- */
+  const items = $$('.faq-item');
+  const count = $('#faq-count');
+  let faq = 0;
+  const pad = n => String(n).padStart(2, '0');
+  const setFaq = (n, dir) => {
+    const prev = items[faq];
+    faq = (n + items.length) % items.length;
+    items.forEach((it, j) => {
+      it.classList.toggle('on', j === faq);
+      it.classList.toggle('out', it === prev && dir > 0 && j !== faq);
+      it.setAttribute('aria-hidden', String(j !== faq));
+    });
+    count.textContent = pad(faq + 1) + ' / ' + pad(items.length);
+  };
+  $('#faq-prev').addEventListener('click', () => setFaq(faq - 1, -1));
+  $('#faq-next').addEventListener('click', () => setFaq(faq + 1, 1));
+  $('#perguntas').addEventListener('keydown', e => {
+    if (e.target.closest('input, textarea')) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); setFaq(faq + 1, 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); setFaq(faq - 1, -1); }
+  });
+
+  /* ---------- Formulário: página de demonstração, nada é enviado ---------- */
+  const form = $('#convite');
+  const email = $('#conv-email');
+  const msg = $('#conv-msg');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const value = email.value.trim();
+    msg.classList.add('warn');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) {
+      msg.textContent = 'Digite um e-mail válido.';
+      email.setAttribute('aria-invalid', 'true');
+      email.focus();
+      return;
+    }
+    email.removeAttribute('aria-invalid');
+    msg.textContent = 'Pedido não enviado: esta é uma página de demonstração. Para pedir acesso hoje, abra valorumdash.com.br e escolha “Solicitar convite”.';
+  });
+
+  /* ---------- Animações (GSAP + ScrollTrigger), só sem movimento reduzido ---------- */
+  if (!reduce && window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+
+    const intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    intro
+      .from('.hero-title .line', { yPercent: 60, opacity: 0, duration: 0.9, stagger: 0.12 })
+      .from('.panel', { y: 240, rotation: i => [11, 0, -11][i], opacity: 0, duration: 1.1, stagger: 0.12, ease: 'power4.out' }, '-=0.5')
+      .from('.hero-left > *', { y: 26, opacity: 0, duration: 0.6, stagger: 0.08 }, '-=0.9')
+      .from('.spark', { scale: 0, rotation: -120, transformOrigin: '50% 50%', duration: 0.7, ease: 'back.out(2.2)', stagger: 0.15 }, '-=0.8')
+      .from('.steps li', { y: 24, scale: 0.94, opacity: 0, duration: 0.5, stagger: 0.12 }, '-=0.6')
+      .from('.hero-caption', { opacity: 0, duration: 0.4 }, '-=0.3');
+
+    gsap.to('.stage', { yPercent: -6, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+
+    gsap.set('[data-reveal]', { y: 48, opacity: 0 });
+    ScrollTrigger.batch('[data-reveal]', {
+      start: 'top 88%',
+      once: true,
+      onEnter: batch => gsap.to(batch, { y: 0, opacity: 1, duration: 0.8, stagger: 0.12, ease: 'power3.out', overwrite: true })
+    });
+
+    gsap.fromTo('.mega span', { yPercent: 35, scale: 0.94 }, {
+      yPercent: 0, scale: 1, ease: 'none',
+      scrollTrigger: { trigger: '.foot', start: 'top bottom', end: 'top 35%', scrub: true }
+    });
+  }
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

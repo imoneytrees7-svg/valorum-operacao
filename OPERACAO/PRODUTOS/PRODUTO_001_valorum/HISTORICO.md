@@ -58,3 +58,12 @@
 - 2026-12-20T01:58:23Z — Tarefa T-0017 criada: Landing page da Valorum (rascunho privado, identidade Midnight Navy & Champagne Gold) (Designer de UI)
 - 2026-12-20T01:58:25Z — Tarefa T-0017: PENDENTE → EM_EXECUCAO
 - 2026-12-20T02:02:10Z — Tarefa T-0013: EM_EXECUCAO → EM_REVISAO
+- 2026-12-20T02:09:18Z — Tarefa T-0013: EM_REVISAO → APROVADO
+- 2026-12-20T02:09:18Z — Tarefa T-0013: APROVADO → CONCLUIDO
+- 2026-12-20T02:09:18Z — Tarefa T-0018 criada: E2EE: menores M-A/M-B/M-C da T-0013 e reconciliação de mês dentro do app (padrão: manter versão do aparelho) (Desenvolvedor Frontend)
+- 2026-12-20T02:09:22Z — Tarefa T-0018: PENDENTE → EM_EXECUCAO
+- 2026-12-20T02:13:25Z — Tarefa T-0014: EM_EXECUCAO → EM_REVISAO
+- 2026-12-20T02:14:15Z — Tarefa T-0017: EM_EXECUCAO → EM_REVISAO
+- 2026-12-20T02:18:00Z — Tarefa T-0017: EM_REVISAO → APROVADO
+- 2026-12-20T02:18:00Z — Tarefa T-0017: APROVADO → CONCLUIDO
+- 2026-12-20T02:18:00Z — Tarefa T-0019 criada: Landing Valorum versão pública: corrigir 6 bloqueantes e importantes do parecer T-0017 (nuvem sem E2EE, Patrimônio/Cartões, formulário LGPD, termos/política, MAPA_DE_AFIRMACOES, LICENCAS) (Designer de UI)
