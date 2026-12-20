@@ -50,3 +50,8 @@
 - 2026-12-19T21:55:54Z — Tarefa T-0013 criada: E2EE: ajustes menores N1-N4 da revisão de segurança (Desenvolvedor Frontend)
 
 - 2026-12-19 · Diretoria · T-0011 CONCLUÍDA: criptografia de ponta a ponta na branch e2ee-sync (HEAD 6a1d695, 66/66 testes), aprovada pelo Engenheiro de Segurança na rodada 2. Lançamento bloqueado até decisões humanas R1–R4. Ajustes menores N1–N4 viraram T-0013.
+- 2026-12-19T22:07:56Z — Tarefa T-0014 criada: Paridade A: navegação, visão geral, meses, avisos e ajustes gerais da produção (Desenvolvedor Frontend)
+- 2026-12-19T22:07:56Z — Tarefa T-0015 criada: Paridade B: módulo Patrimônio (investimentos, B3, proventos, planejador) (Desenvolvedor Frontend)
+- 2026-12-19T22:07:56Z — Tarefa T-0016 criada: Paridade C: módulo Cartões (cartões, compras parceladas, virada) (Desenvolvedor Frontend)
+- 2026-12-19T22:08:01Z — Tarefa T-0013: PENDENTE → EM_EXECUCAO
+- 2026-12-19T22:08:01Z — Tarefa T-0014: PENDENTE → EM_EXECUCAO

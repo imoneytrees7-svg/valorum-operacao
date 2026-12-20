@@ -1,6 +1,6 @@
 # Painel da operação
 
-> Gerado automaticamente por `node OPERACAO/ops.mjs painel` em 2026-12-19T21:56:22Z. **Não editar à mão.**
+> Gerado automaticamente por `node OPERACAO/ops.mjs painel` em 2026-12-20T01:47:00Z. **Não editar à mão.**
 > N/D = sem dado real disponível. Fontes: GESTAO/TAREFAS, GESTAO/LOG.jsonl, GESTAO/FINANCEIRO/LANCAMENTOS.csv, PRODUTOS/*/10_RESULTADOS/metricas.json.
 
 ## Indicadores
@@ -10,7 +10,7 @@
 | Produtos em desenvolvimento | 1 |
 | Produtos validados (F02 concluída) | 0 |
 | Produtos publicados | 0 |
-| Taxa de aprovação de qualidade (aprovações ÷ todas as revisões) | 64,7% |
+| Taxa de aprovação de qualidade (aprovações ÷ todas as revisões) | 66,7% |
 | Tempo médio de produção (dias) | N/D |
 | Custo de produção | N/D |
 | Taxa de conversão | N/D |
@@ -34,13 +34,13 @@
 ## Tarefas por estado
 | Estado | Qtd |
 |---|---|
-| PENDENTE | 1 |
-| EM_EXECUCAO | 1 |
+| PENDENTE | 2 |
+| EM_EXECUCAO | 2 |
 | EM_REVISAO | 0 |
 | AGUARDANDO_APROVACAO | 1 |
 | APROVADO | 0 |
 | REPROVADO | 0 |
-| CONCLUIDO | 10 |
+| CONCLUIDO | 11 |
 
 ## Problemas e pendências
 - T-0010 (AGUARDANDO_APROVACAO) — Validação: seguir, ajustar ou descartar a assinatura do Valorum
