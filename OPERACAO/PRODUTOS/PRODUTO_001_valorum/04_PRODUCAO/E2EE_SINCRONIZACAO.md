@@ -4,6 +4,7 @@
 - **Decisão de origem:** D-009 (APROVADA pelo humano: "Implementar criptografia")
 - **Escopo:** só a cópia de trabalho local. Nada foi publicado, enviado ou implantado. Nenhum teste usou o Supabase real. O esquema do banco não foi alterado e nenhuma dependência foi instalada.
 - **Versão:** v2. Corrige a v1, que o Engenheiro de Segurança reprovou (parecer arquivado em T-0011, "Pareceres anteriores").
+- **Atualização T-0013 (2026-12-19):** ajustes menores N1 a N4 do parecer da rodada 2 (commits `b15efdb`, `73da7ce`, `737ae27`, `833f73a`). Mudaram §5.2 (ameaças 3 e 10) e §6.1 (última frase). Detalhes em `E2EE_AJUSTES_N1_N4.md`. O restante deste documento descreve o estado em `6a1d695`.
 
 ## O que mudou da v1 para a v2
 
@@ -208,14 +209,14 @@ O servidor simulado reproduz o Supabase Auth (com `user_metadata` mesclado e cha
 |---|---|---|---|---|
 | 1 | Ler os valores na nuvem | A | **Mitigado** para registros cifrados | Metadados (§2.4); registros legados ainda não migrados; backups antigos |
 | 2 | Injetar texto claro para "lavar" dados falsos (C1) | B, C | **Mitigado**: janela de migração + marca local + mês já visto | Um **aparelho novo**, durante a janela aberta, aceita texto claro em meses que ainda não viu. O servidor pode repetir um estado antigo "aberto" para um aparelho novo |
-| 3 | Rollback: devolver um ciphertext antigo do mesmo mês (M1) | B, C | **Mitigado por aparelho** (`rev`) | Um aparelho novo, ou que nunca viu aquele mês, aceita qualquer revisão válida |
+| 3 | Rollback: devolver um ciphertext antigo do mesmo mês (M1) | B, C | **Mitigado por aparelho** (`rev`) | Um aparelho novo, ou que nunca viu aquele mês, aceita qualquer revisão válida. **N3 (T-0013):** se um mês for apagado e recriado (admin, versão antiga, outro aparelho começando em `rev 1`), os aparelhos que viram uma revisão maior param com `RevisionRollback`, cuja mensagem indica o suporte. O app não distingue esse caso de um rollback. Procedimento do suporte: conferir com a pessoa que o mês foi de fato apagado e recriado e então chamar `reconcileMonthRevision(tabela, mês)`, que esquece a revisão só daquele mês neste aparelho. **Não há botão na interface** (decisão pendente, ver `E2EE_AJUSTES_N1_N4.md`) |
 | 4 | Apagar o keyring para forçar uma DEK nova (C2) | B, C, bug | **Mitigado**: não cria se houver documento cifrado ou se a consulta falhar; cópia local recusa | Conta sem nenhum documento cifrado e aparelho sem cópia local: cria uma DEK nova (correto, pois não há dado a perder) |
 | 5 | Trocar o keyring por outro que abre com a mesma senha (C2/I1) | B (que conhece a senha, ver 7) | **Detectado** no login (cópia local) e no início de cada sincronização (`check`) | Aparelho novo, sem cópia local, aceita o keyring que a conta tiver |
 | 6 | Corrida na criação depois da releitura (I1) | D | **Detectado** antes de qualquer gravação; resolvível por "Usar a chave atual da conta" (exige que todos os documentos abram) | [HIPÓTESE] Muito raro (dois primeiros logins no mesmo instante). Se as duas pessoas escolherem "restaurar", os aparelhos podem se alternar até um deles adotar |
 | 7 | **O servidor de autenticação vê a senha** a cada login e troca, e a senha abre a cópia `pw` (I4) | B | **Não mitigado** | Um operador malicioso, ou um Auth/Edge Function comprometido, consegue a senha, abre o keyring e lê tudo. Requisito antes do lançamento (§7) |
 | 8 | Adivinhar a senha offline a partir do keyring (SEC-02) | B, C | **Não mitigado** | Senhas de 6 a 8 caracteres, sem complexidade. Os 600 mil ciclos de PBKDF2 encarecem, mas não impedem. O código de recuperação (120 bits) não tem essa fraqueza |
 | 9 | Código alterado entregue ao app (web servida pelo servidor, atualização maliciosa, dependência, XSS) | E | **Não mitigado** (limite de qualquer E2EE em aplicação web) | Código malicioso pode capturar a senha digitada ou usar a DEK enquanto o app está aberto. A DEK não extraível só impede copiar a chave |
-| 10 | Apagar ou corromper documentos (disponibilidade) | B, C | Detectado (erro explícito), **não impedido** | E2EE protege sigilo e integridade, não disponibilidade. A cópia local do aparelho continua |
+| 10 | Apagar ou corromper documentos (disponibilidade) | B, C | Detectado (erro explícito), **não impedido** | E2EE protege sigilo e integridade, não disponibilidade. A cópia local do aparelho continua. **N1 (T-0013):** quem escreve nas linhas da vítima pode inserir um documento falso com `valorum_e2ee` numa conta ainda sem keyring (ou derrubar a listagem). Isso impede a criação da chave e, portanto, a sincronização, mas **não** o login: o app mostra "Continuar sem sincronizar" e "Tentar de novo" e libera o uso local sem chave, sem gravar nada na nuvem |
 | 11 | Backups/PITR anteriores à migração com texto claro | A, B | Não mitigado pelo código | [HIPÓTESE] Retenção depende do plano Supabase (N/D) |
 | 12 | Registros de contas que nunca sincronizarem com a versão nova | A, B | Não mitigado pelo código | Continuam em texto claro |
 | 13 | Versões antigas (web de 25/10, app 1.3.0) gravando texto claro | D | Na v2, o texto claro é **recusado** depois da migração (a sincronização para com erro) | **Bloqueante para o lançamento**: as versões antigas precisam sair de circulação juntas |
@@ -256,7 +257,9 @@ Condições: (a) a versão nova está no ar na web e no mobile, e as versões an
 >
 > "Para sincronizar, o servidor ainda vê informações técnicas: sua conta, quais meses têm registros, quando cada um foi alterado e o tamanho aproximado deles. Os valores, descrições e indicadores ficam cifrados."
 >
-> "Sua senha também é usada para entrar na conta, então ela passa pelo nosso serviço de login. Use uma senha forte e exclusiva."
+> "A mesma senha que protege a chave é usada para entrar na conta e passa pelo nosso serviço de login. Use uma senha forte e exclusiva."
+
+**Atenção para o Marketing (N4, T-0013):** "Use uma senha forte" só pode ir ao ar depois de SEC-02 corrigida (condição b). Hoje a política limita a senha a 6 a 8 caracteres. Enquanto isso, use só "Use uma senha que você não usa em outros serviços". No app, a tela do código de recuperação já mostra esse aviso (`KEY_PASSWORD_NOTE`, em `KeyringPanel.tsx`).
 
 [HIPÓTESE] A última frase é a forma honesta de tratar I4 enquanto ele existir. A redação final é decisão de Marketing com o Revisor de Conformidade BR.
 

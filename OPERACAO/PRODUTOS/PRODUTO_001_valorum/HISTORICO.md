@@ -55,3 +55,6 @@
 - 2026-12-19T22:07:56Z — Tarefa T-0016 criada: Paridade C: módulo Cartões (cartões, compras parceladas, virada) (Desenvolvedor Frontend)
 - 2026-12-19T22:08:01Z — Tarefa T-0013: PENDENTE → EM_EXECUCAO
 - 2026-12-19T22:08:01Z — Tarefa T-0014: PENDENTE → EM_EXECUCAO
+- 2026-12-20T01:58:23Z — Tarefa T-0017 criada: Landing page da Valorum (rascunho privado, identidade Midnight Navy & Champagne Gold) (Designer de UI)
+- 2026-12-20T01:58:25Z — Tarefa T-0017: PENDENTE → EM_EXECUCAO
+- 2026-12-20T02:02:10Z — Tarefa T-0013: EM_EXECUCAO → EM_REVISAO

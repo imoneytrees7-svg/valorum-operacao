@@ -52,3 +52,9 @@
 - **Autorizado agora:** pesquisa e análise (sem gasto, sem anúncio, sem conta nova).
 - **Ainda exige aprovação humana:** abrir o novo produto (`novo-produto`). Como o Valorum ainda está ativo, a regra WIP = 1 exige `--permitir-paralelo <A-xxxx>` ou pausar o Valorum formalmente — decisão a apresentar junto com o ranking.
 - **Consulta à biblioteca de anúncios:** é pesquisa de mercado (Departamento de Pesquisa), não trabalho de tráfego pago; os agentes de paid-media seguem em stand-by.
+
+## D-011 — Foco no Valorum; produto novo adiado
+- **Data:** 2026-12-19 · **Decidido por:** humano ("Seguir com as configurações da Valorum, não do produto novo").
+- **Decisão:** a operação concentra o trabalho no PRODUTO_001_valorum (T-0013 a T-0016). A T-0012 foi concluída e o Top 3 (CPA ANBIMA, ar-condicionado, pack contador) fica arquivado em `DEPARTAMENTOS/PESQUISA/BIBLIOTECA_DE_ANUNCIOS_2026-12-19.md`, sem abrir produto novo.
+- **Altera:** D-010, que punha o produto novo como foco. Ela não é apagada; vale esta.
+- **Continua valendo:** WIP = 1, A-0002 pendente (F02 → F03 do Valorum), nenhum deploy.

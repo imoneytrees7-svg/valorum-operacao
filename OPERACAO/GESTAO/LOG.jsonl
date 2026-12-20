@@ -88,3 +88,6 @@
 {"em":"2026-12-20T01:42:43Z","tipo":"tarefa_estado","id":"T-0012","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
 {"em":"2026-12-20T01:46:35Z","tipo":"tarefa_estado","id":"T-0012","de":"EM_REVISAO","para":"APROVADO","por":"Verificador de Realidade"}
 {"em":"2026-12-20T01:46:35Z","tipo":"tarefa_estado","id":"T-0012","de":"APROVADO","para":"CONCLUIDO","por":"diretoria"}
+{"em":"2026-12-20T01:58:23Z","tipo":"tarefa_criada","id":"T-0017","produto":"PRODUTO_001_valorum","fase":"—","responsavel":"Designer de UI"}
+{"em":"2026-12-20T01:58:25Z","tipo":"tarefa_estado","id":"T-0017","de":"PENDENTE","para":"EM_EXECUCAO","por":"diretoria"}
+{"em":"2026-12-20T02:02:10Z","tipo":"tarefa_estado","id":"T-0013","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
