@@ -1,6 +1,6 @@
 # Painel da operação
 
-> Gerado automaticamente por `node OPERACAO/ops.mjs painel` em 2026-12-20T02:18:04Z. **Não editar à mão.**
+> Gerado automaticamente por `node OPERACAO/ops.mjs painel` em 2026-12-20T12:00:08Z. **Não editar à mão.**
 > N/D = sem dado real disponível. Fontes: GESTAO/TAREFAS, GESTAO/LOG.jsonl, GESTAO/FINANCEIRO/LANCAMENTOS.csv, PRODUTOS/*/10_RESULTADOS/metricas.json.
 
 ## Indicadores
@@ -10,7 +10,7 @@
 | Produtos em desenvolvimento | 1 |
 | Produtos validados (F02 concluída) | 0 |
 | Produtos publicados | 0 |
-| Taxa de aprovação de qualidade (aprovações ÷ todas as revisões) | 70,0% |
+| Taxa de aprovação de qualidade (aprovações ÷ todas as revisões) | 70,8% |
 | Tempo médio de produção (dias) | N/D |
 | Custo de produção | N/D |
 | Taxa de conversão | N/D |
@@ -34,17 +34,17 @@
 ## Tarefas por estado
 | Estado | Qtd |
 |---|---|
-| PENDENTE | 3 |
+| PENDENTE | 2 |
 | EM_EXECUCAO | 1 |
 | EM_REVISAO | 1 |
 | AGUARDANDO_APROVACAO | 1 |
 | APROVADO | 0 |
 | REPROVADO | 0 |
-| CONCLUIDO | 13 |
+| CONCLUIDO | 16 |
 
 ## Problemas e pendências
 - T-0010 (AGUARDANDO_APROVACAO) — Validação: seguir, ajustar ou descartar a assinatura do Valorum
-- T-0014 (EM_REVISAO) — Paridade A: navegação, visão geral, meses, avisos e ajustes gerais da produção
+- T-0020 (EM_REVISAO) — Landing Valorum (prévia privada): ajustes visuais pedidos pelo humano - parallax bidirecional, hero, quebra após vírgula, logo no rodapé
 
 ## Aprovações humanas aguardando
 - A-0001 — TESTE DO PROTOCOLO: enviar o repositorio para um servidor remoto. Nao ha remoto configurado; serve para provar o bloqueio. (rode no seu terminal: `node OPERACAO/ops.mjs aprovar A-0001`)
@@ -52,5 +52,5 @@
 
 ## Rotina diária e priorização (WIP = 1)
 - Produto ativo prioritário: PRODUTO_001_valorum (F02)
-- Pesquisa diária (2026-12-19): CRIADA
-- Revisão diária (2026-12-19): CRIADA
+- Pesquisa diária (2026-12-20): PENDENTE
+- Revisão diária (2026-12-20): PENDENTE

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Valorum — Gestão financeira e patrimonial</title>
-<meta name="claude:search" content="Landing page da Valorum, app de controle financeiro e patrimonial pessoal com acesso por convite. Apresenta meses e lançamentos, patrimônio, cartões parcelados, planejamento e a cópia local criptografada, em azul-marinho e dourado. Tem lista interativa de funcionalidades, perguntas frequentes e um rodapé com o nome valorum em 3D.">
+<meta name="claude:search" content="Landing page da Valorum, app de controle financeiro e patrimonial pessoal com acesso por convite. Apresenta meses e lançamentos, patrimônio, cartões parcelados, planejamento e a cópia local criptografada, em azul-marinho e dourado. Tem lista interativa de funcionalidades, perguntas frequentes, animações de parallax ligadas à rolagem e a logo da Valorum em dourado no rodapé.">
 <meta name="description" content="Valorum: controle financeiro e patrimonial pessoal, visual e sem planilha. Acesso individual, por convite.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -79,8 +79,10 @@ ul, ol { padding: 0; list-style: none; }
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: -0.02em;
-  line-height: 0.98;
+  line-height: 1.02;
+  text-wrap: balance;
 }
+/* Regra da vírgula: títulos com vírgula levam <br> logo após ela (vale em todas as larguras) */
 .eyebrow {
   display: inline-flex; align-items: center; gap: 10px;
   font: 600 12px/1 var(--font-display);
@@ -150,8 +152,9 @@ ul, ol { padding: 0; list-style: none; }
 .top-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; }
 .brand { display: flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; color: var(--gold); }
 .emblem {
-  display: block; width: 44px; aspect-ratio: 280 / 185; flex: none;
-  background: url("data:image/png;base64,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") center / contain no-repeat;
+  display: block; width: 44px; aspect-ratio: 1324 / 862; flex: none;
+  /* Emblema vetorial (redesenhado a partir de public/brand/symbol.svg) */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='10 12 1324 862'%3E%3Cpath fill='%23c7aa70' fill-rule='evenodd' d='M671.5 18 866.5 352.5 671.5 690 477.5 352.5ZM671.5 216 594 352.5 671.5 494 751 352.5ZM16 352.5H125.5L291 641Q296 649 304 653.5L498 764 263 352.5H375L671.5 861 944 397Q972 349 1120 348.5L1328 352.5Q1194 615 1035 864L560 868.5H500Q474 868.5 462 861L229 724ZM1023.5 453H1155L978 767H846.5Z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .brand-txt { display: flex; flex-direction: column; line-height: 1; }
 .wordmark { font: 400 21px/1 var(--font-brand); letter-spacing: .16em; color: var(--gold); }
@@ -182,12 +185,17 @@ ul, ol { padding: 0; list-style: none; }
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
-  margin-top: -76px; padding: 120px 0 72px;
+  margin-top: -76px; padding: clamp(100px, 14vh, 116px) 0 72px;
+  background: linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%);
+  overflow: hidden;
+}
+/* Camada de fundo (glow) — move mais devagar que o conteúdo no parallax */
+.hero-glow {
+  position: absolute; inset: -10% 0; pointer-events: none;
   background:
     radial-gradient(60% 55% at 72% 18%, rgba(199, 170, 112, .13), transparent 70%),
-    radial-gradient(55% 60% at 18% 85%, rgba(32, 72, 128, .45), transparent 70%),
-    linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%);
-  overflow: hidden;
+    radial-gradient(55% 60% at 18% 85%, rgba(32, 72, 128, .45), transparent 70%);
+  will-change: transform;
 }
 .hero::after { /* granulado sutil */
   content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
@@ -195,12 +203,12 @@ ul, ol { padding: 0; list-style: none; }
   background-size: 3px 3px;
 }
 .hero .wrap { position: relative; z-index: 1; }
-.hero-title { font-size: clamp(40px, 8.6vw, 124px); color: var(--text-d); }
-.hero-title .line { display: block; }
-.hero-title .line + .line { padding-left: clamp(0px, 9vw, 150px); }
+/* Tamanho limitado pela largura E pela altura: em 1440×800 e 1280×720 título, subtítulo, CTA e topo dos mockups cabem na 1ª tela */
+.hero-title { font-size: clamp(30px, min(5.4vw, 9.6vh), 96px); line-height: 1; color: var(--text-d); text-wrap: initial; }
+.hero-title .line { display: block; text-wrap: balance; }
 .hero-grid {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr);
-  gap: clamp(20px, 3vw, 48px); align-items: center; margin-top: clamp(28px, 4vw, 52px);
+  gap: clamp(20px, 3vw, 48px); align-items: center; margin-top: clamp(20px, 3.4vh, 40px);
 }
 .hero-left { display: grid; gap: 28px; align-content: start; }
 .hero-left p { color: var(--muted-d); font-size: 17px; max-width: 34ch; }
@@ -305,9 +313,9 @@ ul, ol { padding: 0; list-style: none; }
   position: relative; overflow: hidden;
   border-radius: var(--radius); padding: clamp(24px, 3vw, 36px);
   display: flex; flex-direction: column; gap: 18px; min-height: 300px;
-  transition: transform .4s var(--ease), box-shadow .4s var(--ease);
+  transition: translate .4s var(--ease), box-shadow .4s var(--ease);
 }
-.stat:hover { transform: translateY(-4px); box-shadow: 0 24px 50px -28px rgba(8, 23, 43, .45); }
+.stat:hover { translate: 0 -4px; box-shadow: 0 24px 50px -28px rgba(8, 23, 43, .45); }
 .stat-ic { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; }
 .stat-big { font: 700 clamp(30px, 3.6vw, 46px)/1 var(--font-display); letter-spacing: -.02em; text-transform: uppercase; }
 .stat p { font-size: 15px; max-width: 40ch; }
@@ -329,6 +337,7 @@ ul, ol { padding: 0; list-style: none; }
 /* Funcionalidades — lista interativa */
 .feat-list { border-top: 1px solid rgba(8, 23, 43, .12); }
 .feat { position: relative; border-bottom: 1px solid rgba(8, 23, 43, .12); }
+.feat.on { z-index: 2; } /* popup do item ativo acima dos vizinhos (que recebem transform do parallax) */
 .feat-row {
   width: 100%; display: grid; grid-template-columns: 64px minmax(0, 1fr) 56px;
   align-items: center; gap: 20px; text-align: left; cursor: pointer;
@@ -460,9 +469,9 @@ ul, ol { padding: 0; list-style: none; }
 .tile {
   border-radius: var(--radius); padding: clamp(20px, 2.6vw, 30px); min-height: 220px;
   display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
-  transition: transform .4s var(--ease), box-shadow .4s var(--ease);
+  transition: scale .4s var(--ease), box-shadow .4s var(--ease);
 }
-.tile:hover { transform: scale(1.025); }
+.tile:hover { scale: 1.025; }
 .tile h3 { font: 700 clamp(20px, 2.2vw, 26px)/1.1 var(--font-display); text-transform: uppercase; letter-spacing: -.01em; }
 .tile p { font-size: 15px; margin-top: 8px; }
 .tile-ic { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; }
@@ -504,32 +513,20 @@ ul, ol { padding: 0; list-style: none; }
 .round.next { background: var(--gold); border-color: var(--gold); color: var(--navy); }
 .round.next:hover { background: var(--navy); color: var(--gold); border-color: var(--navy); }
 
-/* ---------- Footer com wordmark 3D ---------- */
-.foot { position: relative; background: var(--navy); padding-bottom: 28px; --fs: clamp(64px, 20vw, 290px); overflow-x: clip; }
-.mega {
-  position: relative; z-index: 2; text-align: center; white-space: nowrap;
-  font: 700 var(--fs)/0.9 var(--font-brand);
-  letter-spacing: -0.03em;
-  margin-top: calc(var(--fs) * -0.5);
-  pointer-events: none; user-select: none;
+/* ---------- Footer com a logo (lockup grande, dourado champagne) ---------- */
+.foot { position: relative; background: var(--navy); padding-bottom: 28px; overflow-x: clip; }
+.foot-logo {
+  position: relative; display: grid; place-items: center;
+  padding: clamp(64px, 9vw, 120px) 0 clamp(8px, 2vw, 24px);
 }
-.mega span {
-  display: inline-block;
-  color: var(--gold-hi);
-  text-shadow:
-    0 0.006em 0 #d1b67e,
-    0 0.012em 0 #c7aa70,
-    0 0.018em 0 #bc9e64,
-    0 0.024em 0 #b09259,
-    0 0.030em 0 #a4864e,
-    0 0.036em 0 #977a44,
-    0 0.042em 0 #8a6e3b,
-    0 0.048em 0 #7c6233,
-    0 0.054em 0 #6e562c,
-    0 0.060em 0 #604b26,
-    0 0.08em 0.06em rgba(0, 0, 0, .45),
-    0 0.14em 0.16em rgba(0, 0, 0, .35);
+.foot-glow { /* brilho suave atrás da logo (camada de fundo do parallax) */
+  content: ""; position: absolute; left: 50%; top: 52%; width: min(900px, 120vw); aspect-ratio: 2 / 1;
+  translate: -50% -50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(199, 170, 112, .16), rgba(199, 170, 112, .05) 55%, transparent 100%);
 }
+.foot-lockup { position: relative; width: min(720px, 84vw); height: auto; overflow: visible; }
+.foot-lockup .lk-word { font-family: var(--font-brand); font-weight: 400; }
+.foot-lockup .lk-sub { font-family: var(--font-body); font-weight: 600; }
 .foot-cta {
   display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px);
   align-items: end; padding: clamp(40px, 6vw, 72px) 0; border-bottom: 1px solid var(--line-d);
@@ -596,7 +593,6 @@ ul, ol { padding: 0; list-style: none; }
   .enter span { display: none; }
   .enter { padding: 0 12px; min-width: 44px; justify-content: center; }
   .hero { padding-top: 108px; }
-  .hero-title .line + .line { padding-left: 0; }
   .hero-grid { grid-template-columns: 1fr; }
   .hero-right { grid-column: auto; padding-top: 48px; }
   .steps { grid-template-columns: 1fr; gap: 26px; }
@@ -610,6 +606,9 @@ ul, ol { padding: 0; list-style: none; }
   .ben-vis { grid-template-columns: 1fr; }
   .dots { grid-auto-flow: column; justify-content: center; order: 2; }
   .faq-who small { display: none; }
+  .foot-lockup { width: 88vw; }
+  .foot-lockup .lk-sub { font-size: 28px; letter-spacing: 2.4px; } /* legível no celular (≈9px) */
+  .foot-lockup .lk-subg line { display: none; }
   .p1 { --dx: -26%; --r: -9deg; }
   .p3 { --dx: 26%; --r: 9deg; }
   .stage:hover .p1 { --dx: -26%; --r: -9deg; }
@@ -684,10 +683,11 @@ ul, ol { padding: 0; list-style: none; }
 
   <!-- ===================== HERO ===================== -->
   <section class="hero dark" id="inicio" aria-labelledby="hero-title">
+    <div class="hero-glow" aria-hidden="true"></div>
     <div class="wrap">
       <h1 class="hero-title display" id="hero-title">
-        <span class="line">Seu patrimônio</span>
-        <span class="line">à vista, mês a mês</span>
+        <span class="line">Seu patrimônio à vista,</span>
+        <span class="line">mês a mês</span>
       </h1>
 
       <div class="hero-grid">
@@ -781,7 +781,7 @@ ul, ol { padding: 0; list-style: none; }
           <p class="eyebrow">Sobre a Valorum</p>
           <h2 class="display h2" id="sobre-title">Conheça a Valorum</h2>
         </div>
-        <p class="lede" data-reveal>A Valorum é um app de controle financeiro e patrimonial pessoal. Não é banco, não movimenta dinheiro e não pede a senha do seu banco: você registra receitas, despesas, cartões e investimentos e vê tudo organizado.</p>
+        <p class="lede" data-reveal="96">A Valorum é um app de controle financeiro e patrimonial pessoal. Não é banco, não movimenta dinheiro e não pede a senha do seu banco: você registra receitas, despesas, cartões e investimentos e vê tudo organizado.</p>
       </div>
 
       <div class="stats">
@@ -791,19 +791,19 @@ ul, ol { padding: 0; list-style: none; }
             <h3 class="stat-big">12 meses lado a lado</h3>
             <p style="margin-top:12px">O painel anual mostra o ano inteiro, mês a mês, numa tela só.</p>
           </div>
-          <div class="months" aria-hidden="true">
+          <div class="months" aria-hidden="true" data-depth="14">
             <span><i style="height:42%"></i>J</span><span><i style="height:55%"></i>F</span><span><i style="height:48%"></i>M</span>
             <span><i style="height:62%"></i>A</span><span><i style="height:58%"></i>M</span><span><i style="height:70%"></i>J</span>
             <span><i style="height:66%"></i>J</span><span><i style="height:74%"></i>A</span><span><i style="height:69%"></i>S</span>
             <span><i style="height:80%"></i>O</span><span><i style="height:76%"></i>N</span><span><i style="height:88%"></i>D</span>
           </div>
         </article>
-        <article class="stat stat--navy" data-reveal>
+        <article class="stat stat--navy" data-reveal="96">
           <span class="stat-ic"><svg class="ico" aria-hidden="true"><use href="#i-offline"/></svg></span>
           <h3 class="stat-big">Funciona sem internet</h3>
           <p>Depois do primeiro acesso no aparelho, a cópia local abre offline. As alterações sincronizam quando a conexão volta.</p>
         </article>
-        <article class="stat stat--ice" data-reveal>
+        <article class="stat stat--ice" data-reveal="136">
           <span class="stat-ic"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></span>
           <h3 class="stat-big">Cópia local criptografada</h3>
           <p>Os dados guardados no aparelho ficam cifrados com uma chave derivada da sua senha.</p>
@@ -820,11 +820,11 @@ ul, ol { padding: 0; list-style: none; }
           <p class="eyebrow">Funcionalidades</p>
           <h2 class="display h2" id="func-title">O mês e o patrimônio na mesma plataforma</h2>
         </div>
-        <p class="lede" data-reveal>Quatro módulos que conversam entre si. Passe o mouse ou toque em cada um para ver um exemplo da tela.</p>
+        <p class="lede" data-reveal="96">Quatro módulos que conversam entre si. Passe o mouse ou toque em cada um para ver um exemplo da tela.</p>
       </div>
 
-      <div class="feat-list" data-reveal>
-        <div class="feat on">
+      <div class="feat-list">
+        <div class="feat on" data-reveal="40">
           <button class="feat-row" type="button" id="fb1" aria-expanded="true" aria-controls="fp1">
             <span class="feat-n">01</span>
             <span><span class="feat-t">Meses e lançamentos</span><span class="feat-d">Receitas e despesas por categoria, previsto e realizado, e o saldo anterior transportado para o mês seguinte.</span></span>
@@ -842,7 +842,7 @@ ul, ol { padding: 0; list-style: none; }
           </div>
         </div>
 
-        <div class="feat">
+        <div class="feat" data-reveal="64">
           <button class="feat-row" type="button" id="fb2" aria-expanded="false" aria-controls="fp2">
             <span class="feat-n">02</span>
             <span><span class="feat-t">Patrimônio e investimentos</span><span class="feat-d">Ações, FIIs e renda fixa, evolução patrimonial, proventos e um planejador de renda e aportes.</span></span>
@@ -860,7 +860,7 @@ ul, ol { padding: 0; list-style: none; }
           </div>
         </div>
 
-        <div class="feat">
+        <div class="feat" data-reveal="88">
           <button class="feat-row" type="button" id="fb3" aria-expanded="false" aria-controls="fp3">
             <span class="feat-n">03</span>
             <span><span class="feat-t">Cartões e compras parceladas</span><span class="feat-d">Cadastre seus cartões, registre compras parceladas e veja as parcelas nos meses seguintes.</span></span>
@@ -878,7 +878,7 @@ ul, ol { padding: 0; list-style: none; }
           </div>
         </div>
 
-        <div class="feat">
+        <div class="feat" data-reveal="112">
           <button class="feat-row" type="button" id="fb4" aria-expanded="false" aria-controls="fp4">
             <span class="feat-n">04</span>
             <span><span class="feat-t">Planejamento e checklist</span><span class="feat-d">Projeções do ano e um checklist mensal para revisar o que ficou para trás.</span></span>
@@ -909,7 +909,7 @@ ul, ol { padding: 0; list-style: none; }
           <button class="dot" type="button" role="tab" id="bt3" aria-selected="false" aria-controls="bp3" aria-label="Privado por padrão" tabindex="-1"><span></span></button>
         </div>
         <div>
-          <div class="ben-stage" aria-hidden="true">
+          <div class="ben-stage" aria-hidden="true" data-depth="44">
             <!-- Slide 1: telas do app -->
             <div class="ben-slide on">
               <div class="piece phone back">
@@ -956,12 +956,12 @@ ul, ol { padding: 0; list-style: none; }
         </div>
       </div>
 
-      <div class="ben-txt" data-reveal>
+      <div class="ben-txt" data-reveal="100">
         <p class="eyebrow" style="margin-bottom:0">Benefícios</p>
         <h2 class="sr-only" id="ben-title">Benefícios da Valorum</h2>
         <div class="ben-panels">
           <div class="ben-panel on" id="bp1" role="tabpanel" aria-labelledby="bt1">
-            <h3 class="display h2">Sem planilha, sem fórmula</h3>
+            <h3 class="display h2">Sem planilha,<br> sem fórmula</h3>
             <ul class="ben-list">
               <li><span class="ben-ic"><svg class="ico" aria-hidden="true"><use href="#i-edit"/></svg></span><div><strong>Lançamento em poucos campos</strong><p>Valor, categoria e data. O app faz as contas.</p></div></li>
               <li><span class="ben-ic"><svg class="ico" aria-hidden="true"><use href="#i-pie"/></svg></span><div><strong>Gráficos prontos</strong><p>Distribuição da renda e sobra do mês sem montar nada.</p></div></li>
@@ -969,7 +969,7 @@ ul, ol { padding: 0; list-style: none; }
             </ul>
           </div>
           <div class="ben-panel" id="bp2" role="tabpanel" aria-labelledby="bt2" aria-hidden="true">
-            <h3 class="display h2">Seus cartões, organizados</h3>
+            <h3 class="display h2">Seus cartões,<br> organizados</h3>
             <ul class="ben-list">
               <li><span class="ben-ic"><svg class="ico" aria-hidden="true"><use href="#i-card"/></svg></span><div><strong>Cadastre seus cartões</strong><p>Cada cartão com as suas compras.</p></div></li>
               <li><span class="ben-ic"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg></span><div><strong>Compras parceladas</strong><p>Informe o número de parcelas e o valor de cada uma.</p></div></li>
@@ -1001,15 +1001,15 @@ ul, ol { padding: 0; list-style: none; }
       <div class="sec-head">
         <div data-reveal>
           <p class="eyebrow">Privacidade</p>
-          <h2 class="display h2" id="priv-title">Seus dados, sua chave</h2>
+          <h2 class="display h2" id="priv-title">Seus dados,<br> sua chave</h2>
         </div>
-        <p class="lede" data-reveal>A Valorum foi feita para funcionar no seu aparelho. Você registra tudo à mão, sem conectar conta bancária, e a cópia local fica cifrada com uma chave que vem da sua senha.</p>
+        <p class="lede" data-reveal="96">A Valorum foi feita para funcionar no seu aparelho. Você registra tudo à mão, sem conectar conta bancária, e a cópia local fica cifrada com uma chave que vem da sua senha.</p>
       </div>
 
       <div class="bento">
         <article class="b-main" data-reveal>
           <span class="b-ic"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg></span>
-          <div class="b-big">256 bits</div>
+          <div class="b-big" data-depth="18">256 bits</div>
           <p><strong>Criptografia AES-GCM na cópia local</strong>, com chave derivada da sua senha (PBKDF2, 600 mil iterações). A chave fica só na memória enquanto o app está aberto.</p>
           <p class="b-note"><b>Na nova versão:</b> sincronização com a nuvem criptografada de ponta a ponta.</p>
         </article>
@@ -1019,15 +1019,15 @@ ul, ol { padding: 0; list-style: none; }
               <span class="tile-ic"><svg class="ico" aria-hidden="true"><use href="#i-bank"/></svg></span>
               <div><h3>Sem senha do banco</h3><p>Nada é puxado da sua conta bancária. Você decide o que registrar.</p></div>
             </article>
-            <article class="tile tile--dark" data-reveal>
+            <article class="tile tile--dark" data-reveal="96">
               <span class="tile-ic"><svg class="ico" aria-hidden="true"><use href="#i-offline"/></svg></span>
               <div><h3>Funciona offline</h3><p>Abra e edite sem conexão. A sincronização acontece quando a internet volta.</p></div>
             </article>
-            <article class="tile tile--dark" data-reveal>
+            <article class="tile tile--dark" data-reveal="80">
               <span class="tile-ic"><svg class="ico" aria-hidden="true"><use href="#i-backup"/></svg></span>
               <div><h3>Backup protegido</h3><p>Exporte e importe uma cópia cifrada, com senha de backup de 12 a 128 caracteres.</p></div>
             </article>
-            <article class="tile tile--gold" data-reveal>
+            <article class="tile tile--gold" data-reveal="120">
               <span class="tile-ic"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg></span>
               <div><h3>Acesso individual</h3><p>Conta individual, liberada por convite e com e-mail confirmado.</p></div>
             </article>
@@ -1045,14 +1045,14 @@ ul, ol { padding: 0; list-style: none; }
   </section>
 
   <!-- ===================== PERGUNTAS FREQUENTES ===================== -->
-  <section class="sec light bg-ice" id="perguntas" aria-labelledby="faq-title" style="padding-bottom:clamp(120px, 20vw, 260px)">
+  <section class="sec light bg-ice" id="perguntas" aria-labelledby="faq-title">
     <div class="wrap">
       <div class="faq-top" data-reveal>
         <div>
           <p class="eyebrow">Perguntas frequentes</p>
           <h2 class="sr-only" id="faq-title">Perguntas frequentes</h2>
         </div>
-        <svg class="quote" viewBox="0 0 64 48" aria-hidden="true"><path d="M0 48V28C0 12 8 2 24 0l2 7C17 10 13 15 13 22h11v26zm36 0V28C36 12 44 2 60 0l2 7c-9 3-13 8-13 15h11v26z"/></svg>
+        <svg class="quote" viewBox="0 0 64 48" aria-hidden="true" data-depth="40"><path d="M0 48V28C0 12 8 2 24 0l2 7C17 10 13 15 13 22h11v26zm36 0V28C36 12 44 2 60 0l2 7c-9 3-13 8-13 15h11v26z"/></svg>
       </div>
 
       <div class="faq-stage" id="faq-stage" aria-live="polite" data-reveal>
@@ -1064,7 +1064,7 @@ ul, ol { padding: 0; list-style: none; }
         <div class="faq-item" aria-hidden="true"><p class="faq-q">Meus dados ficam protegidos?</p><p class="faq-a">A cópia no aparelho é criptografada com uma chave derivada da sua senha. A sincronização criptografada de ponta a ponta chega na nova versão.</p></div>
       </div>
 
-      <div class="faq-foot">
+      <div class="faq-foot" data-reveal="40">
         <div class="faq-who">
           <span class="av" aria-hidden="true"><span class="emblem"></span></span>
           <span><b>Valorum</b><small>Gestão financeira e patrimonial</small></span>
@@ -1081,14 +1081,38 @@ ul, ol { padding: 0; list-style: none; }
 
 <!-- ===================== FOOTER ===================== -->
 <footer class="foot dark" id="contato">
-  <div class="mega" aria-hidden="true"><span>valorum</span></div>
+  <div class="foot-logo">
+    <div class="foot-glow" aria-hidden="true"></div>
+    <svg class="foot-lockup" viewBox="0 0 1000 380" role="img" aria-label="Valorum — Gestão financeira e patrimonial">
+      <defs>
+        <symbol id="v-emb" viewBox="10 12 1324 862"><path fill-rule="evenodd" d="M671.5 18 866.5 352.5 671.5 690 477.5 352.5ZM671.5 216 594 352.5 671.5 494 751 352.5ZM16 352.5H125.5L291 641Q296 649 304 653.5L498 764 263 352.5H375L671.5 861 944 397Q972 349 1120 348.5L1328 352.5Q1194 615 1035 864L560 868.5H500Q474 868.5 462 861L229 724ZM1023.5 453H1155L978 767H846.5Z"/></symbol>
+        <linearGradient id="lk-gold" x1="0" y1="0" x2=".3" y2="1">
+          <stop offset="0" stop-color="#f4e6c2"/><stop offset=".38" stop-color="#dcc28c"/><stop offset=".7" stop-color="#c7aa70"/><stop offset="1" stop-color="#a88b52"/>
+        </linearGradient>
+        <linearGradient id="lk-sheen-g" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#fffaf0" stop-opacity="0"/><stop offset=".5" stop-color="#fffaf0" stop-opacity=".55"/><stop offset="1" stop-color="#fffaf0" stop-opacity="0"/>
+        </linearGradient>
+        <clipPath id="lk-clip"><use href="#v-emb" x="375" y="0" width="250" height="162.8"/><text x="511.8" y="298" text-anchor="middle" font-size="118" letter-spacing="23.6" class="lk-word">VALORUM</text></clipPath>
+      </defs>
+      <g class="lk-main">
+      <g class="lk-emb"><use href="#v-emb" x="375" y="0" width="250" height="162.8" fill="url(#lk-gold)"/></g>
+      <g class="lk-wordg"><text x="511.8" y="298" text-anchor="middle" font-size="118" letter-spacing="23.6" class="lk-word" fill="url(#lk-gold)">VALORUM</text></g>
+      <g clip-path="url(#lk-clip)" aria-hidden="true"><g class="lk-sheen"><rect x="-260" y="-20" width="180" height="420" fill="url(#lk-sheen-g)" transform="skewX(-18)"/></g></g>
+      </g>
+      <g class="lk-subg">
+        <line x1="168" y1="357" x2="228" y2="357" stroke="#a88b52" stroke-width="1.5"/>
+        <text x="503" y="363" text-anchor="middle" font-size="18" letter-spacing="6" fill="#d4bf8e" class="lk-sub">GESTÃO FINANCEIRA E PATRIMONIAL</text>
+        <line x1="772" y1="357" x2="832" y2="357" stroke="#a88b52" stroke-width="1.5"/>
+      </g>
+    </svg>
+  </div>
   <div class="wrap">
     <div class="foot-cta">
-      <div>
+      <div data-reveal>
         <p class="eyebrow">Comece pelo convite</p>
         <h2 class="display">Assuma o controle do seu futuro patrimonial</h2>
       </div>
-      <form class="form" id="convite" novalidate aria-describedby="conv-note">
+      <form class="form" id="convite" novalidate aria-describedby="conv-note" data-reveal="96">
         <label for="conv-email">Seu e-mail</label>
         <div class="form-row">
           <input id="conv-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="voce@exemplo.com.br" required>
@@ -1102,7 +1126,7 @@ ul, ol { padding: 0; list-style: none; }
       </form>
     </div>
 
-    <nav class="foot-cols" aria-label="Rodapé">
+    <nav class="foot-cols" aria-label="Rodapé" data-reveal="40">
       <div>
         <h3>Soluções</h3>
         <ul>
@@ -1270,10 +1294,13 @@ ul, ol { padding: 0; list-style: none; }
     msg.textContent = 'Pedido não enviado: esta é uma página de demonstração. Para pedir acesso hoje, abra valorumdash.com.br e escolha “Solicitar convite”.';
   });
 
-  /* ---------- Animações (GSAP + ScrollTrigger), só sem movimento reduzido ---------- */
+  /* ---------- Animações (GSAP + ScrollTrigger), só sem movimento reduzido ----------
+     Tudo que depende do scroll usa scrub: acompanha a rolagem para baixo E para cima
+     (volta ao estado anterior ao subir). Só transform e opacity são animados. */
   if (!reduce && window.gsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
 
+    /* Entrada do hero no carregamento (elementos internos) */
     const intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
     intro
       .from('.hero-title .line', { yPercent: 60, opacity: 0, duration: 0.9, stagger: 0.12 })
@@ -1283,19 +1310,42 @@ ul, ol { padding: 0; list-style: none; }
       .from('.steps li', { y: 24, scale: 0.94, opacity: 0, duration: 0.5, stagger: 0.12 }, '-=0.6')
       .from('.hero-caption', { opacity: 0, duration: 0.4 }, '-=0.3');
 
-    gsap.to('.stage', { yPercent: -6, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    /* Hero: parallax em camadas (contêineres externos, para não brigar com a entrada).
+       Fundo devagar, texto médio, mockups mais rápidos. Reverte ao rolar para cima. */
+    const heroST = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.8 };
+    gsap.to('.hero-glow', { y: 140, ease: 'none', scrollTrigger: heroST });
+    gsap.to('.hero-title', { y: -90, opacity: 0.25, ease: 'none', scrollTrigger: heroST });
+    gsap.to('.hero-left', { y: -60, ease: 'none', scrollTrigger: heroST });
+    gsap.to('.stage', { y: -150, ease: 'none', scrollTrigger: heroST });
+    gsap.to('.hero-right', { y: -100, ease: 'none', scrollTrigger: heroST });
+    gsap.to('.hero-right .spark', { rotation: 180, transformOrigin: '50% 50%', ease: 'none', scrollTrigger: heroST });
 
-    gsap.set('[data-reveal]', { y: 48, opacity: 0 });
-    ScrollTrigger.batch('[data-reveal]', {
-      start: 'top 88%',
-      once: true,
-      onEnter: batch => gsap.to(batch, { y: 0, opacity: 1, duration: 0.8, stagger: 0.12, ease: 'power3.out', overwrite: true })
+    /* Revelação das seções: entra ao descer, sai ao subir (scrub, sem "once").
+       data-reveal="N" define o deslocamento (camadas com profundidades diferentes). */
+    gsap.utils.toArray('[data-reveal]').forEach(el => {
+      const d = Number(el.dataset.reveal) || 56;
+      gsap.fromTo(el, { y: d, opacity: 0 }, {
+        y: 0, opacity: 1, ease: 'none',
+        scrollTrigger: { trigger: el, start: 'top 96%', end: 'top 72%', scrub: 0.7 }
+      });
     });
 
-    gsap.fromTo('.mega span', { yPercent: 35, scale: 0.94 }, {
-      yPercent: 0, scale: 1, ease: 'none',
-      scrollTrigger: { trigger: '.foot', start: 'top bottom', end: 'top 35%', scrub: true }
+    /* Profundidade contínua: data-depth="N" desloca de +N a -N px enquanto o elemento cruza a tela */
+    gsap.utils.toArray('[data-depth]').forEach(el => {
+      const d = Number(el.dataset.depth) || 30;
+      gsap.fromTo(el, { y: d }, {
+        y: -d, ease: 'none',
+        scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: 1 }
+      });
     });
+
+    /* Rodapé: a logo sobe, cresce e ganha um reflexo que corre conforme a rolagem */
+    const footST = { trigger: '.foot', start: 'top bottom', end: 'top 25%', scrub: 0.9 };
+    gsap.fromTo('.foot-glow', { y: 80, opacity: 0 }, { y: -20, opacity: 1, ease: 'none', scrollTrigger: footST });
+    gsap.fromTo('.foot-lockup', { y: 90, scale: 0.9, opacity: 0, transformOrigin: '50% 50%' }, { y: 0, scale: 1, opacity: 1, ease: 'none', scrollTrigger: footST });
+    gsap.fromTo('.lk-main', { y: 40 }, { y: 0, ease: 'none', scrollTrigger: footST });
+    gsap.fromTo('.lk-subg', { y: 46, opacity: 0 }, { y: 0, opacity: 1, ease: 'none', scrollTrigger: footST });
+    gsap.fromTo('.lk-sheen', { x: 0 }, { x: 1500, ease: 'none', scrollTrigger: { trigger: '.foot', start: 'top 85%', end: 'top 5%', scrub: 1.2 } });
   }
 }
 </script>

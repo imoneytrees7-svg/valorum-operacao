@@ -126,3 +126,31 @@ Não testado: leitor de tela real, Safari/iOS e Firefox, e o ambiente de prévia
 5. **Formulário de convite**: hoje não envia nada. Ligar ao fluxo real (`valorum_access_requests` ou link para a tela de entrada) exige decisão e revisão de LGPD.
 6. **Recursos da produção (25/10)**: Patrimônio, Cartões, ocultar valores e lançamento rápido estão na produção mas não na base local. Se a nova versão sair da base local sem esses módulos, as seções 02/03 e os benefícios precisam ser revistos.
 7. **Revisão de conformidade (Revisor de Conformidade BR)** antes de qualquer publicação pública: CDC, LGPD, CONAR e a coerência das afirmações da seção 4.
+
+## Revisão v2 (T-0020)
+
+Pedido do humano, de 2026-12-19, com as capturas `ajuste-anexo1-hero.png`, `ajuste-anexo2-beneficios.png` e `ajuste-anexo3-rodape.png`. Conteúdo e afirmações não mudaram: nenhum texto novo, número, promessa ou depoimento. A única mudança de texto é a `meta claude:search`, que deixou de citar o "valorum em 3D". As seções 2 a 5 acima continuam valendo, com as substituições abaixo.
+
+### O que mudou
+| Pedido | Como foi atendido |
+|---|---|
+| Parallax em todos os movimentos, nos dois sentidos | Todas as animações de rolagem passaram a usar `ScrollTrigger` com `scrub` (0,7 a 1,2). Saiu o `batch` com `once: true`. Cada `[data-reveal]` entra ao descer e sai ao subir. `data-reveal="N"` muda o deslocamento (40 a 136 px), e assim cards da mesma linha andam em velocidades diferentes. `[data-depth="N"]` faz um parallax contínuo de +N a −N px em: barras dos 12 meses, palco dos celulares em Benefícios, "256 bits" e aspas das Perguntas. |
+| Camadas no hero | A entrada no carregamento continua nos elementos internos. O parallax de saída fica nos contêineres e se desfaz ao voltar ao topo. As velocidades são: glow de fundo (+140 px, mais lento), título (−90 px e opacidade até 0,25), texto e CTA (−60 px), etapas (−100 px), mockups (−150 px, mais rápido) e estrelas girando. O glow virou a camada `.hero-glow`. |
+| 60 fps | Só `transform` e `opacity`. O hover dos cards Sobre e Privacidade passou a usar as propriedades `translate`/`scale`, para não disputar o `transform` com o GSAP. `.feat.on` recebeu `z-index: 2`, assim o popup fica acima dos vizinhos que têm transform. |
+| Movimento reduzido | Nada é criado: 0 ScrollTriggers e todos os elementos visíveis e parados (testado). |
+| Hero (anexo 1) | Título com 2 linhas na mesma margem, sem recuo: "SEU PATRIMÔNIO À VISTA," / "MÊS A MÊS". O tamanho agora é `clamp(30px, min(5.4vw, 9.6vh), 96px)`, limitado também pela altura. Padding e margem do hero foram reduzidos. Em 1440×800: título 112–266 px, CTA até 546 px, topo dos mockups em 293 px. Em 1280×720: CTA até 517 px, mockups a partir de 264 px. |
+| Quebra após a vírgula (anexo 2) | `<br>` depois da vírgula em todos os títulos que têm vírgula: hero, "SEM PLANILHA, / SEM FÓRMULA", "SEUS CARTÕES, / ORGANIZADOS" e "SEUS DADOS, / SUA CHAVE". Os outros títulos não têm vírgula. `text-wrap: balance` em `.display` evita palavra órfã. Em 360 px o hero fica "SEU PATRIMÔNIO / À VISTA, / MÊS A MÊS", e a regra se mantém. |
+| Título do rodapé cortado (anexo 3) | O corte vinha do wordmark com `margin-top` negativo e da altura de linha 0,98. Com a logo nova não há sobreposição, e `.display` passou a `line-height: 1.02`. O título aparece inteiro em todas as larguras. |
+| Logo no lugar do "valorum" 3D (anexo 3) | Lockup em SVG inline, centralizado: emblema de coroa, wordmark VALORUM em Libre Baskerville com tracking 0,2em, e GESTÃO FINANCEIRA E PATRIMONIAL entre dois filetes dourados. Dourado champagne em gradiente metálico (`#f4e6c2` → `#a88b52`), brilho radial suave atrás e um reflexo diagonal que corre sobre emblema e wordmark (clip-path) conforme a rolagem. Entra com parallax: sobe, vai de escala 0,9 a 1 e o subtítulo chega depois. Tudo reverte ao subir. No celular o subtítulo cresce para ficar legível e os filetes somem. |
+| Emblema vetorial | Redesenhado como path SVG a partir de `public/brand/symbol.svg` (raster de 1864×1312 renderizado no Edge e medido linha a linha). Na comparação pixel a pixel com o original, a diferença XOR é de 2,1% da área, quase toda no antialiasing das bordas. O mesmo path substituiu o PNG de 6 KB no header, nas Perguntas e no rodapé, então o emblema fica nítido em qualquer tamanho. |
+| Peso | 83 KB, abaixo de 86 KB na v1 (limite: 400 KB). Nenhum raster embutido. |
+
+### Testes v2 (Edge headless, playwright-core do valorum-app, 2026-12-20)
+| Teste | Resultado |
+|---|---|
+| Erros de JS ou console | Nenhum em 360×760, 768×1000, 1280×720 e 1440×800 |
+| Largura (`scrollWidth = innerWidth`) | OK nas 4 larguras. Os únicos elementos além da borda são os slides inativos das Perguntas e o painel lateral do leque em 768, que ficam dentro de contêineres com `overflow: hidden` |
+| Primeira dobra | Em 1440×800 e 1280×720, título, subtítulo, CTA e topo dos mockups cabem na primeira tela. Em 360 e 768, as linhas do título ficam alinhadas na mesma margem esquerda |
+| Rolagem para baixo e depois para cima | No meio da página: título do hero em y −90 e opacidade 0,25, mockups em −150 e itens revelados em y 0 e opacidade 1. Ao voltar ao topo, todos retornam ao estado inicial (título e mockups em y 0, itens abaixo da dobra em y +N e opacidade 0). No fim da página, os itens do rodapé ficam com opacidade 1 |
+| Movimento reduzido | 0 ScrollTriggers; nenhum elemento oculto ou deslocado |
+| Screenshots | `landing-v2-hero.png`, `landing-v2-beneficios.png` e `landing-v2-rodape.png` (1440×800), conferidos visualmente |

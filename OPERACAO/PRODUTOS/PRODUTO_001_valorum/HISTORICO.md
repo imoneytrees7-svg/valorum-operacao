@@ -67,3 +67,20 @@
 - 2026-12-20T02:18:00Z — Tarefa T-0017: EM_REVISAO → APROVADO
 - 2026-12-20T02:18:00Z — Tarefa T-0017: APROVADO → CONCLUIDO
 - 2026-12-20T02:18:00Z — Tarefa T-0019 criada: Landing Valorum versão pública: corrigir 6 bloqueantes e importantes do parecer T-0017 (nuvem sem E2EE, Patrimônio/Cartões, formulário LGPD, termos/política, MAPA_DE_AFIRMACOES, LICENCAS) (Designer de UI)
+- 2026-12-20T02:20:21Z — Tarefa T-0014: EM_REVISAO → APROVADO
+- 2026-12-20T02:20:21Z — Tarefa T-0014: APROVADO → CONCLUIDO
+- 2026-12-20T02:20:28Z — Tarefa T-0015: PENDENTE → EM_EXECUCAO
+- 2026-12-20T02:20:28Z — Tarefa T-0016: PENDENTE → EM_EXECUCAO
+- 2026-12-20T02:23:52Z — Tarefa T-0020 criada: Landing Valorum (prévia privada): ajustes visuais pedidos pelo humano - parallax bidirecional, hero, quebra após vírgula, logo no rodapé (Designer de UI)
+- 2026-12-20T02:23:55Z — Tarefa T-0020: PENDENTE → EM_EXECUCAO
+- 2026-12-20T11:46:59Z — Tarefa T-0018: EM_EXECUCAO → EM_REVISAO
+- 2026-12-20T11:50:10Z — Tarefa T-0018: EM_REVISAO → REPROVADO
+- 2026-12-20T11:50:10Z — Tarefa T-0018: REPROVADO → EM_EXECUCAO
+- 2026-12-20T11:51:52Z — Tarefa T-0020: EM_EXECUCAO → EM_REVISAO
+- 2026-12-20T11:51:54Z — Tarefa T-0016: EM_EXECUCAO → EM_REVISAO
+- 2026-12-20T11:56:46Z — Tarefa T-0018: EM_EXECUCAO → EM_REVISAO
+- 2026-12-20T11:57:56Z — Tarefa T-0016: EM_REVISAO → APROVADO
+- 2026-12-20T11:57:56Z — Tarefa T-0016: APROVADO → CONCLUIDO
+- 2026-12-20T11:57:56Z — Tarefa T-0021 criada: Valorum: juntar branches (e2ee-sync + paridade-a/b/c) e corrigir menores de Cartões (herança [] , lançamento rápido sobrescreve cartões, associação em cópia, cards=[] no seletor, cardsForMonth malformado, validação no importBackup) (Desenvolvedor Frontend)
+- 2026-12-20T12:00:08Z — Tarefa T-0018: EM_REVISAO → APROVADO
+- 2026-12-20T12:00:08Z — Tarefa T-0018: APROVADO → CONCLUIDO
