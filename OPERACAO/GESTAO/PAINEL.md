@@ -1,6 +1,6 @@
 # Painel da operação
 
-> Gerado automaticamente por `node OPERACAO/ops.mjs painel` em 2026-12-21T13:14:03Z. **Não editar à mão.**
+> Gerado automaticamente por `node OPERACAO/ops.mjs painel` em 2026-12-21T18:20:51Z. **Não editar à mão.**
 > N/D = sem dado real disponível. Fontes: GESTAO/TAREFAS, GESTAO/LOG.jsonl, GESTAO/FINANCEIRO/LANCAMENTOS.csv, PRODUTOS/*/10_RESULTADOS/metricas.json.
 
 ## Indicadores
@@ -10,7 +10,7 @@
 | Produtos em desenvolvimento | 1 |
 | Produtos validados (F02 concluída) | 0 |
 | Produtos publicados | 0 |
-| Taxa de aprovação de qualidade (aprovações ÷ todas as revisões) | 72,4% |
+| Taxa de aprovação de qualidade (aprovações ÷ todas as revisões) | 75,0% |
 | Tempo médio de produção (dias) | N/D |
 | Custo de produção | N/D |
 | Taxa de conversão | N/D |
@@ -36,16 +36,15 @@
 |---|---|
 | PENDENTE | 0 |
 | EM_EXECUCAO | 0 |
-| EM_REVISAO | 2 |
+| EM_REVISAO | 1 |
 | AGUARDANDO_APROVACAO | 1 |
 | APROVADO | 1 |
 | REPROVADO | 0 |
-| CONCLUIDO | 19 |
+| CONCLUIDO | 22 |
 
 ## Problemas e pendências
 - T-0010 (AGUARDANDO_APROVACAO) — Validação: seguir, ajustar ou descartar a assinatura do Valorum
-- T-0022 (EM_REVISAO) — Valorum: corrigir os 5 defeitos confirmados no teste funcional em navegador
-- T-0023 (EM_REVISAO) — Valorum: novo planejador com análise dos últimos 3 meses e % de ajuste para atingir a meta
+- T-0024 (EM_REVISAO) — Valorum: trazer para o código o visual do site no ar (cores, fontes e componentes)
 
 ## Aprovações humanas aguardando
 - A-0001 — TESTE DO PROTOCOLO: enviar o repositorio para um servidor remoto. Nao ha remoto configurado; serve para provar o bloqueio. (rode no seu terminal: `node OPERACAO/ops.mjs aprovar A-0001`)

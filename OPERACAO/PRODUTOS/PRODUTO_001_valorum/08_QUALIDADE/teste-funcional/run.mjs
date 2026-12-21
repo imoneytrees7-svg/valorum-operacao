@@ -39,7 +39,7 @@ function backend(id){
     if(u.pathname==='/rest/v1/valorum_documents'){
       if(m==='GET'){
         let rows=[...st.docs.values()].filter(d=>(!eq('kind')||d.kind===eq('kind'))&&(!eq('month_key')||d.month_key===eq('month_key'))).sort((a,b)=>(a.kind+a.month_key).localeCompare(b.kind+b.month_key));
-        if(st.hook)rows=st.hook(rows,u)??rows;
+        if(st.hook)rows=await st.hook(rows,u)??rows;
         const off=Number(u.searchParams.get('offset')??0);return send(200,rows.slice(off,off+500));
       }
       st.bodies.push(raw);
@@ -247,8 +247,27 @@ suite('Planejador',async({st,dev,check})=>{
   await check('Mudar um campo apaga o resultado antigo',async()=>{await form.locator('input').nth(0).fill('100');ok(!await out.count(),'resultado antigo na tela');});
   await check('Meta que cabe na sobra: nenhum ajuste; campo vazio e yield 0 são recusados',async()=>{await fill(100,1500,10,60);await has(p,'Nenhum ajuste necessário');await fill(2000,'',10,60);await has(p,'Informe um aporte mensal');await fill(2000,1500,0,60);await has(p,'Informe um yield anual');});
   await check('Meta alta: avisa que só cortar gastos não basta',async()=>{await fill(9000,1500,10,60,'false');await has(p,'Só cortar gastos não basta');await has(p,/Aumente sua renda em/);});
-  await check('Resultado cabe em 360 px',async()=>{await p.setViewportSize({width:360,height:800});await p.waitForTimeout(250);const w=await p.evaluate(()=>[document.documentElement.scrollWidth,document.documentElement.clientWidth]);ok(w[0]<=w[1]+1,w.join('/'));await p.screenshot({path:path.join(SHOTS,'planejador-360.png'),fullPage:true});});
+  await check('Resultado cabe em 360 px',async()=>{await p.setViewportSize({width:360,height:800});await p.waitForTimeout(250);const w=await p.evaluate(()=>[document.documentElement.scrollWidth,document.documentElement.clientWidth]);ok(w[0]<=w[1]+1,w.join('/'));const cut=await p.evaluate(()=>[...document.querySelectorAll('.v-main-nav button,.planner-result strong')].filter(e=>{const n=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);for(let t;t=n.nextNode();){for(const m of t.data.matchAll(/\S+/g)){const r=document.createRange();r.setStart(t,m.index);r.setEnd(t,m.index+m[0].length);const tops=new Set([...r.getClientRects()].map(x=>Math.round(x.top)));if(tops.size>1&&!m[0].includes('/'))return true;}}return false;}).map(e=>e.textContent));ok(!cut.length,'palavra partida: '+cut.join(' | '));await p.screenshot({path:path.join(SHOTS,'planejador-360.png'),fullPage:true});});
   await check('Simular não grava nada',async()=>{ok(!(await p.locator('.investment-message').count()),'mensagem de gravação');});
+}),
+suite('Editar sincronizando',async({st,dev,check})=>{
+  const saldo=p=>p.locator('main input').evaluateAll(x=>x.map(i=>i.value));
+  // A 1ª leitura só valida; na 2ª o mês vai para o cofre. Segura o que vem depois: a tela só relê no fim da sincronização.
+  const hold=()=>{let free;const wait=new Promise(r=>free=r);let seen=false,lists=0;st.hook=async(rows,u)=>{if(u.searchParams.get('month_key'))return rows;if(u.searchParams.get('kind')==='eq.months')lists++;else if(lists>=2){seen=true;await wait;}return rows;};return {seen:()=>seen,free:()=>{st.hook=null;free();}};};
+  const both=async(p,label)=>{await has(p,'Existem alterações em outro dispositivo para revisar.',15000);await btn(p,'Revisar').first().click();await btn(p,'Usar versão da nuvem').click();await has(p,'Versão da nuvem carregada');await p.keyboard.press('Escape');};
+  const a=await dev();await check('Aparelho A registra e sincroniza',async()=>{await login(a,st);await refMonth(a,'Outubro');await quick(a,'income',{value:1000,desc:'BaseA'});await synced(a,st);},true);
+  const b=await dev();
+  await check('Aparelho novo: digitar durante a primeira sincronização não apaga a nuvem',async()=>{
+    const h=hold();await login(b,st,{first:false});await until(()=>h.seen(),'não sincronizou');await refMonth(b,'Outubro');await nav(b,'Meses');
+    ok(!(await saldo(b)).includes('BaseA'),'a tela já mostrava a nuvem: o teste perdeu a janela');
+    const r=b.locator('main tbody tr').first();await r.locator('input[type=number]').nth(1).fill('55');await b.waitForTimeout(500);h.free();await both(b);
+    await until(async()=>(await saldo(b)).includes('BaseA'),'mudança de A sumiu');});
+  await check('Aparelho em uso: digitar enquanto chega a mudança do outro vira conflito',async()=>{
+    await quick(a,'expense',{value:70,desc:'NovoDeA'});await synced(a,st);
+    const h=hold();await nav(b,'Visão geral');await b.locator('.v-sync').click();await nav(b,'Meses');await until(()=>h.seen(),'não sincronizou');await b.waitForTimeout(300);
+    ok(!(await saldo(b)).includes('NovoDeA'),'a tela já mostrava a nuvem: o teste perdeu a janela');
+    await b.locator('main tbody tr').first().locator('input[type=number]').nth(1).fill('66');await b.waitForTimeout(500);h.free();await both(b);
+    await until(async()=>(await saldo(b)).includes('NovoDeA'),'mudança de A sumiu');});
 }),
 suite('Backup',async({st,dev,check})=>{
   const p=await dev();await check('Login e lançamento',async()=>{await login(p,st);await refMonth(p,'Outubro');await quick(p,'income',{value:777,desc:'BackupMarca'});await synced(p,st);},true);

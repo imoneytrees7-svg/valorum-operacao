@@ -140,3 +140,13 @@
 {"em":"2026-12-21T13:14:03Z","tipo":"tarefa_estado","id":"T-0023","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
 {"em":"2026-12-21T13:17:18Z","tipo":"tarefa_criada","id":"T-0024","produto":"PRODUTO_001_valorum","fase":"—","responsavel":"Desenvolvedor Frontend"}
 {"em":"2026-12-21T13:17:18Z","tipo":"tarefa_estado","id":"T-0024","de":"PENDENTE","para":"EM_EXECUCAO","por":"diretoria"}
+{"em":"2026-12-21T17:58:56Z","tipo":"tarefa_estado","id":"T-0022","de":"EM_REVISAO","para":"APROVADO","por":"Revisor de Código"}
+{"em":"2026-12-21T17:58:56Z","tipo":"tarefa_estado","id":"T-0022","de":"APROVADO","para":"CONCLUIDO","por":"diretoria"}
+{"em":"2026-12-21T17:58:56Z","tipo":"tarefa_estado","id":"T-0023","de":"EM_REVISAO","para":"APROVADO","por":"Revisor de Código"}
+{"em":"2026-12-21T17:58:57Z","tipo":"tarefa_estado","id":"T-0023","de":"APROVADO","para":"CONCLUIDO","por":"diretoria"}
+{"em":"2026-12-21T17:58:57Z","tipo":"tarefa_criada","id":"T-0025","produto":"PRODUTO_001_valorum","fase":"—","responsavel":"Diretoria"}
+{"em":"2026-12-21T17:58:57Z","tipo":"tarefa_estado","id":"T-0025","de":"PENDENTE","para":"EM_EXECUCAO","por":"diretoria"}
+{"em":"2026-12-21T18:04:49Z","tipo":"tarefa_estado","id":"T-0025","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
+{"em":"2026-12-21T18:12:28Z","tipo":"tarefa_estado","id":"T-0024","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
+{"em":"2026-12-21T18:20:50Z","tipo":"tarefa_estado","id":"T-0025","de":"EM_REVISAO","para":"APROVADO","por":"Revisor de Código"}
+{"em":"2026-12-21T18:20:50Z","tipo":"tarefa_estado","id":"T-0025","de":"APROVADO","para":"CONCLUIDO","por":"diretoria"}

@@ -13,8 +13,9 @@ Infraestrutura implementada e validada (`OPERACAO/RELATORIO_VALIDACAO_FINAL.md`,
   - **`T-0011`** (`CONCLUIDO` — rodada 2 aprovada pelo `Engenheiro de Segurança`) → `04_PRODUCAO/E2EE_SINCRONIZACAO.md` · criptografia de ponta a ponta na branch `e2ee-sync` de `C:\Users\User\Documents\VALORUM\valorum-app` (HEAD `6a1d695`, 66/66 testes). **Lançamento bloqueado** até R1–R4.
   - **`T-0012` a `T-0018`, `T-0020` e `T-0021`** (`CONCLUIDO`) → criptografia, reconciliação, paridade A/B/C, landing (prévia privada) e integração na branch `integracao` (9793d8a), em `C:\Users\User\Documents\VALORUM\worktrees\integracao`.
   - **Teste funcional em navegador (21/12):** `08_QUALIDADE/TESTE_FUNCIONAL.md`. Seis defeitos confirmados (F1 a F6).
-  - **`T-0022`** (`EM_REVISAO` — Revisor de Código) → F1 a F6 corrigidos na branch `correcoes` (71947d1), sem merge.
-  - **`T-0023`** (`EM_REVISAO` — Revisor de Código) → novo planejador na branch `planejador`, sobre `correcoes`.
+  - **`T-0022`, `T-0023` e `T-0025`** (`CONCLUIDO`) → 6 defeitos, novo planejador e perda de dados entre aparelhos corrigidos.
+  - **`T-0024`** (`EM_REVISAO` — Coletor de Evidências) → visual do site no ar.
+  - **Versão candidata:** branch `candidata`, worktree `C:\Users\User\Documents\VALORUM\worktrees\candidata`, com tudo junto. Falta aprovação humana para publicar.
   - **`T-0019`** (`APROVADO` pelo Revisor de Conformidade BR na rodada 2) → landing v3. Não publicar: faltam dados do fornecedor, termos, política, advogado (CVM), INPI e autoria do emblema.
   - **`T-0010`** (`AGUARDANDO_APROVACAO` — tecnicamente **APROVADA** pelo `Gerente de Produto`, recomendação **`AJUSTAR`**, pedido **`A-0002`**) → `02_VALIDACAO/VALIDACAO.md`.
 - **Rotina diária `2026-12-19` concluída:**
