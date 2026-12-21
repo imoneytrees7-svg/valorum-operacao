@@ -12,3 +12,8 @@
 - 2026-12-19 · Guardião de aprovações (pendente humano) · além de faltar `"onFailure": "block"` em `.claude/settings.json`, o `catch` de parse JSON em `guardiao.mjs` (linha 63) sai com `0` (libera em erro) e o filtro de `REGISTRO.jsonl` (linha 77) bloqueia comandos somente leitura fora de `cat|type|Get-Content|gc` (ex.: `Test-Path`, `Select-String`, `git status`) · arquivos protegidos: patch recomendado entregue ao humano.
 - 2026-12-19 · `OPERACAO/ops.mjs` `arquivarParecer()` · ao arquivar o parecer da rodada 1 de `T-0007` (que continha ``R$` ``), `String.prototype.replace()` interpretou `$'` como padrão especial e duplicou parte do arquivo dentro de `## Pareceres anteriores` · causa: passagem de string bruta como replacement em `.replace()` · correção: uso de funções de callback (`() => ...`) em todas as substituições de `arquivarParecer()`, limpeza manual de `T-0007.md` e novo teste de regressão (`57/57` passando) · como evitar: sempre usar função de callback ao inserir texto arbitrário com `.replace()` em JS.
 - 2026-12-19 · Execução paralela de subagentes (`T-0006` v2, `T-0007`, `T-0009`) · 3 subagentes `self` simultâneos atingiram `429 RESOURCE_EXHAUSTED` · contorno: rodar 1 subagente de revisão por vez e preservar independência entre executor e revisor.
+
+## 21/12/2026 — Prazo da B3 curto demais
+- Erro: o prazo de 10 s da consulta à B3 (T-0021) foi escolhido sem medir o servidor real. No teste real, a função passou disso e a consulta foi cancelada.
+- Correção: prazo de 30 s (ba97dd5) e o roteiro do teste real passou a medir o tempo.
+- Lição: prazos de rede devem ser conferidos contra o servidor real antes de virar regra.

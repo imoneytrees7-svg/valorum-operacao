@@ -29,3 +29,10 @@ Primeira rodada completa: 86 verificações passaram e 5 falharam (F1 a F5). Dep
 ## O que não foi testado
 - Supabase real, função `valorum-b3` real, aparelho Android ou iPhone, service worker (instalação e cache da versão web) e outros navegadores.
 - A versão publicada em produção, que é outro código.
+
+## Teste com o servidor real (21/12/2026, A-0004, conta de teste)
+- Rodada 1 (commit a4ba0b3, rodada pelo humano): 11 de 12 OK. Login, chave de criptografia, registros cifrados na nuvem, dois aparelhos, uso sem internet, conflito e novo login funcionaram com o Supabase real. Nenhuma chamada saiu da lista permitida.
+- Falha: a consulta à B3 foi cancelada pelo prazo de 10 s da versão nova. Medido sem login: a liberação de acesso (CORS) e a checagem de sessão respondem em menos de 0,3 s, então a demora está na busca autenticada na B3.
+- Correção (ba97dd5): prazo de 30 s. 163 testes; navegador 137 de 137 (Digitação repetida sozinha, porque falhou só ao rodar junto com outra carga). O roteiro agora registra o tempo da função.
+- Rodada 2: pendente, a ser rodada pelo humano (`teste-real/rodar.cmd`).
+- Relatórios: `teste-real/saida/`.
