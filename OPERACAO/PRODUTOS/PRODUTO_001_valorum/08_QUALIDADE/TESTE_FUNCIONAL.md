@@ -34,5 +34,7 @@ Primeira rodada completa: 86 verificações passaram e 5 falharam (F1 a F5). Dep
 - Rodada 1 (commit a4ba0b3, rodada pelo humano): 11 de 12 OK. Login, chave de criptografia, registros cifrados na nuvem, dois aparelhos, uso sem internet, conflito e novo login funcionaram com o Supabase real. Nenhuma chamada saiu da lista permitida.
 - Falha: a consulta à B3 foi cancelada pelo prazo de 10 s da versão nova. Medido sem login: a liberação de acesso (CORS) e a checagem de sessão respondem em menos de 0,3 s, então a demora está na busca autenticada na B3.
 - Correção (ba97dd5): prazo de 30 s. 163 testes; navegador 137 de 137 (Digitação repetida sozinha, porque falhou só ao rodar junto com outra carga). O roteiro agora registra o tempo da função.
-- Rodada 2: pendente, a ser rodada pelo humano (`teste-real/rodar.cmd`).
+- Rodada 2 (ba97dd5): parou no 2º passo por erro do roteiro. O navegador novo lançou antes de baixar os dados da rodada 1, e o app pediu para resolver o conflito em vez de sobrescrever a nuvem (proteção da T-0025). Nada foi enviado. O roteiro passou a esperar a primeira sincronização.
+- Rodada 3 (ba97dd5): 11 de 12 OK, agora com conta que já tinha chave e dados (aparelho novo, dois aparelhos, sem internet, conflito, novo login).
+- B3: a função valorum-b3 do servidor respondeu 503 em 5,7 s. O app mostrou "B3 indisponível no momento." sem travar. É falha da função no servidor, que é a mesma usada pelo site no ar; na rodada 1 ela passou de 10 s. O código da função não está disponível (N/D), então a causa não foi investigada.
 - Relatórios: `teste-real/saida/`.
