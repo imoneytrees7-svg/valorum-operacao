@@ -130,3 +130,7 @@
 {"em":"2026-12-21T12:28:44Z","tipo":"tarefa_criada","id":"T-0022","produto":"PRODUTO_001_valorum","fase":"—","responsavel":"Desenvolvedor Frontend"}
 {"em":"2026-12-21T12:29:44Z","tipo":"tarefa_estado","id":"T-0022","de":"PENDENTE","para":"EM_EXECUCAO","por":"diretoria"}
 {"em":"2026-12-21T12:31:35Z","tipo":"tarefa_estado","id":"T-0019","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
+{"em":"2026-12-21T12:36:19Z","tipo":"tarefa_estado","id":"T-0019","de":"EM_REVISAO","para":"REPROVADO","por":"Revisor de Conformidade BR"}
+{"em":"2026-12-21T12:36:19Z","tipo":"tarefa_estado","id":"T-0019","de":"REPROVADO","para":"EM_EXECUCAO","por":"diretoria"}
+{"em":"2026-12-21T12:38:31Z","tipo":"tarefa_estado","id":"T-0019","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
+{"em":"2026-12-21T12:39:49Z","tipo":"tarefa_estado","id":"T-0019","de":"EM_REVISAO","para":"APROVADO","por":"Revisor de Conformidade BR"}

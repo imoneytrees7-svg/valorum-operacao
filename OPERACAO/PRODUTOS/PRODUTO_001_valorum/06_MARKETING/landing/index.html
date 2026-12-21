@@ -462,7 +462,7 @@ ul, ol { padding: 0; list-style: none; }
   display: flex; flex-direction: column; gap: 18px;
 }
 .b-ic { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: rgba(199,170,112,.12); color: var(--gold); }
-.b-big { font: 700 clamp(56px, 7vw, 96px)/.9 var(--font-display); color: var(--gold); letter-spacing: -.03em; }
+.b-big { font: 700 clamp(36px, 3.9vw, 54px)/1 var(--font-display); color: var(--gold); letter-spacing: -.03em; }
 .b-main p { color: var(--muted-d); font-size: 15px; }
 .b-main p strong { color: var(--text-d); font-weight: 600; }
 .b-main .b-note { margin-top: auto; font-size: 15px; color: var(--text-d); border-top: 1px solid var(--line-d); padding-top: 16px; }
@@ -805,7 +805,7 @@ ul, ol { padding: 0; list-style: none; }
         <article class="stat stat--navy" data-reveal="96">
           <span class="stat-ic"><svg class="ico" aria-hidden="true"><use href="#i-offline"/></svg></span>
           <h3 class="stat-big">Funciona sem internet</h3>
-          <p>Depois do primeiro acesso no aparelho, a cópia local abre offline. Com a sincronização automática ligada, as alterações são enviadas quando a conexão volta.</p>
+          <p>Depois do primeiro acesso no aparelho, a cópia local abre offline. Se a conexão cair com o app aberto, as alterações são enviadas quando ela volta, com a sincronização automática ligada. Se você abriu pelo Acesso offline, entre de novo com internet para sincronizar.</p>
         </article>
         <article class="stat stat--ice" data-reveal="136">
           <span class="stat-ic"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></span>
@@ -849,7 +849,7 @@ ul, ol { padding: 0; list-style: none; }
         <div class="feat" data-reveal="64">
           <button class="feat-row" type="button" id="fb2" aria-expanded="false" aria-controls="fp2">
             <span class="feat-n">02</span>
-            <span><span class="feat-t">Patrimônio e investimentos</span><span class="feat-d">Ações, FIIs e renda fixa, evolução patrimonial, proventos e um simulador de renda e aportes. Você informa os dados.</span></span>
+            <span><span class="feat-t">Patrimônio e investimentos</span><span class="feat-d">Ações, FIIs e renda fixa, evolução patrimonial, proventos e um simulador de renda e aportes. Você informa quantidades e valores.</span></span>
             <span class="orb" aria-hidden="true"><svg class="ico"><use href="#i-arrow"/></svg></span>
           </button>
           <div class="feat-pop" id="fp2" role="region" aria-labelledby="fb2">
@@ -1007,15 +1007,15 @@ ul, ol { padding: 0; list-style: none; }
           <p class="eyebrow">Privacidade</p>
           <h2 class="display h2" id="priv-title">No seu aparelho,<br> cifrado por senha</h2>
         </div>
-        <p class="lede" data-reveal="96">Você registra tudo à mão, sem conectar conta bancária. A cópia guardada no aparelho é criptografada. A cópia sincronizada com a nuvem fica no servidor sem criptografia de ponta a ponta.</p>
+        <p class="lede" data-reveal="96">Você registra seus lançamentos, sem conectar conta bancária. A cópia guardada no aparelho é criptografada. A cópia sincronizada com a nuvem fica no servidor sem criptografia de ponta a ponta.</p>
       </div>
 
       <div class="bento">
         <article class="b-main" data-reveal>
           <span class="b-ic"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg></span>
-          <div class="b-big" data-depth="18">256 bits</div>
-          <p><strong>Criptografia AES-GCM na cópia local</strong>, com chave derivada da sua senha (PBKDF2, 600 mil iterações). A chave fica só na memória enquanto o app está aberto. A proteção depende da senha: use uma que você não usa em outros serviços.</p>
-          <p class="b-note"><b>Na nuvem é diferente:</b> a cópia sincronizada não tem criptografia de ponta a ponta, e quem opera o serviço tem acesso técnico a ela. A sincronização automática vem ligada, e você pode desligá-la no app.</p>
+          <div class="b-big" data-depth="18">Cifrado no aparelho</div>
+          <p><strong>Criptografia AES-GCM de 256 bits na cópia local</strong>, com chave derivada da sua senha (PBKDF2, 600 mil iterações). A chave fica só na memória enquanto o app está aberto. Hoje o cadastro aceita senhas de 6 a 8 caracteres, e uma senha curta reduz essa proteção. Use uma que você não usa em outros serviços.</p>
+          <p class="b-note"><b>Na nuvem é diferente:</b> a cópia sincronizada não tem criptografia de ponta a ponta, e quem opera o serviço tem acesso técnico a ela. A sincronização automática vem ligada, e você pode desligá-la no app. Ela só envia dados depois que você entra com internet.</p>
         </article>
         <div>
           <div class="b-right">
@@ -1025,7 +1025,7 @@ ul, ol { padding: 0; list-style: none; }
             </article>
             <article class="tile tile--dark" data-reveal="96">
               <span class="tile-ic"><svg class="ico" aria-hidden="true"><use href="#i-offline"/></svg></span>
-              <div><h3>Funciona offline</h3><p>Abra e edite sem conexão. Limpar o navegador apaga a cópia do aparelho: exporte um backup antes.</p></div>
+              <div><h3>Funciona offline</h3><p>Abra e edite sem conexão. O que ainda não foi sincronizado existe só no aparelho, e limpar o navegador apaga a cópia do aparelho: exporte um backup antes.</p></div>
             </article>
             <article class="tile tile--dark" data-reveal="80">
               <span class="tile-ic"><svg class="ico" aria-hidden="true"><use href="#i-backup"/></svg></span>
@@ -1063,10 +1063,10 @@ ul, ol { padding: 0; list-style: none; }
         <div class="faq-item on"><p class="faq-q">A Valorum é um banco?</p><p class="faq-a">Não. É um app de controle financeiro e patrimonial. Não guarda dinheiro, não emite cartão e não faz transações: você registra e acompanha.</p></div>
         <div class="faq-item" aria-hidden="true"><p class="faq-q">A Valorum recomenda investimentos?</p><p class="faq-a">Não. Não administra recursos nem faz recomendação de investimento.</p><p class="faq-m">O planejador de renda e aportes é uma simulação com os números que você informa. Ele não prevê nem garante resultado.</p></div>
         <div class="faq-item" aria-hidden="true"><p class="faq-q">Preciso informar a senha do meu banco?</p><p class="faq-a">Não. Receitas, despesas, cartões e investimentos são registrados por você. Nada é puxado da sua conta bancária.</p></div>
-        <div class="faq-item" aria-hidden="true"><p class="faq-q">Funciona sem internet?</p><p class="faq-a">Sim. Depois do primeiro acesso no aparelho, a cópia local abre offline.</p><p class="faq-m">Com a sincronização automática ligada, as alterações são enviadas quando a conexão volta. Limpar o navegador apaga os dados do aparelho. Exporte um backup antes de fazer isso ou de trocar de aparelho.</p></div>
+        <div class="faq-item" aria-hidden="true"><p class="faq-q">Funciona sem internet?</p><p class="faq-a">Sim. Depois do primeiro acesso no aparelho, a cópia local abre offline.</p><p class="faq-m">Se a conexão cair com o app aberto, as alterações são enviadas quando ela volta, com a sincronização automática ligada. Se você abriu pelo Acesso offline, entre de novo com internet para sincronizar. Limpar o navegador apaga os dados do aparelho. Exporte um backup antes de fazer isso ou de trocar de aparelho.</p></div>
         <div class="faq-item" aria-hidden="true"><p class="faq-q">Como consigo acesso?</p><p class="faq-a">O acesso é individual e por convite. Cada pedido é analisado antes da liberação.</p><p class="faq-m">Na tela de entrada do app, escolha “Solicitar convite”, cadastre-se e confirme o e-mail. Depois entre e clique em “Solicitar acesso”.</p></div>
         <div class="faq-item" aria-hidden="true"><p class="faq-q">Quanto custa?</p><p class="faq-a">O preço ainda não foi definido. Pedir convite não gera nenhuma cobrança.</p></div>
-        <div class="faq-item" aria-hidden="true"><p class="faq-q">Meus dados ficam protegidos?</p><p class="faq-a">A cópia no aparelho é criptografada. A cópia na nuvem não tem criptografia de ponta a ponta.</p><p class="faq-m">No aparelho, a chave é derivada da sua senha. Na nuvem, os dados ficam vinculados à sua conta, e quem opera o serviço tem acesso técnico a eles. Você pode desligar a sincronização automática no app.</p></div>
+        <div class="faq-item" aria-hidden="true"><p class="faq-q">Meus dados ficam protegidos?</p><p class="faq-a">A cópia no aparelho é criptografada. A cópia na nuvem não tem criptografia de ponta a ponta.</p><p class="faq-m">No aparelho, a chave é derivada da sua senha. Hoje o cadastro aceita senhas de 6 a 8 caracteres, e uma senha curta reduz essa proteção. Na nuvem, os dados ficam vinculados à sua conta, e quem opera o serviço tem acesso técnico a eles. Você pode desligar a sincronização automática no app.</p></div>
       </div>
 
       <div class="faq-foot" data-reveal="40">

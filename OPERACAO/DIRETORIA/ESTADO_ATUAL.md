@@ -14,7 +14,7 @@ Infraestrutura implementada e validada (`OPERACAO/RELATORIO_VALIDACAO_FINAL.md`,
   - **`T-0012` a `T-0018`, `T-0020` e `T-0021`** (`CONCLUIDO`) → criptografia, reconciliação, paridade A/B/C, landing (prévia privada) e integração na branch `integracao` (9793d8a), em `C:\Users\User\Documents\VALORUM\worktrees\integracao`.
   - **Teste funcional em navegador (21/12):** `08_QUALIDADE/TESTE_FUNCIONAL.md`. Seis defeitos confirmados (F1 a F6).
   - **`T-0022`** (`EM_EXECUCAO` — Desenvolvedor Frontend; revisor: Revisor de Código) → corrige F1 a F6 na branch `correcoes`, sem merge.
-  - **`T-0019`** (`EM_REVISAO` — Revisor de Conformidade BR) → landing pública. Não publicar: faltam dados do fornecedor, termos, política e avaliação jurídica.
+  - **`T-0019`** (`APROVADO` pelo Revisor de Conformidade BR na rodada 2) → landing v3. Não publicar: faltam dados do fornecedor, termos, política, advogado (CVM), INPI e autoria do emblema.
   - **`T-0010`** (`AGUARDANDO_APROVACAO` — tecnicamente **APROVADA** pelo `Gerente de Produto`, recomendação **`AJUSTAR`**, pedido **`A-0002`**) → `02_VALIDACAO/VALIDACAO.md`.
 - **Rotina diária `2026-12-19` concluída:**
   - `RELATORIOS/PESQUISA_DIARIA/2026-12-19.md` (Top 3: `O-001` Valorum ativo, `O-002` Notion Concursos backlog, `O-003` Kit MEI backlog).

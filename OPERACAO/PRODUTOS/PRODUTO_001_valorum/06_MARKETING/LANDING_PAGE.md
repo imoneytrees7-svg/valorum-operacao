@@ -162,8 +162,8 @@ Autor: Designer de UI, 2026-12-21. Base: parecer da T-0017.
 
 **Situação: os arquivos estão prontos para revisão, e a página ainda NÃO pode ser publicada.** Dos 6 bloqueantes, 5 foram tratados e o **5 continua ABERTO** (fornecedor, termos e política). Publicar também exige nova revisão de conformidade e aprovação humana.
 
-- Página: `landing/index.html` (85.651 bytes). Versão anterior: `landing/index-v2-previa.html`, idêntica à v2.
-- Fontes de cada afirmação: `08_QUALIDADE/MAPA_DE_AFIRMACOES.md`. Licenças: `08_QUALIDADE/LICENCAS.md`.
+- Página: `landing/index.html` (86.169 bytes). Versão anterior: `arquivo/index-v2-previa.html`, idêntica à v2 e fora da pasta da página.
+- Fontes de cada afirmação: `06_MARKETING/MAPA_DE_AFIRMACOES.md`. Licenças: `08_QUALIDADE/LICENCAS.md`.
 - As seções 2 a 7 acima descrevem as versões anteriores. Onde divergirem, vale esta seção.
 
 ### Parecer da T-0017, item a item
@@ -174,9 +174,9 @@ Autor: Designer de UI, 2026-12-21. Base: parecer da T-0017.
 | **Bloqueante 3:** Patrimônio e Cartões | Os dois módulos existem no site no ar (o arquivo servido em 2026-12-21 tem o mesmo nome do analisado) e na branch `integracao` (T-0015, T-0016, T-0021) | Resolvido **com condição**: não trocar o site no ar por uma versão sem esses módulos |
 | **Bloqueante 4:** formulário | Formulário e código de envio retirados. Os CTAs abrem `https://www.valorumdash.com.br`, com a orientação de escolher "Solicitar convite" | Resolvido na página. O cadastro do **app** continua pedindo e-mail sem política de privacidade (ver bloqueante 5) |
 | **Bloqueante 5:** termos, política e fornecedor | Só o lugar foi criado: bloco "Informações legais" no rodapé, com três quadros marcados "Pendente" (`data-pendente`). Nenhum dado foi inventado | **ABERTO:** depende do humano e de advogado |
-| **Bloqueante 6:** mapa e licenças | Os dois arquivos foram criados em `08_QUALIDADE/` | Resolvido. A autoria do emblema e a origem dos ícones estão como "não confirmada" |
+| **Bloqueante 6:** mapa e licenças | O mapa está em `06_MARKETING/` e as licenças em `08_QUALIDADE/` | Resolvido. A autoria do emblema e a origem dos ícones estão como "não confirmada" |
 | **Importante 7:** saldo transportado | Frase retirada do item Meses | Resolvido |
-| **Importante 8:** offline e perda de dados | A página avisa que limpar o navegador apaga a cópia e pede backup antes. A sincronização automática vem ligada, confirmado no código | Resolvido |
+| **Importante 8:** offline e perda de dados | A página avisa que limpar o navegador apaga a cópia e pede backup antes. Na rodada 2, passou a dizer que quem abriu pelo Acesso offline precisa entrar de novo com internet para sincronizar | Resolvido, a confirmar na revisão |
 | **Importante 9:** terceiros recebem o IP | Uma frase no rodapé informa. Os scripts ganharam SRI. Google Fonts e cdnjs continuam, como a tarefa permitiu | **Parcial:** falta constar na política, ou hospedar fontes e scripts junto com o site |
 | **Importante 10:** licença do GSAP | Atualizado para 3.13.0, com a licença registrada | Resolvido |
 | **Importante 11:** script `claude.hot` | Retirado | Resolvido |
@@ -228,3 +228,15 @@ Autor: Designer de UI, 2026-12-21. Base: parecer da T-0017.
 | Duração | 24 s, com as larguras em paralelo |
 
 Capturas: `landing-v3-privacidade.png` e `landing-v3-informacoes-legais.png`. Não testado: leitor de tela, Safari, Firefox e celular real.
+
+### Rodada 2 (2026-12-21): correções C1 a C4 do parecer da T-0019
+| Item | O que mudou |
+|---|---|
+| **C1:** envio ao reconectar | Card "Funciona sem internet" e pergunta 4 usam o texto proposto pelo revisor. A mesma ressalva entrou em dois lugares de Privacidade: na nota da nuvem e no card "Funciona offline" |
+| **C2:** destaque "256 bits" | Virou "Cifrado no aparelho". O número ficou só no corpo do texto, junto do limite de 6 a 8 caracteres. O limite também entrou na pergunta 7 |
+| **C3:** planejador e auditoria | Linhas 3 e 4 do mapa citam os itens apontados e estão "PENDENTE de advogado para publicação" |
+| **C4:** mapa completo | Afirmações ausentes incluídas (linhas 5, 14, 27, 32 e 34). "Você registra tudo à mão" foi trocado, e "Você informa os dados", no item 02, também |
+
+A publicação continua bloqueada pelos itens P1 a P7 do parecer, menos o P5, resolvido com a mudança da v2 para `arquivo/`.
+
+**Testes (Edge headless, 23 s):** 360, 768 e 1440 px, mais 1440 px com movimento reduzido. 0 erros de JS, 0 estouro de largura, 42 animações com `scrub`, e as 7 camadas medidas voltam ao valor inicial ao subir. Com movimento reduzido, 0 animações.
