@@ -11,7 +11,10 @@ Infraestrutura implementada e validada (`OPERACAO/RELATORIO_VALIDACAO_FINAL.md`,
   - **`T-0008`** (`CONCLUIDO` — aprovada pelo `Revisor de Código`) → `04_PRODUCAO/BASE_TECNICA.md`.
   - **`T-0009`** (`CONCLUIDO` — aprovada pelo `Arquiteto de Backend`) → `04_PRODUCAO/AUDITORIA_SEGURANCA.md`.
   - **`T-0011`** (`CONCLUIDO` — rodada 2 aprovada pelo `Engenheiro de Segurança`) → `04_PRODUCAO/E2EE_SINCRONIZACAO.md` · criptografia de ponta a ponta na branch `e2ee-sync` de `C:\Users\User\Documents\VALORUM\valorum-app` (HEAD `6a1d695`, 66/66 testes). **Lançamento bloqueado** até R1–R4.
-  - **`T-0013`** (`PENDENTE`) → ajustes menores N1–N4 da criptografia.
+  - **`T-0012` a `T-0018`, `T-0020` e `T-0021`** (`CONCLUIDO`) → criptografia, reconciliação, paridade A/B/C, landing (prévia privada) e integração na branch `integracao` (9793d8a), em `C:\Users\User\Documents\VALORUM\worktrees\integracao`.
+  - **Teste funcional em navegador (21/12):** `08_QUALIDADE/TESTE_FUNCIONAL.md`. Seis defeitos confirmados (F1 a F6).
+  - **`T-0022`** (`EM_EXECUCAO` — Desenvolvedor Frontend; revisor: Revisor de Código) → corrige F1 a F6 na branch `correcoes`, sem merge.
+  - **`T-0019`** (`EM_REVISAO` — Revisor de Conformidade BR) → landing pública. Não publicar: faltam dados do fornecedor, termos, política e avaliação jurídica.
   - **`T-0010`** (`AGUARDANDO_APROVACAO` — tecnicamente **APROVADA** pelo `Gerente de Produto`, recomendação **`AJUSTAR`**, pedido **`A-0002`**) → `02_VALIDACAO/VALIDACAO.md`.
 - **Rotina diária `2026-12-19` concluída:**
   - `RELATORIOS/PESQUISA_DIARIA/2026-12-19.md` (Top 3: `O-001` Valorum ativo, `O-002` Notion Concursos backlog, `O-003` Kit MEI backlog).

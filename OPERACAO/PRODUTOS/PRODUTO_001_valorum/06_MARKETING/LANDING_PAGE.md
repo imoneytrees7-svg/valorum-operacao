@@ -155,3 +155,76 @@ Pedido do humano, de 2026-12-19, com as capturas `ajuste-anexo1-hero.png`, `ajus
 | Movimento reduzido | 0 ScrollTriggers; nenhum elemento oculto ou deslocado |
 | Screenshots | `landing-v2-hero.png`, `landing-v2-beneficios.png` e `landing-v2-rodape.png` (1440×800), conferidos visualmente |
 | Correção pós-revisão (2026-12-20) | **Estrelas do hero:** depois de rolar e voltar ao topo, ficavam em −120° e davam um giro brusco no 1º scroll. Agora o giro do scroll fica no wrapper `.spark` (`fromTo` de 0° a 180°) e a entrada no `.spark-in` interno. Teste em 1440×800 e 360: começam em 0°, estão em 12,8° (1440) e 7,5° (360) com 60 px de rolagem e voltam a 0° no topo, sem erros de JS. **Também:** saiu o `content:""` de `.foot-glow`. O subtítulo do lockup no celular agora tem ~11,4 px (era ~9 px). O título do rodapé ganhou `padding-block: .16em`, e o texto cabe na caixa nas duas larguras (antes passava 8 px). |
+
+## Versão pública (T-0019)
+
+Autor: Designer de UI, 2026-12-21. Base: parecer da T-0017.
+
+**Situação: os arquivos estão prontos para revisão, e a página ainda NÃO pode ser publicada.** Dos 6 bloqueantes, 5 foram tratados e o **5 continua ABERTO** (fornecedor, termos e política). Publicar também exige nova revisão de conformidade e aprovação humana.
+
+- Página: `landing/index.html` (85.651 bytes). Versão anterior: `landing/index-v2-previa.html`, idêntica à v2.
+- Fontes de cada afirmação: `08_QUALIDADE/MAPA_DE_AFIRMACOES.md`. Licenças: `08_QUALIDADE/LICENCAS.md`.
+- As seções 2 a 7 acima descrevem as versões anteriores. Onde divergirem, vale esta seção.
+
+### Parecer da T-0017, item a item
+| Item | O que foi feito | Situação |
+|---|---|---|
+| **Bloqueante 1:** omissão sobre a nuvem | A página diz, em Sobre, Benefícios, Privacidade e Perguntas, que a cópia na nuvem não tem criptografia de ponta a ponta. Em Privacidade e Perguntas, diz também que quem opera o serviço tem acesso técnico a ela. Os títulos "Seus dados, sua chave" e "Privado por padrão" passaram a falar só da cópia local | Resolvido, a confirmar na revisão |
+| **Bloqueante 2:** promessa de criptografia "na nova versão" | As duas frases saíram. A página não cita recurso futuro | Resolvido, a confirmar na revisão |
+| **Bloqueante 3:** Patrimônio e Cartões | Os dois módulos existem no site no ar (o arquivo servido em 2026-12-21 tem o mesmo nome do analisado) e na branch `integracao` (T-0015, T-0016, T-0021) | Resolvido **com condição**: não trocar o site no ar por uma versão sem esses módulos |
+| **Bloqueante 4:** formulário | Formulário e código de envio retirados. Os CTAs abrem `https://www.valorumdash.com.br`, com a orientação de escolher "Solicitar convite" | Resolvido na página. O cadastro do **app** continua pedindo e-mail sem política de privacidade (ver bloqueante 5) |
+| **Bloqueante 5:** termos, política e fornecedor | Só o lugar foi criado: bloco "Informações legais" no rodapé, com três quadros marcados "Pendente" (`data-pendente`). Nenhum dado foi inventado | **ABERTO:** depende do humano e de advogado |
+| **Bloqueante 6:** mapa e licenças | Os dois arquivos foram criados em `08_QUALIDADE/` | Resolvido. A autoria do emblema e a origem dos ícones estão como "não confirmada" |
+| **Importante 7:** saldo transportado | Frase retirada do item Meses | Resolvido |
+| **Importante 8:** offline e perda de dados | A página avisa que limpar o navegador apaga a cópia e pede backup antes. A sincronização automática vem ligada, confirmado no código | Resolvido |
+| **Importante 9:** terceiros recebem o IP | Uma frase no rodapé informa. Os scripts ganharam SRI. Google Fonts e cdnjs continuam, como a tarefa permitiu | **Parcial:** falta constar na política, ou hospedar fontes e scripts junto com o site |
+| **Importante 10:** licença do GSAP | Atualizado para 3.13.0, com a licença registrada | Resolvido |
+| **Importante 11:** script `claude.hot` | Retirado | Resolvido |
+| **Importante 12:** confusão com atividade regulada | "Não administra recursos nem faz recomendação de investimento" em Sobre, no rodapé e em uma pergunta nova. "Planejador" virou "simulador" no item 02 | Texto resolvido. **O enquadramento na CVM depende de advogado** |
+| **Importante 13:** "cada pedido é analisado" | Continua verdadeiro | Rever se o acesso passar a ser automático |
+| **Menores 14 e 15:** mockups | Rótulo "Representação ilustrativa" no hero e em Benefícios. Checklist, lançamento, gráfico e proventos usam textos reais do app | Resolvido |
+| **Menor 16:** "Assuma o controle…" | Mantido: é texto do humano e o parecer aceita | Sem mudança |
+| **Menor 17:** marca | Nada a fazer na página | **ABERTO:** busca no INPI |
+| **Menor 18:** anúncios | Tráfego em stand-by | Não se aplica agora |
+
+### Outros erros corrigidos
+- As etapas diziam que a senha era escolhida depois da aprovação. No app ela é criada no cadastro, e o pedido só é enviado ao clicar em "Solicitar acesso".
+- "12 meses lado a lado" virou "12 meses na mesma visão": o consolidado é uma tabela com um mês por linha.
+- "Ocultar valores" agora diz que os campos de edição continuam visíveis.
+- "Cópia local criptografada" quebrava no meio da palavra em 1280 px. O título do card virou "Cópia local cifrada".
+
+### O que o humano precisa fornecer
+1. Nome empresarial ou nome completo do responsável, e CNPJ ou CPF.
+2. Endereço físico e contato eletrônico.
+3. Quem responde pelos dados pessoais (encarregado ou canal de contato da LGPD).
+4. Região e plano do Supabase e prazo de guarda de dados e backups, para a política.
+5. Quem criou o emblema e se há cessão de direitos.
+6. Onde a página será hospedada (ver abaixo).
+
+### O que depende de advogado
+1. Termos de uso e Política de privacidade, cobrindo conta, dados financeiros sincronizados, Supabase, Google e Cloudflare, transferência internacional, retenção e direitos do titular.
+2. Se "gestão patrimonial" e o simulador de aportes se aproximam de atividade regulada pela CVM, e qual aviso usar.
+3. Marca "Valorum" no INPI.
+4. O texto que explica a diferença entre a cópia local e a da nuvem.
+
+### Antes de publicar
+- **Hospedagem:** em 2026-12-21 o site no ar envia uma CSP que só aceita scripts e fontes do próprio domínio (`script-src 'self'; font-src 'self'`). No mesmo projeto, esta página perderia o script embutido, o GSAP e as fontes. É preciso outro endereço, uma CSP própria ou hospedar os arquivos e separar o script.
+- **Links legais no app:** termos e política também precisam aparecer no cadastro do app, onde os dados são coletados de fato.
+- **Trava:** enquanto `grep data-pendente landing/index.html` encontrar algo, a página não está pronta.
+- **Lançamento da versão nova:** rever o texto sobre a nuvem no mesmo dia (linha 27 do mapa).
+
+### Testes (Edge headless, 2026-12-21)
+| Teste | Resultado |
+|---|---|
+| Erros de JS, console ou requisição | 0 em 360, 768, 1280 e 1440 px, e em 1440 px com movimento reduzido |
+| Estouro de largura | 0 nas quatro larguras. Nenhum título, texto ou link cortado |
+| Parallax | 42 ScrollTriggers, todos com `scrub`. As 7 camadas medidas no hero e no rodapé mudam ao descer e voltam ao valor inicial no topo |
+| Movimento reduzido | 0 ScrollTriggers |
+| Primeira dobra | Título e CTA na primeira tela nas quatro larguras |
+| Interações | Itens 02 a 04, aba 3 de Benefícios e navegação até a pergunta 07/07 |
+| Integridade (SRI) | Os dois scripts carregam com o hash |
+| Áreas de toque | 44 px ou mais, exceto o link "Entenda a diferença", que fica dentro de uma frase |
+| Contraste | Os textos novos usam só pares de cor já medidos na seção 6 (mínimo 4,60:1). Não refiz a medição |
+| Duração | 24 s, com as larguras em paralelo |
+
+Capturas: `landing-v3-privacidade.png` e `landing-v3-informacoes-legais.png`. Não testado: leitor de tela, Safari, Firefox e celular real.
