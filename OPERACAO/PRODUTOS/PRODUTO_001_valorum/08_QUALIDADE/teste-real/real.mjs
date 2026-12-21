@@ -121,13 +121,15 @@ const text=async p=>(await p.locator('body').innerText()).replace(/\u00a0/g,' ')
 const until=async(f,m,t=25000)=>{const e=Date.now()+t;while(Date.now()<e){if(await f())return;await new Promise(r=>setTimeout(r,250));}throw Error(m);};
 const has=(p,s,t)=>until(async()=>{const x=await text(p);return typeof s==='string'?x.includes(s):s.test(x);},'não apareceu na tela: '+s,t);
 const nav=(p,s)=>p.getByRole('navigation',{name:'Seções principais'}).getByRole('button',{name:s,exact:true}).click();
-const synced=p=>until(async()=>(await p.locator('.v-footer button').innerText()).includes('Dados salvos neste dispositivo')&&!(await p.locator('.v-sync').innerText()).includes('Sincronizando'),'não sincronizou',30000);
 const sync=async p=>{await p.locator('.v-sync').click();await p.waitForTimeout(300);await synced(p);};
+const synced=p=>until(async()=>(await p.locator('.v-footer button').innerText()).includes('Dados salvos neste dispositivo')&&!(await p.locator('.v-sync').innerText()).includes('Sincronizando'),'não sincronizou',30000);
 let recovery='';
 async function login(p,isFirst){
   await p.goto(SITE+'/');await p.getByLabel('E-mail').fill(email);await p.locator('input[autocomplete="current-password"]').fill(password);await p.locator('form button[type=submit]').click();
   if(isFirst){await p.getByRole('heading',{name:'Guarde seu código de recuperação'}).waitFor({timeout:40000});recovery=(await p.locator('.recovery-code').innerText()).trim();await p.getByLabel(/4 últimos caracteres/).fill(recovery.replace(/-/g,'').slice(-4));await btn(p,'Guardei o código, continuar').click();}
   await p.getByRole('navigation',{name:'Seções principais'}).waitFor({timeout:40000});
+  // Aparelho novo: espera baixar o que já está na nuvem antes de lançar (lançar antes vira conflito, por proteção).
+  await synced(p);
   await p.locator('select[aria-label="Mês de referência"]').selectOption({label:'Outubro'});
 }
 async function quick(p,kind,value,desc){await btn(p,kind==='income'?'Registrar receita':'Registrar despesa').click();await dlg(p).getByLabel(/^Valor/).fill(String(value));await dlg(p).getByLabel('Descrição').fill(desc);await btn(dlg(p),'Salvar lançamento').click();await dlg(p).waitFor({state:'detached'});}
