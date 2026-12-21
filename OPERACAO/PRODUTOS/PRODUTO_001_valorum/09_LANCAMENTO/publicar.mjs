@@ -28,7 +28,7 @@ if(bad.length)stop('o último teste teve falhas:\n'+bad.join('\n'));
 if(!fs.existsSync(LOGF))fs.writeFileSync(LOGF,'# Publicações do Valorum\n\n');
 
 console.log('Teste de migração: aprovado. Pedido A-0005: aprovado.\n');
-if((await ask('Você conferiu que existe cópia de segurança do banco no Supabase (Database > Backups)? Digite SIM: ')).toUpperCase()!=='SIM')stop('confira a cópia de segurança antes de publicar.');
+if((await ask('Você exportou as tabelas valorum_documents e valorum_profiles em CSV e guardou os arquivos? Digite SIM: ')).toUpperCase()!=='SIM')stop('exporte as tabelas antes de publicar (Table Editor > tabela > Export > Export table as CSV).');
 
 console.log('\n1/3 Login na Vercel (se pedir, siga as instruções e entre com a sua conta).');
 if(vercel('whoami').status!==0&&vercel('login').status!==0)stop('o login na Vercel não foi concluído.');
