@@ -1,0 +1,58 @@
+// Publica a nova versão do Valorum na Vercel (projeto valorum-dash). Rodado pelo humano, no terminal dele.
+// Passos: confere o pedido A-0005 e o teste de migração, pergunta pela cópia do banco, faz login na Vercel,
+// gera uma PRÉVIA (endereço próprio, não mexe no site) e só põe no ar depois de você digitar PUBLICAR.
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import readline from 'node:readline';
+import fs from 'node:fs';
+import path from 'node:path';
+const HERE=path.dirname(fileURLToPath(import.meta.url));
+const OPS=path.resolve(HERE,'../../../ops.mjs');
+const PKG='C:\\Users\\User\\Documents\\VALORUM\\publicar\\valorum-ba97dd5';
+const REPORT=path.resolve(HERE,'../08_QUALIDADE/teste-real/saida/resultado-real.md');
+const LOGF=path.join(HERE,'PUBLICACAO.md');
+const SITE='https://www.valorumdash.com.br';
+const stop=m=>{console.log('\nPAREI: '+m+'\nNada foi publicado.');process.exit(1);};
+const ask=q=>new Promise(r=>{const rl=readline.createInterface({input:process.stdin,output:process.stdout});rl.question(q,a=>{rl.close();r(a.trim());});});
+const vercel=(args,{capture=false}={})=>spawnSync('npx --yes vercel@latest '+args,{cwd:PKG,shell:true,encoding:'utf8',stdio:capture?['inherit','pipe','inherit']:'inherit'});
+const note=t=>fs.appendFileSync(LOGF,`- ${new Date().toISOString()} · ${t}\n`);
+
+if(!process.stdin.isTTY)stop('rode este comando direto no seu terminal.');
+if(spawnSync(process.execPath,[OPS,'aprovacao','status','A-0005'],{stdio:'pipe'}).status!==0)stop('o pedido A-0005 ainda não está aprovado. Registre a sua decisão neste terminal e rode de novo.');
+if(!fs.existsSync(path.join(PKG,'.vercel','output','config.json')))stop('pacote não encontrado em '+PKG);
+if(!fs.existsSync(REPORT))stop('não achei o resultado do teste de migração. Rode antes o teste com a 2ª conta.');
+const rep=fs.readFileSync(REPORT,'utf8');
+if(!/^- OK — Dados do site atual foram migrados/m.test(rep))stop('o último teste não conferiu a migração. Rode o teste com a 2ª conta de teste, que tem dados do site atual.');
+const bad=rep.split('\n').filter(l=>/^- (FALHOU|NAO EXECUTADO)/.test(l)&&!l.includes('Cotações da B3'));
+if(bad.length)stop('o último teste teve falhas:\n'+bad.join('\n'));
+if(!fs.existsSync(LOGF))fs.writeFileSync(LOGF,'# Publicações do Valorum\n\n');
+
+console.log('Teste de migração: aprovado. Pedido A-0005: aprovado.\n');
+if((await ask('Você conferiu que existe cópia de segurança do banco no Supabase (Database > Backups)? Digite SIM: ')).toUpperCase()!=='SIM')stop('confira a cópia de segurança antes de publicar.');
+
+console.log('\n1/3 Login na Vercel (se pedir, siga as instruções e entre com a sua conta).');
+if(vercel('whoami').status!==0&&vercel('login').status!==0)stop('o login na Vercel não foi concluído.');
+if(!fs.existsSync(path.join(PKG,'.vercel','project.json'))){
+  console.log('\nLigando o pacote ao projeto valorum-dash.');
+  if(vercel('link --yes --project valorum-dash').status!==0){console.log('Escolha o projeto valorum-dash nas perguntas abaixo.');if(vercel('link').status!==0)stop('não foi possível ligar ao projeto valorum-dash.');}
+}
+const proj=JSON.parse(fs.readFileSync(path.join(PKG,'.vercel','project.json'),'utf8'));
+console.log('\n2/3 Gerando a prévia (endereço próprio; o site não muda).');
+const pre=vercel('deploy --prebuilt',{capture:true});
+const url=(pre.stdout||'').match(/https:\/\/\S+\.vercel\.app/)?.[0];
+if(pre.status!==0||!url)stop('a prévia não foi gerada.');
+note(`prévia gerada: ${url} (projeto ${proj.projectId})`);
+console.log(`\nPrévia: ${url}\nAbra no navegador e confira se a tela de login aparece com o visual do Valorum.`);
+console.log('Não entre com conta de cliente na prévia: as cotações da B3 só funcionam no endereço oficial.');
+if(await ask('\n3/3 Digite PUBLICAR para colocar esta versão no ar em www.valorumdash.com.br (ENTER para parar): ')!=='PUBLICAR'){note('parado antes de publicar');stop('você parou antes de publicar.');}
+const prod=vercel('deploy --prebuilt --prod',{capture:true});
+if(prod.status!==0)stop('a Vercel recusou a publicação.');
+note('publicado em produção: '+((prod.stdout||'').match(/https:\/\/\S+/)?.[0]??'(sem endereço na saída)'));
+
+// Conferência: o site passou a servir o pacote novo, com os cabeçalhos de segurança?
+const want=fs.readFileSync(path.join(PKG,'.vercel','output','static','index.html'),'utf8').match(/assets\/index-[^"]+\.js/)[0];
+let okSite=false,csp=false;
+for(let i=0;i<12&&!okSite;i++){try{const r=await fetch(SITE+'/?v='+Date.now(),{cache:'no-store'});okSite=(await r.text()).includes(want);csp=!!r.headers.get('content-security-policy');}catch{}if(!okSite)await new Promise(r=>setTimeout(r,5000));}
+note(`conferência: site serve ${want}: ${okSite?'sim':'NÃO'}; cabeçalho CSP: ${csp?'sim':'NÃO'}`);
+console.log(okSite?`\nPRONTO: www.valorumdash.com.br já serve a versão nova${csp?'':' (ATENÇÃO: sem o cabeçalho de segurança CSP)'}.`:'\nATENÇÃO: a publicação terminou, mas o site ainda não mostra a versão nova. Avise a Diretoria.');
+console.log('Registro: '+LOGF);

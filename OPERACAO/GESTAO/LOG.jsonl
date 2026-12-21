@@ -159,3 +159,4 @@
 {"em":"2026-12-21T18:59:47Z","tipo":"aprovacao_pedida","id":"A-0004","acao":"Valorum: testar a versão candidata (a4ba0b3) neste computador contra o Supabase de produção, só com uma conta de teste nova e dados fictícios. Grava apenas nessa conta (chave de criptografia e lançamentos). Não publica o site, não altera banco, funções nem outras contas.","escopo":"nenhum"}
 {"em":"2026-12-21T22:55:33Z","tipo":"aprovacao_decidida","id":"A-0003","decisao":"APROVADO"}
 {"em":"2026-12-21T23:03:20Z","tipo":"aprovacao_decidida","id":"A-0004","decisao":"APROVADO"}
+{"em":"2026-12-21T23:29:29Z","tipo":"aprovacao_pedida","id":"A-0005","acao":"Valorum: publicar na Vercel (projeto valorum-dash, www.valorumdash.com.br) o pacote C:\\Users\\User\\Documents\\VALORUM\\publicar\\valorum-ba97dd5 (commit ba97dd5, com criptografia). Substitui o site atual. Não altera banco, funções nem configurações do Supabase. Decisão D-012.","escopo":"nenhum"}

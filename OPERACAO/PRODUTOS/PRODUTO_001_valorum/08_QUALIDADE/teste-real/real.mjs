@@ -52,6 +52,26 @@ if(!FAKE){
   email=(await ask('E-mail da CONTA DE TESTE: ')).trim().toLowerCase();password=await ask('Senha da conta de teste (não aparece ao digitar): ',true);
 }
 
+// ---------- ensaio da migração: SIM_LEGADO=<pasta com o pacote do site no ar> ----------
+if(FAKE&&process.env.SIM_LEGADO){
+  const LEG=path.resolve(process.env.SIM_LEGADO),br=await (createRequire(path.resolve(appArg)+path.sep+'package.json')('@playwright/test')).chromium.launch({channel:'msedge',headless:true});
+  const ctx=await br.newContext({locale:'pt-BR',timezoneId:'America/Sao_Paulo',serviceWorkers:'block',viewport:{width:1360,height:900}});
+  await ctx.route('**/*',async r=>{const q=r.request(),url=q.url();
+    if(url.startsWith(SITE+'/')){let f=path.join(LEG,decodeURIComponent(new URL(url).pathname));if(!f.startsWith(LEG)||!fs.existsSync(f)||fs.statSync(f).isDirectory())f=path.join(LEG,'index.html');return r.fulfill({status:200,contentType:({'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml'})[path.extname(f)]??'application/octet-stream',body:fs.readFileSync(f)});}
+    if(url.startsWith(SUPA+'/')){const cors={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'*'};if(q.method()==='OPTIONS')return r.fulfill({status:204,headers:cors});const [st,b]=fakeApi(q.method(),url,JSON.parse(q.postData()||'{}'),q.headers().accept);return r.fulfill({status:st,headers:{...cors,'content-type':'application/json'},body:JSON.stringify(b)});}
+    return r.abort();});
+  const p=await ctx.newPage();p.setDefaultTimeout(15000);
+  try{
+    await p.goto(SITE+'/');await p.getByLabel('E-mail').fill(fk.email);await p.locator('input[type=password]').first().fill(fk.password);await p.locator('form button[type=submit]').click();
+    await p.getByRole('navigation',{name:'Seções principais'}).waitFor({timeout:30000});
+    await p.locator('select[aria-label="Mês de referência"]').selectOption({label:'Outubro'});
+    await p.getByRole('button',{name:'Registrar receita',exact:true}).click();const d=p.getByRole('dialog');await d.getByLabel(/^Valor/).fill('777');await d.getByLabel('Descrição').fill('MigracaoTeste');await d.getByRole('button',{name:'Salvar lançamento',exact:true}).click();
+    const e=Date.now()+30000;while(Date.now()<e&&!JSON.stringify([...fk.docs.values()]).includes('MigracaoTeste'))await p.waitForTimeout(300);
+    if(!JSON.stringify([...fk.docs.values()]).includes('MigracaoTeste'))throw Error('o site antigo não gravou na nuvem simulada');
+  }catch(e){await p.screenshot({path:path.join(SHOTS,'legado.png')});stop('ensaio do site antigo: '+e.message.split('\n')[0]);}
+  await br.close();console.log('Site antigo gravou '+fk.docs.size+' registro(s) sem cifra no servidor simulado.');
+}
+
 // ---------- conferência da conta, antes de abrir o app ----------
 let token='';
 async function api(m,p,body){
@@ -153,6 +173,13 @@ const guard=setTimeout(async()=>{console.log('TEMPO ESGOTADO');await finish();pr
 // ---------- roteiro ----------
 const a=await device();page=a;
 await check(first?'Primeiro login cria a chave e mostra o código de recuperação':'Login com a chave já existente',()=>login(a,first),true);
+const legacy=before.filter(d=>d.payload?.valorum_e2ee!==1),hasMark=JSON.stringify(legacy).includes('MigracaoTeste');
+if(legacy.length)await check('Dados do site atual foram migrados: aparecem e ficam cifrados na nuvem',async()=>{
+  if(hasMark)await has(a,'MigracaoTeste');
+  await sync(a);const d=await docs(),open=d.filter(x=>x.payload?.valorum_e2ee!==1);
+  ok(!open.length,open.length+' registro(s) ainda sem cifra');ok(d.length>=before.length,`eram ${before.length} registros, ficaram ${d.length}`);
+  ok(!JSON.stringify(d).includes('MigracaoTeste'),'texto legível na nuvem');
+  return `${legacy.length} registro(s) sem cifra migrados${hasMark?', MigracaoTeste visível':' (sem a marca MigracaoTeste para conferir na tela)'}`;},true);
 await check('Registrar receita e despesa e sincronizar',async()=>{await quick(a,'income',5000,W('Receita'));await quick(a,'expense',1200,W('Despesa'));await sync(a);},true);
 await check('Na nuvem, todos os registros estão cifrados',async()=>{const d=await docs();ok(d.length,'nenhum registro na nuvem');const open=d.filter(x=>x.payload?.valorum_e2ee!==1);ok(!open.length,open.length+' registro(s) legível(is)');ok(!JSON.stringify(d).includes('Ficticio'),'descrição legível na nuvem');return d.length+' registros';});
 const b=await device();

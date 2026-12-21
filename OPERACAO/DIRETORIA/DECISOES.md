@@ -58,3 +58,15 @@
 - **Decisão:** a operação concentra o trabalho no PRODUTO_001_valorum (T-0013 a T-0016). A T-0012 foi concluída e o Top 3 (CPA ANBIMA, ar-condicionado, pack contador) fica arquivado em `DEPARTAMENTOS/PESQUISA/BIBLIOTECA_DE_ANUNCIOS_2026-12-19.md`, sem abrir produto novo.
 - **Altera:** D-010, que punha o produto novo como foco. Ela não é apagada; vale esta.
 - **Continua valendo:** WIP = 1, A-0002 pendente (F02 → F03 do Valorum), nenhum deploy.
+
+## D-012 — Valorum: publicar a nova versão com criptografia
+- **Data:** 2026-12-21 · **Status:** APROVADA no chat · **Decidido por:** humano, respondendo às três perguntas da Diretoria:
+  - Regra da criptografia (quem perder a senha **e** o código de recuperação perde os dados): "Sim".
+  - Publicar a nova versão: "Autorizado".
+  - Site atual e app 1.3.0 saem do ar junto com a publicação: "Ok".
+- **O que se publica:** branch `candidata`, commit `ba97dd5`, pacote `C:\Users\User\Documents\VALORUM\publicar\valorum-ba97dd5`, no projeto Vercel `valorum-dash` (www.valorumdash.com.br). Banco, funções e configurações do Supabase não mudam.
+- **Registro exigido pelas regras:** pedido `A-0005`, registrado pelo humano no terminal dele. A publicação é feita pelo humano (`09_LANCAMENTO/publicar.cmd`), porque exige o login dele na Vercel.
+- **Condições antes de publicar:** (1) teste de migração com uma 2ª conta de teste com dados do site atual, sem falha; (2) cópia de segurança do banco conferida pelo humano no Supabase.
+- **Site atual:** é substituído na mesma publicação. Quem usa o site recebe a versão nova ao recarregar (testado com o service worker do site no ar). **App 1.3.0:** não há APK/AAB/IPA gerado nem publicado (MOBILE_README); não há loja da qual retirar.
+- **Volta atrás:** a Vercel permite voltar à publicação anterior, mas contas já migradas não abrem no site antigo. Voltar só serve se ninguém tiver entrado na versão nova.
+- **Continua pendente:** A-0002 (F02 → F03 da assinatura), página de vendas (T-0019) e a função `valorum-b3` do servidor, que respondeu 503 no teste.
