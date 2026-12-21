@@ -232,6 +232,24 @@ suite('Aviso revisar',async({st,dev,check})=>{
     st.docs.set(k,old);await p.locator('.v-sync').click();await has(p,'versão mais antiga',10000);
     await quick(p,'expense',{value:4,desc:'Tres'});await p.waitForTimeout(800);ok((await text(p)).includes('versão mais antiga')||await btn(p,'Revisar').count(),'o aviso sumiu com a pendência ainda aberta');});
 }),
+suite('Planejador',async({st,dev,check})=>{
+  const p=await dev();await check('Login',()=>login(p,st),true);
+  const form=p.locator('.planner-form'),out=p.locator('.planner-result');
+  const open=async()=>{await nav(p,'Patrimônio');await p.locator('.investment-toolbar select').selectOption({label:'Dezembro / 2026'});await btn(p.locator('.investment-tabs'),'Planejador').click();};
+  const fill=async(g,c,y,m,d='true')=>{const n=form.locator('input');await n.nth(0).fill(String(g));await n.nth(1).fill(String(c));await n.nth(2).fill(String(y));await form.locator('select').nth(0).selectOption(String(m));await form.locator('select').nth(1).selectOption(d);await btn(form,'Simular').click();};
+  await check('Sem histórico: mostra a projeção e explica por que não há % de ajuste',async()=>{await open();ok(!(await text(p)).includes('Caixa para alocação simulada'),'campo de caixa ainda existe');ok(!await out.count(),'resultado antes de simular');await fill(2000,1500,10,60);await has(p,'Não dá para calcular o ajuste');await has(p,'R$ 240.000,00');});
+  await check('Exemplo do pedido: renda 5.000 e gastos 4.000 nos 3 meses → reduzir 52,5% ou renda +42%',async()=>{
+    await nav(p,'Visão geral');await refMonth(p,'Dezembro');
+    for(const m of ['09','10','11']){await quick(p,'income',{value:5000,desc:'R'+m,date:'2026-'+m+'-10'});await quick(p,'expense',{value:4000,desc:'G'+m,date:'2026-'+m+'-11'});}
+    await open();await fill(2000,1500,10,60);
+    for(const t of ['Reduza seus gastos em 52,5%','De R$ 4.000,00 para R$ 1.900,71','aumente a renda em 42%','R$ 3.099,29','8 anos e 7 meses','R$ 116.155,61','esse aporte é maior que a sua sobra média de R$ 1.000,00','Setembro/2026, Outubro/2026, Novembro/2026'])await has(p,t,3000);
+    await p.screenshot({path:path.join(SHOTS,'planejador.png'),fullPage:true});});
+  await check('Mudar um campo apaga o resultado antigo',async()=>{await form.locator('input').nth(0).fill('100');ok(!await out.count(),'resultado antigo na tela');});
+  await check('Meta que cabe na sobra: nenhum ajuste; campo vazio e yield 0 são recusados',async()=>{await fill(100,1500,10,60);await has(p,'Nenhum ajuste necessário');await fill(2000,'',10,60);await has(p,'Informe um aporte mensal');await fill(2000,1500,0,60);await has(p,'Informe um yield anual');});
+  await check('Meta alta: avisa que só cortar gastos não basta',async()=>{await fill(9000,1500,10,60,'false');await has(p,'Só cortar gastos não basta');await has(p,/Aumente sua renda em/);});
+  await check('Resultado cabe em 360 px',async()=>{await p.setViewportSize({width:360,height:800});await p.waitForTimeout(250);const w=await p.evaluate(()=>[document.documentElement.scrollWidth,document.documentElement.clientWidth]);ok(w[0]<=w[1]+1,w.join('/'));await p.screenshot({path:path.join(SHOTS,'planejador-360.png'),fullPage:true});});
+  await check('Simular não grava nada',async()=>{ok(!(await p.locator('.investment-message').count()),'mensagem de gravação');});
+}),
 suite('Backup',async({st,dev,check})=>{
   const p=await dev();await check('Login e lançamento',async()=>{await login(p,st);await refMonth(p,'Outubro');await quick(p,'income',{value:777,desc:'BackupMarca'});await synced(p,st);},true);
   const file=path.join(HERE,'backup.json');

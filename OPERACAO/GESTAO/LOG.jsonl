@@ -134,3 +134,7 @@
 {"em":"2026-12-21T12:36:19Z","tipo":"tarefa_estado","id":"T-0019","de":"REPROVADO","para":"EM_EXECUCAO","por":"diretoria"}
 {"em":"2026-12-21T12:38:31Z","tipo":"tarefa_estado","id":"T-0019","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
 {"em":"2026-12-21T12:39:49Z","tipo":"tarefa_estado","id":"T-0019","de":"EM_REVISAO","para":"APROVADO","por":"Revisor de Conformidade BR"}
+{"em":"2026-12-21T12:56:58Z","tipo":"tarefa_estado","id":"T-0022","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
+{"em":"2026-12-21T13:01:23Z","tipo":"tarefa_criada","id":"T-0023","produto":"PRODUTO_001_valorum","fase":"—","responsavel":"Diretoria"}
+{"em":"2026-12-21T13:01:23Z","tipo":"tarefa_estado","id":"T-0023","de":"PENDENTE","para":"EM_EXECUCAO","por":"diretoria"}
+{"em":"2026-12-21T13:14:03Z","tipo":"tarefa_estado","id":"T-0023","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
