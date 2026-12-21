@@ -13,9 +13,11 @@ const {chromium}=createRequire(APP+'package.json')('@playwright/test');
 const HERE=path.resolve(outArg);
 const DIST=path.resolve(distArg),SHOTS=path.join(HERE,'shots');fs.mkdirSync(SHOTS,{recursive:true});
 const SUPA='https://eqhmitxvysklellagjuv.supabase.co';
+// APP_PATH=/login: site montado (página de vendas em /, app em /login.html servido como /login).
+const APP_PATH=process.env.APP_PATH||'/';
 
 const TYPES={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.json':'application/json','.webmanifest':'application/manifest+json'};
-const server=http.createServer((q,s)=>{const p=decodeURIComponent(new URL(q.url,'http://x').pathname);let f=path.join(DIST,p);if(!f.startsWith(DIST)||!fs.existsSync(f)||fs.statSync(f).isDirectory())f=path.join(DIST,'index.html');s.writeHead(200,{'content-type':TYPES[path.extname(f)]??'application/octet-stream'});fs.createReadStream(f).pipe(s);});
+const server=http.createServer((q,s)=>{const p=decodeURIComponent(new URL(q.url,'http://x').pathname);let f=path.join(DIST,p==='/login'&&fs.existsSync(path.join(DIST,'login.html'))?'login.html':p);if(!f.startsWith(DIST)||!fs.existsSync(f)||fs.statSync(f).isDirectory())f=path.join(DIST,'index.html');s.writeHead(200,{'content-type':TYPES[path.extname(f)]??'application/octet-stream'});fs.createReadStream(f).pipe(s);});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const BASE='http://127.0.0.1:'+server.address().port+'/';
 
@@ -71,7 +73,7 @@ const until=async(fn,msg,t=10000)=>{const end=Date.now()+t;while(Date.now()<end)
 const ok=(v,msg)=>{if(!v)throw Error(msg);};
 const btn=(p,name,exact=true)=>p.getByRole('button',{name,exact});
 async function login(p,st,{first=true,password=st.password,onCode}={}){
-  await p.goto('/');
+  await p.goto(APP_PATH);
   await p.getByLabel('E-mail').fill(st.email);await p.locator('input[autocomplete="current-password"]').fill(password);
   await p.locator('form button[type=submit]').click();
   if(first){
@@ -123,7 +125,7 @@ const suites=[
 suite('Uso diario',async({st,dev,check})=>{
   st.expected=[/status of 400/];
   const p=await dev();
-  await check('Senha errada é recusada',async()=>{await p.goto('/');await p.getByLabel('E-mail').fill(st.email);await p.locator('input[autocomplete="current-password"]').fill('errada9');await p.locator('form button[type=submit]').click();await has(p,/Invalid login|inválid/i);});
+  await check('Senha errada é recusada',async()=>{await p.goto(APP_PATH);await p.getByLabel('E-mail').fill(st.email);await p.locator('input[autocomplete="current-password"]').fill('errada9');await p.locator('form button[type=submit]').click();await has(p,/Invalid login|inválid/i);});
   await check('Login cria a chave e exige confirmar o código de recuperação',()=>login(p,st),true);
   await refMonth(p,'Outubro');
   await check('Registrar receita soma na renda e na sobra',async()=>{await quick(p,'income',{value:5000,desc:'SalarioMarca'});await has(p,'Receita registrada.');await has(p,'R$ 5.000,00');});

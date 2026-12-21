@@ -8,7 +8,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 const HERE=path.dirname(fileURLToPath(import.meta.url));
 const OPS=path.resolve(HERE,'../../../ops.mjs');
-const PKG='C:\\Users\\User\\Documents\\VALORUM\\publicar\\valorum-ba97dd5';
+// Uso: node publicar.mjs [pasta do pacote] [pedido]. Padrão: só o app (valorum-ba97dd5), pedido A-0005.
+const PKG=path.resolve(process.argv[2]||'C:\\Users\\User\\Documents\\VALORUM\\publicar\\valorum-ba97dd5');
+const PEDIDO=process.argv[3]||'A-0005';
 const REPORT=path.resolve(HERE,'../08_QUALIDADE/teste-real/saida/resultado-real.md');
 const LOGF=path.join(HERE,'PUBLICACAO.md');
 const SITE='https://www.valorumdash.com.br';
@@ -18,8 +20,12 @@ const vercel=(args,{capture=false}={})=>spawnSync('npx --yes vercel@latest '+arg
 const note=t=>fs.appendFileSync(LOGF,`- ${new Date().toISOString()} · ${t}\n`);
 
 if(!process.stdin.isTTY)stop('rode este comando direto no seu terminal.');
-if(spawnSync(process.execPath,[OPS,'aprovacao','status','A-0005'],{stdio:'pipe'}).status!==0)stop('o pedido A-0005 ainda não está aprovado. Registre a sua decisão neste terminal e rode de novo.');
+if(spawnSync(process.execPath,[OPS,'aprovacao','status',PEDIDO],{stdio:'pipe'}).status!==0)stop(`o pedido ${PEDIDO} ainda não está aprovado. Registre a sua decisão neste terminal e rode de novo.`);
 if(!fs.existsSync(path.join(PKG,'.vercel','output','config.json')))stop('pacote não encontrado em '+PKG);
+// Página de vendas: a publicação fica bloqueada enquanto houver pendência legal marcada (data-pendente).
+const landing=path.join(PKG,'.vercel','output','static','index.html');
+if(fs.existsSync(path.join(PKG,'.vercel','output','static','login.html'))&&/data-pendente=/.test(fs.readFileSync(landing,'utf8')))stop('a página de vendas ainda tem pendências legais (fornecedor, termos de uso, política de privacidade).');
+if(PEDIDO==='A-0005'&&!PKG.endsWith('valorum-ba97dd5'))stop('o pedido A-0005 autoriza só o pacote valorum-ba97dd5.');
 if(!fs.existsSync(REPORT))stop('não achei o resultado do teste de migração. Rode antes o teste com a 2ª conta.');
 const rep=fs.readFileSync(REPORT,'utf8');
 if(!/^- OK — Dados do site atual foram migrados/m.test(rep))stop('o último teste não conferiu a migração. Rode o teste com a 2ª conta de teste, que tem dados do site atual.');
@@ -27,7 +33,7 @@ const bad=rep.split('\n').filter(l=>/^- (FALHOU|NAO EXECUTADO)/.test(l)&&!l.incl
 if(bad.length)stop('o último teste teve falhas:\n'+bad.join('\n'));
 if(!fs.existsSync(LOGF))fs.writeFileSync(LOGF,'# Publicações do Valorum\n\n');
 
-console.log('Teste de migração: aprovado. Pedido A-0005: aprovado.\n');
+console.log('Teste de migração: aprovado. Pedido '+PEDIDO+': aprovado.\n');
 if((await ask('Você exportou as tabelas valorum_documents e valorum_profiles em CSV e guardou os arquivos? Digite SIM: ')).toUpperCase()!=='SIM')stop('exporte as tabelas antes de publicar (Table Editor > tabela > Export > Export table as CSV).');
 
 console.log('\n1/3 Login na Vercel (se pedir, siga as instruções e entre com a sua conta).');

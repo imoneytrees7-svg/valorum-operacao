@@ -22,6 +22,8 @@ if(!FAKE){
 fs.mkdirSync(SHOTS,{recursive:true});
 const {chromium}=createRequire(path.resolve(appArg)+path.sep+'package.json')('@playwright/test');
 const SITE='https://www.valorumdash.com.br',SUPA='https://eqhmitxvysklellagjuv.supabase.co',KEY='sb_publishable_624OTdkbXnkJvujL5wERmQ_USfNt82m';
+// Site montado (página de vendas em /, app em /login): o teste usa o app em /login.
+const APP_PATH=fs.existsSync(path.join(DIST,'login.html'))?'/login':'/';
 const stop=m=>{console.log('\nPAREI: '+m);process.exit(1);};
 const ok=(v,m)=>{if(!v)throw Error(m);};
 
@@ -119,7 +121,7 @@ async function device(){
   const ctx=await browser.newContext({locale:'pt-BR',timezoneId:'America/Sao_Paulo',serviceWorkers:'block',viewport:{width:1360,height:900}});
   await ctx.route('**/*',async r=>{
     const q=r.request(),url=q.url();
-    if(url.startsWith(SITE+'/')){let f=path.join(DIST,decodeURIComponent(new URL(url).pathname));if(!f.startsWith(DIST)||!fs.existsSync(f)||fs.statSync(f).isDirectory())f=path.join(DIST,'index.html');return r.fulfill({status:200,contentType:TYPES[path.extname(f)]??'application/octet-stream',body:fs.readFileSync(f)});}
+    if(url.startsWith(SITE+'/')){const pn=new URL(url).pathname;let f=path.join(DIST,pn===APP_PATH&&APP_PATH!=='/'?'login.html':decodeURIComponent(pn));if(!f.startsWith(DIST)||!fs.existsSync(f)||fs.statSync(f).isDirectory())f=path.join(DIST,'index.html');return r.fulfill({status:200,contentType:TYPES[path.extname(f)]??'application/octet-stream',body:fs.readFileSync(f)});}
     if(url.startsWith('data:')||url.startsWith('blob:'))return r.continue();
     if(url.startsWith(SUPA+'/')){
       const cors={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'*'};
@@ -145,7 +147,7 @@ const sync=async p=>{await p.locator('.v-sync').click();await p.waitForTimeout(3
 const synced=p=>until(async()=>(await p.locator('.v-footer button').innerText()).includes('Dados salvos neste dispositivo')&&!(await p.locator('.v-sync').innerText()).includes('Sincronizando'),'não sincronizou',30000);
 let recovery='';
 async function login(p,isFirst){
-  await p.goto(SITE+'/');await p.getByLabel('E-mail').fill(email);await p.locator('input[autocomplete="current-password"]').fill(password);await p.locator('form button[type=submit]').click();
+  await p.goto(SITE+APP_PATH);await p.getByLabel('E-mail').fill(email);await p.locator('input[autocomplete="current-password"]').fill(password);await p.locator('form button[type=submit]').click();
   if(isFirst){await p.getByRole('heading',{name:'Guarde seu código de recuperação'}).waitFor({timeout:40000});recovery=(await p.locator('.recovery-code').innerText()).trim();await p.getByLabel(/4 últimos caracteres/).fill(recovery.replace(/-/g,'').slice(-4));await btn(p,'Guardei o código, continuar').click();}
   await p.getByRole('navigation',{name:'Seções principais'}).waitFor({timeout:40000});
   // Aparelho novo: espera baixar o que já está na nuvem antes de lançar (lançar antes vira conflito, por proteção).
