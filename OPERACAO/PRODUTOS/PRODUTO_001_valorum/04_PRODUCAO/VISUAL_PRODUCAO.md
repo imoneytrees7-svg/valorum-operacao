@@ -71,3 +71,14 @@ Em `05_IDENTIDADE_VISUAL/app-visual-producao/`: 9 telas em 1440 e 390 px, com da
 - `visual-producao` (0dcdda0) e `planejador` (0d72c93) juntas na branch `candidata`, sem conflito de merge.
 - Em 360 px: "Patrimônio" partido no menu e valores de milhão partidos no planejador, corrigidos; o roteiro agora verifica isso.
 - `public/fonts/OFL.txt`: texto da licença trocado pelo oficial do repositório google/fonts, mantendo os avisos de autoria dos arquivos usados. Pendência encerrada.
+
+
+## Rodada 2 (21/12/2026, Diretoria, branch candidata, commit a4ba0b3)
+- Item 1 (texto partido): quebra global trocada para `break-word`; botão "Revisar", valores do Termômetro e selos dos Faróis não quebram mais.
+- Item 2 (rótulo "Valor"): tabela sem cabeçalho fica sem rótulo.
+- Itens 3 e 4: ícones de enviar e da lixeira centrados. Item 6: código de recuperação quebra só no hífen.
+- Itens 5 e 7: não alterados.
+- Defeito a mais, achado no teste: no celular, o aviso "Despesa registrada / Desfazer" cobria o botão "Salvar lançamento" do lançamento seguinte. O aviso agora fica atrás da janela aberta.
+- Teste novo "Textos no celular": procura palavra ou valor partido e rolagem lateral em 7 telas, em 390 e 360 px. As checagens do aviso e do código falham no build antigo e passam no novo; as demais telas não chegaram a rodar no antigo, porque o aviso cobria o botão.
+- Resultado: tipos sem erro; 163 de 163 testes automáticos; 137 de 137 checagens no navegador. O script passou a rodar no máximo 6 roteiros por vez, porque 12 entradas simultâneas estouravam o tempo de espera.
+- Imagens: `08_QUALIDADE/evidencias-visual/rodada2/`.

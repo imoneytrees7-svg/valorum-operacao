@@ -70,13 +70,13 @@ const has=async(p,s,t=8000)=>{const end=Date.now()+t;let last='';while(Date.now(
 const until=async(fn,msg,t=10000)=>{const end=Date.now()+t;while(Date.now()<end){if(await fn())return;await new Promise(r=>setTimeout(r,100));}throw Error(msg);};
 const ok=(v,msg)=>{if(!v)throw Error(msg);};
 const btn=(p,name,exact=true)=>p.getByRole('button',{name,exact});
-async function login(p,st,{first=true,password=st.password}={}){
+async function login(p,st,{first=true,password=st.password,onCode}={}){
   await p.goto('/');
   await p.getByLabel('E-mail').fill(st.email);await p.locator('input[autocomplete="current-password"]').fill(password);
   await p.locator('form button[type=submit]').click();
   if(first){
     await p.getByRole('heading',{name:'Guarde seu código de recuperação'}).waitFor({timeout:20000});
-    const code=(await p.locator('.recovery-code').innerText()).trim();st.recovery=code;
+    const code=(await p.locator('.recovery-code').innerText()).trim();st.recovery=code;if(onCode)await onCode();
     await p.getByLabel(/4 últimos caracteres/).fill(code.replace(/-/g,'').slice(-4));
     await btn(p,'Guardei o código, continuar').click();
   }
@@ -96,6 +96,9 @@ const noPlain=(st,words)=>{const all=st.bodies.join('\n');const leaked=words.fil
 const synced=(p,st)=>until(async()=>st.docs.size>0&&(await p.locator('.v-footer button').innerText()).includes('Dados salvos neste dispositivo'),'não sincronizou',15000);
 const values=p=>p.evaluate(()=>[...document.querySelectorAll('main input')].map(i=>i.value));
 
+// Palavras, valores e rótulos partidos no meio (hífen e barra podem quebrar).
+const splitWords=p=>p.evaluate(()=>{const out=[],w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);for(let t;t=w.nextNode();){const e=t.parentElement;if(!e||['SCRIPT','STYLE','OPTION'].includes(e.tagName)||!e.getClientRects().length||e.closest('thead')?.getBoundingClientRect().width<3)continue;for(const m of t.data.matchAll(/(?:R\$[\s\u00a0]*)?[^\s\-\u2013\/]+/g)){const r=document.createRange();r.setStart(t,m.index);r.setEnd(t,m.index+m[0].length);const rs=[...r.getClientRects()].filter(x=>x.width>0);if(rs.length>1&&Math.max(...rs.map(x=>x.top))-Math.min(...rs.map(x=>x.top))>4)out.push(m[0]);}}return [...new Set(out)];});
+
 function suite(name,fn){return {name,fn};}
 async function run({name,fn}){
   const st=backend(name.toLowerCase().replace(/[^a-z]/g,'').slice(0,12)),pages=[];let stop=false,n=0;
@@ -108,7 +111,7 @@ async function run({name,fn}){
       for(const p of pages)await p.keyboard.press('Escape').catch(()=>{});}
   };
   const t=Date.now();
-  try{await fn({st,dev,check});}catch(e){results.push({suite:name,label:'execução do roteiro',status:'FALHOU',erro:e.message});}
+  try{await fn({st,dev,check});}catch(e){results.push({suite:name,label:'execução do roteiro',status:'FALHOU',erro:e.message.slice(0,900)+' '+(e.stack.match(/run\.mjs:\d+/g)||[]).join(' ')});}
   await check('Nenhum acesso externo e nenhuma rota sem simulação',async()=>ok(!st.external.length,[...new Set(st.external)].join(', ')));
   await check('Sem erro de JavaScript na página',async()=>{const e=pages.flatMap(p=>p.errors).filter(x=>!st.expected?.some(r=>r.test(x)));ok(!e.length,[...new Set(e)].slice(0,4).join(' || '));});
   for(const p of pages)await p.context().close();
@@ -231,6 +234,7 @@ suite('Aviso revisar',async({st,dev,check})=>{
     await btn(p,'Dados e sincronização').click();const auto=p.getByRole('checkbox').first();if(await auto.count()&&await auto.isChecked())await auto.uncheck();await p.keyboard.press('Escape');
     st.docs.set(k,old);await p.locator('.v-sync').click();await has(p,'versão mais antiga',10000);
     await quick(p,'expense',{value:4,desc:'Tres'});await p.waitForTimeout(800);ok((await text(p)).includes('versão mais antiga')||await btn(p,'Revisar').count(),'o aviso sumiu com a pendência ainda aberta');});
+  for(const w of [390,360])await check(`${w}px · aviso sem palavra partida`,async()=>{await p.setViewportSize({width:w,height:800});await p.waitForTimeout(300);await p.screenshot({path:path.join(SHOTS,`texto-aviso-${w}.png`)});const c=await splitWords(p);ok(!c.length,'partido: '+c.join(' | '));});
 }),
 suite('Planejador',async({st,dev,check})=>{
   const p=await dev();await check('Login',()=>login(p,st),true);
@@ -285,10 +289,23 @@ suite('Celular',async({st,dev,check})=>{
   if(await btn(p,'Fechar aviso').count())await btn(p,'Fechar aviso').click();
   for(const w of [360,390,768])for(const s of ['Visão geral','Meses','Patrimônio','Cartões','Auditoria'])await check(`${w}px · ${s} sem rolagem lateral`,async()=>{await p.setViewportSize({width:w,height:844});await nav(p,s);await p.waitForTimeout(250);const r=await p.evaluate(()=>({sw:document.documentElement.scrollWidth,iw:document.documentElement.clientWidth,bad:[...document.querySelectorAll('body *')].filter(e=>{const b=e.getBoundingClientRect();if(b.width<2||b.right<=document.documentElement.clientWidth+1)return false;for(let q=e.parentElement;q;q=q.parentElement)if(['auto','scroll','hidden','clip'].includes(getComputedStyle(q).overflowX)&&q!==document.body&&q!==document.documentElement)return false;return true;}).slice(0,3).map(e=>e.tagName+'.'+e.className)}));if(w===390)await p.screenshot({path:path.join(SHOTS,'tela-'+s.normalize('NFD').replace(/[^\w]/g,'')+'.png'),fullPage:false});ok(r.sw<=r.iw+1&&!r.bad.length,`largura ${r.sw}/${r.iw} ${r.bad.join(', ')}`);});
 }),
+suite('Textos no celular',async({st,dev,check})=>{
+  const p=await dev({viewport:{width:360,height:800},isMobile:true,hasTouch:true});
+  let code;await check('Login em 360 px',()=>login(p,st,{onCode:async()=>{code=await splitWords(p);await p.locator('.recovery-code').screenshot({path:path.join(SHOTS,'texto-codigo-360.png')});}}),true);
+  await check('Código de recuperação quebra só no hífen',async()=>ok(!code.length,code.join(' | ')));
+  await refMonth(p,'Outubro');await quick(p,'income',{value:3500.5,desc:'Salário'});await quick(p,'expense',{value:1234.56,desc:'Aluguel'});await synced(p,st);
+  await btn(p,'Fechar aviso').click({timeout:1500}).catch(()=>{});
+  const look=async(env,s)=>{for(const w of [390,360])await check(`${w}px · ${env} · ${s}: nada partido nem fora da tela`,async()=>{await p.setViewportSize({width:w,height:800});await p.waitForTimeout(300);await p.screenshot({path:path.join(SHOTS,`texto-${env}-${s}-${w}.png`.normalize('NFD').replace(/[^\w.-]/g,'')),fullPage:true});const c=await splitWords(p);ok(!c.length,'partido: '+c.join(' | '));const r=await p.evaluate(()=>[document.documentElement.scrollWidth,document.documentElement.clientWidth]);ok(r[0]<=r[1]+1,'rolagem lateral '+r.join('/'));});};
+  for(const s of ['Visão geral','Meses','Patrimônio','Cartões','Auditoria']){await nav(p,s);await look('Pessoal',s);if(s==='Meses')await check('Ícone de enviar no centro do botão',async()=>{const d=await p.evaluate(()=>[...document.querySelectorAll('#advisor-chat form button,#advisor-chat button[title="Limpar historico"]')].map(b=>{const a=b.getBoundingClientRect(),i=b.querySelector('svg').getBoundingClientRect();return Math.abs(a.left+a.width/2-i.left-i.width/2);}));ok(d.length===2&&d.every(x=>x<1.5),'desvio: '+d.join(', '));});}
+  await btn(p,'Empresarial').click();
+  for(const s of ['Visão geral','Meses']){await nav(p,s);await look('Empresarial',s);}
+  await check('Contas bancárias sem rótulo inventado',async()=>{const n=await p.evaluate(()=>[...document.querySelectorAll('table.mobile-table')].filter(t=>!t.querySelector('thead')&&t.querySelector('td[data-label]')).length);ok(n===0,n+' tabela(s) sem cabeçalho com rótulo');});
+}),
 ];
 const t0=Date.now();
 const chosen=suites.filter(s=>!only.length||only.includes(s.name));
 const guard=setTimeout(()=>{console.log('TEMPO ESGOTADO');report();process.exit(2);},150000);
 function report(){for(const r of results.sort((a,b)=>suites.findIndex(s=>s.name===a.suite)-suites.findIndex(s=>s.name===b.suite)))console.log(`${r.status.padEnd(6)} [${r.suite}] ${r.label}${r.note?' — '+r.note:''}${r.erro?'\n         '+r.erro+(r.shot?' ('+r.shot+')':''):''}`);const c=s=>results.filter(r=>r.status===s).length;console.log(`\n${c('OK')} OK, ${c('FALHOU')} falharam, ${c('NAO EXECUTADO')} não executados em ${((Date.now()-t0)/1000).toFixed(1)} s`);fs.writeFileSync(path.join(HERE,'resultado.json'),JSON.stringify(results,null,1));}
-await Promise.all(chosen.map(run));
+// No máximo 6 roteiros por vez: 12 entradas simultâneas estouram o tempo de criação da chave.
+const queue=[...chosen];await Promise.all(Array.from({length:6},async()=>{for(let s;s=queue.shift();)await run(s);}));
 clearTimeout(guard);report();await browser.close();server.close();process.exitCode=results.some(r=>r.status==='FALHOU'||r.status==='NAO EXECUTADO')?1:0;

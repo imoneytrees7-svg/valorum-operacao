@@ -14,8 +14,8 @@ Infraestrutura implementada e validada (`OPERACAO/RELATORIO_VALIDACAO_FINAL.md`,
   - **`T-0012` a `T-0018`, `T-0020` e `T-0021`** (`CONCLUIDO`) → criptografia, reconciliação, paridade A/B/C, landing (prévia privada) e integração na branch `integracao` (9793d8a), em `C:\Users\User\Documents\VALORUM\worktrees\integracao`.
   - **Teste funcional em navegador (21/12):** `08_QUALIDADE/TESTE_FUNCIONAL.md`. Seis defeitos confirmados (F1 a F6).
   - **`T-0022`, `T-0023` e `T-0025`** (`CONCLUIDO`) → 6 defeitos, novo planejador e perda de dados entre aparelhos corrigidos.
-  - **`T-0024`** (`EM_REVISAO` — Coletor de Evidências) → visual do site no ar.
-  - **Versão candidata:** branch `candidata`, worktree `C:\Users\User\Documents\VALORUM\worktrees\candidata`, com tudo junto. Falta aprovação humana para publicar.
+  - **`T-0024`** (`CONCLUIDO`, aprovada na rodada 2 em 21/12/2026) → visual do site no ar. Menores abertos no parecer (valores acima de R$ 10 milhões em 360 px, entre outros).
+  - **Versão candidata:** branch `candidata`, worktree `C:\Users\User\Documents\VALORUM\worktrees\candidata`, com tudo junto. Commit a4ba0b3: 163 testes e 137 checagens no navegador sem falha. Próximo passo: teste com servidor real e conta de teste, só com autorização humana; publicar exige outra autorização.
   - **`T-0019`** (`APROVADO` pelo Revisor de Conformidade BR na rodada 2) → landing v3. Não publicar: faltam dados do fornecedor, termos, política, advogado (CVM), INPI e autoria do emblema.
   - **`T-0010`** (`AGUARDANDO_APROVACAO` — tecnicamente **APROVADA** pelo `Gerente de Produto`, recomendação **`AJUSTAR`**, pedido **`A-0002`**) → `02_VALIDACAO/VALIDACAO.md`.
 - **Rotina diária `2026-12-19` concluída:**
