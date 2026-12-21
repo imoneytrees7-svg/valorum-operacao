@@ -15,7 +15,7 @@ Infraestrutura implementada e validada (`OPERACAO/RELATORIO_VALIDACAO_FINAL.md`,
   - **Teste funcional em navegador (21/12):** `08_QUALIDADE/TESTE_FUNCIONAL.md`. Seis defeitos confirmados (F1 a F6).
   - **`T-0022`, `T-0023` e `T-0025`** (`CONCLUIDO`) → 6 defeitos, novo planejador e perda de dados entre aparelhos corrigidos.
   - **`T-0024`** (`CONCLUIDO`, aprovada na rodada 2 em 21/12/2026) → visual do site no ar. Menores abertos no parecer (valores acima de R$ 10 milhões em 360 px, entre outros).
-  - **Versão candidata:** branch `candidata`, worktree `C:\Users\User\Documents\VALORUM\worktrees\candidata`, com tudo junto. Commit a4ba0b3: 163 testes e 137 checagens no navegador sem falha. Próximo passo: teste com servidor real e conta de teste, só com autorização humana; publicar exige outra autorização.
+  - **Versão candidata:** branch `candidata`, worktree `C:\Users\User\Documents\VALORUM\worktrees\candidata`, com tudo junto. Commit a4ba0b3: 163 testes e 137 checagens no navegador sem falha. Teste com servidor real autorizado pelo humano na conversa em 21/12/2026; falta ele registrar o A-0004, criar a conta de teste e rodar 08_QUALIDADE/teste-real/rodar.cmd (ensaio com servidor simulado: 12 de 12). Resultado sai em teste-real/saida/resultado-real.md; publicar exige outra autorização.
   - **`T-0019`** (`APROVADO` pelo Revisor de Conformidade BR na rodada 2) → landing v3. Não publicar: faltam dados do fornecedor, termos, política, advogado (CVM), INPI e autoria do emblema.
   - **`T-0010`** (`AGUARDANDO_APROVACAO` — tecnicamente **APROVADA** pelo `Gerente de Produto`, recomendação **`AJUSTAR`**, pedido **`A-0002`**) → `02_VALIDACAO/VALIDACAO.md`.
 - **Rotina diária `2026-12-19` concluída:**

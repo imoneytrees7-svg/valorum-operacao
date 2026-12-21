@@ -156,3 +156,4 @@
 {"em":"2026-12-21T18:49:58Z","tipo":"aprovacao_pedida","id":"A-0003","acao":"Fluxo Real: baixar 6 fotos JPG (4,9 MB no total) de images.unsplash.com para a pasta temporária e gerar as versões do site em public/landing. Só download, sem enviar dados nem publicar.","escopo":"bash"}
 {"em":"2026-12-21T18:50:13Z","tipo":"tarefa_estado","id":"T-0024","de":"EM_REVISAO","para":"APROVADO","por":"Coletor de Evidências"}
 {"em":"2026-12-21T18:50:13Z","tipo":"tarefa_estado","id":"T-0024","de":"APROVADO","para":"CONCLUIDO","por":"diretoria"}
+{"em":"2026-12-21T18:59:47Z","tipo":"aprovacao_pedida","id":"A-0004","acao":"Valorum: testar a versão candidata (a4ba0b3) neste computador contra o Supabase de produção, só com uma conta de teste nova e dados fictícios. Grava apenas nessa conta (chave de criptografia e lançamentos). Não publica o site, não altera banco, funções nem outras contas.","escopo":"nenhum"}
