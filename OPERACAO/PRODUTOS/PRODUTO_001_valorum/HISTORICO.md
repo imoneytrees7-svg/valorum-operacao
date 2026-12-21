@@ -105,3 +105,5 @@
 - 2026-12-21T13:01:23Z — Tarefa T-0023 criada: Valorum: novo planejador com análise dos últimos 3 meses e % de ajuste para atingir a meta (Diretoria)
 - 2026-12-21T13:01:23Z — Tarefa T-0023: PENDENTE → EM_EXECUCAO
 - 2026-12-21T13:14:03Z — Tarefa T-0023: EM_EXECUCAO → EM_REVISAO
+- 2026-12-21T13:17:18Z — Tarefa T-0024 criada: Valorum: trazer para o código o visual do site no ar (cores, fontes e componentes) (Desenvolvedor Frontend)
+- 2026-12-21T13:17:18Z — Tarefa T-0024: PENDENTE → EM_EXECUCAO

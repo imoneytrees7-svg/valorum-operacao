@@ -138,3 +138,5 @@
 {"em":"2026-12-21T13:01:23Z","tipo":"tarefa_criada","id":"T-0023","produto":"PRODUTO_001_valorum","fase":"—","responsavel":"Diretoria"}
 {"em":"2026-12-21T13:01:23Z","tipo":"tarefa_estado","id":"T-0023","de":"PENDENTE","para":"EM_EXECUCAO","por":"diretoria"}
 {"em":"2026-12-21T13:14:03Z","tipo":"tarefa_estado","id":"T-0023","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
+{"em":"2026-12-21T13:17:18Z","tipo":"tarefa_criada","id":"T-0024","produto":"PRODUTO_001_valorum","fase":"—","responsavel":"Desenvolvedor Frontend"}
+{"em":"2026-12-21T13:17:18Z","tipo":"tarefa_estado","id":"T-0024","de":"PENDENTE","para":"EM_EXECUCAO","por":"diretoria"}
