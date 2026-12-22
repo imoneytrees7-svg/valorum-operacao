@@ -1,0 +1,44 @@
+{
+  "id": "2027-01-02-story-datas-do-mes",
+  "tema_titulo": "O dia em que a fatura fecha",
+  "formato": "story",
+  "tema": "claro",
+  "pilar": "Calendário do bolso",
+  "rotulo": "Calendário do bolso",
+  "horario_sugerido": "2027-01-02 10:30 (stories 1 e 2) e 19:00 (stories 3 e 4)",
+  "slides": [
+    {
+      "tipo": "capa",
+      "chamada": "Teste rápido",
+      "titulo": "Você sabe o dia\n__em que a fatura fecha?__",
+      "ilustracao": "cartao"
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Responda aqui embaixo",
+      "texto": "Sem números, é só tocar numa opção.",
+      "icone": "enquete"
+    },
+    {
+      "tipo": "passo",
+      "titulo": "Por que importa",
+      "texto": "Compra feita depois do fechamento só aparece na fatura seguinte. O passo a passo está no feed.",
+      "icone": "calendario",
+      "ilustracao": "calendario"
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Quer conhecer a Valorum?",
+      "texto": "Controle financeiro e patrimonial pessoal, visual e sem planilha.",
+      "acao": "Solicitar convite · link na bio",
+      "aviso": "Acesso por convite.",
+      "ilustracao": "convite"
+    }
+  ],
+  "legenda": "",
+  "hashtags": [],
+  "fontes": [
+    "Sem números."
+  ],
+  "story_adesivo": "Story 2: enquete 'Você sabe o dia em que a fatura fecha?' com as opções 'Sei de cabeça' / 'Tenho que olhar'. Story 3: adesivo 'Compartilhar post' com o carrossel 2027-01-02-carrossel-datas-do-mes. Salvar no destaque 'Dicas'. Último story (4): adesivo de link para https://www.valorumdash.com.br com o texto \"Solicitar convite\"."
+}

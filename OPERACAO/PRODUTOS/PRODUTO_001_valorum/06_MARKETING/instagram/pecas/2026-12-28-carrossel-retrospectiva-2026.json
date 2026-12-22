@@ -1,0 +1,72 @@
+{
+  "id": "2026-12-28-carrossel-retrospectiva-2026",
+  "tema_titulo": "Seu 2026 em 4 perguntas",
+  "formato": "carrossel",
+  "tema": "escuro",
+  "pilar": "Mês sob controle",
+  "rotulo": "Mês sob controle",
+  "horario_sugerido": "2026-12-28 12:00",
+  "slides": [
+    {
+      "tipo": "capa",
+      "chamada": "Fim de ano",
+      "titulo": "Seu 2026\n__em 4 perguntas.__",
+      "sub": "Uma retrospectiva do dinheiro, sem culpa e sem planilha.",
+      "ilustracao": "lupa"
+    },
+    {
+      "tipo": "passo",
+      "num": "1",
+      "titulo": "Para onde foi o dinheiro?",
+      "texto": "Pense nas 3 categorias em que você mais gastou no ano. Elas contam como foi 2026.",
+      "icone": "lupa",
+      "ilustracao": "recibo"
+    },
+    {
+      "tipo": "passo",
+      "num": "2",
+      "titulo": "Qual conta surpreendeu?",
+      "texto": "Conserto, remédio, presente: aquela que não estava no plano. **Ela entra no previsto de 2027.**",
+      "icone": "pergunta",
+      "ilustracao": "pergunta"
+    },
+    {
+      "tipo": "passo",
+      "num": "3",
+      "titulo": "O que deu certo?",
+      "texto": "Um hábito que funcionou, mesmo pequeno. Vale repetir no ano que vem.",
+      "icone": "check",
+      "ilustracao": "lampada"
+    },
+    {
+      "tipo": "passo",
+      "num": "4",
+      "titulo": "O que muda em janeiro?",
+      "texto": "Uma mudança só, com dia para começar. Exemplo: anotar os gastos toda segunda.",
+      "icone": "calendario",
+      "ilustracao": "calendario",
+      "dica": "Escreva as respostas e **guarde para rever em março.**",
+      "dica_icone": "salvar"
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Quer ver 2027\n__mês a mês?__",
+      "texto": "O consolidado da Valorum mostra os 12 meses em uma tabela.",
+      "acao": "Solicitar convite · link na bio",
+      "aviso": "Acesso por convite.",
+      "ilustracao": "celular"
+    }
+  ],
+  "legenda": "Antes de pensar em 2027, vale olhar para 2026. Quatro perguntas, sem culpa:\n\n1. Para onde foi o dinheiro? Pense nas 3 categorias em que você mais gastou.\n2. Qual conta surpreendeu? Aquela que não estava no plano. Ela entra no previsto do ano que vem.\n3. O que deu certo? Um hábito que funcionou, mesmo pequeno.\n4. O que muda em janeiro? Uma mudança só, com dia para começar. Exemplo: anotar os gastos toda segunda.\n\nEscreva as respostas e guarde para rever em março.\n\nQual das 4 foi a mais difícil de responder? Conta aqui nos comentários.\n\nSalve este post e mande para quem vai fazer a retrospectiva com você. Na Valorum, o consolidado mostra os 12 meses em uma tabela. Convite pelo link na bio.",
+  "hashtags": [
+    "financaspessoais",
+    "organizacaofinanceira",
+    "educacaofinanceira",
+    "planejamentofinanceiro"
+  ],
+  "fontes": [
+    "Sem números. Exemplo marcado como exemplo.",
+    "MAPA_DE_AFIRMACOES.md, linha 12 (consolidado, OK)"
+  ],
+  "story_adesivo": ""
+}

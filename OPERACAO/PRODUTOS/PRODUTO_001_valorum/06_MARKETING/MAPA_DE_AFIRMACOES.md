@@ -72,7 +72,7 @@
 | I1 | "Seu patrimônio à vista, mês a mês" | Bio, opção C | Título da página publicada; linhas 12 e 13 | Sim | Sim | OK. Frase aspiracional ligada a recurso existente |
 | I2 | "O conteúdo deste perfil é educativo e não é recomendação de investimento" / "Aqui no perfil não fazemos recomendação de investimentos" | Fixado 1, carrossel do custo do mês, regras de interação | Estratégia §3 e §8: o perfil não trata de ativos | — | — | OK **só sobre o perfil**. Sobre o produto ("a Valorum não recomenda investimentos") continua proibido enquanto a linha 3 estiver pendente. O aviso não protege conteúdo que recomende (CVM, pesquisa F41/F42) |
 | I3 | Telas reais do app com valores de exemplo: visão geral e consolidado, com o rótulo "Tela do app com valores de exemplo" | Fixado 1, carrossel Metas de 2027 | `instagram/telas/` (capturas com dados fictícios); imagens conferidas em 22/12/2026: sem meta de 35%, sem "Quantidade a comprar", sem planejador | — | Sim | OK. Qualquer outra tela (ex.: cartões) precisa de revisão própria antes do uso |
-| I4 | "As dúvidas mais comuns viram post nas próximas semanas" | Story de 03/01/2027 | Compromisso editorial; calendário prevê 09/01 e 23/01 | — | — | OK. Cumprir no calendário |
+| I4 | "As dúvidas mais comuns viram post nas próximas semanas" | Story de 27/12/2026 (era 03/01, mudança de T-0031) | Compromisso editorial; calendário prevê 09/01 e 23/01 | — | — | OK. Cumprir no calendário |
 
 ## Afirmações retiradas ou ajustadas
 | Original (v2) | Motivo | Agora |

@@ -1,14 +1,14 @@
 {
-  "id": "2026-12-29-carrossel-contas-de-janeiro",
+  "id": "2026-12-24-carrossel-contas-de-janeiro",
   "tema_titulo": "Contas de janeiro",
   "formato": "carrossel",
   "tema": "escuro",
   "pilar": "Calendário do bolso",
-  "horario_sugerido": "2026-12-29 12:00",
+  "horario_sugerido": "2026-12-24 12:00",
   "slides": [
     {
       "tipo": "capa",
-      "chamada": "Janeiro chegou",
+      "chamada": "Janeiro vem aí",
       "titulo": "Janeiro tem\n__conta extra.__",
       "sub": "IPVA, IPTU, escola: **ponha no papel antes** e veja o mês antes de ele começar.",
       "ilustracao": "calendario"

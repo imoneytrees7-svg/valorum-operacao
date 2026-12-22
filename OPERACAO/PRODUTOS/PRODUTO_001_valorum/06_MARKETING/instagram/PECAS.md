@@ -74,20 +74,30 @@ node gerar-pecas.mjs pecas/<arquivo>.json # só uma
 
 | id | formato | pilar | revisão | aprovação | postado |
 |---|---|---|---|---|---|
-| 00-perfil | perfil | — | — | A-0012 + A-0013 (22/12, até 03/01) | — |
 | 00-destaques | destaque | — | — | A-0012 + A-0013 (22/12, até 03/01) | — |
-| 2026-12-28-story-boas-vindas | story | Por dentro da Valorum | APROVADO (T-0028; v2 em T-0029, 22/12) | A-0012 + A-0013 (22/12, até 03/01) | — |
-| 2026-12-29-carrossel-contas-de-janeiro | carrossel | Calendário do bolso | APROVADO (T-0028; v2 em T-0029, 22/12) | A-0012 + A-0013 (22/12, até 03/01) | — |
-| 2026-12-29-story-13-salario | story | Calendário do bolso | APROVADO (T-0028; v2 em T-0029, 22/12) | A-0012 + A-0013 (22/12, até 03/01) | — |
-| 2026-12-30-story-previsto-real | story | Mês sob controle | APROVADO (T-0028; v2 em T-0029, 22/12) | A-0012 + A-0013 (22/12, até 03/01) | — |
+| 00-perfil | perfil | — | — | A-0012 + A-0013 (22/12, até 03/01) | — |
+| 2026-12-23-story-boas-vindas | story | Por dentro da Valorum | APROVADO (T-0028; v2 em T-0029, 22/12); nova data em T-0031 | pendente (A-0014) | — |
+| 2026-12-24-carrossel-contas-de-janeiro | carrossel | Calendário do bolso | APROVADO (T-0028; v2 em T-0029, 22/12); nova data em T-0031 | pendente (A-0014) | — |
+| 2026-12-24-story-13-salario | story | Calendário do bolso | APROVADO (T-0028; v2 em T-0029, 22/12); nova data em T-0031 | pendente (A-0014) | — |
+| 2026-12-25-story-previsto-real | story | Mês sob controle | APROVADO (T-0028; v2 em T-0029, 22/12); nova data em T-0031 | pendente (A-0014) | — |
+| 2026-12-26-carrossel-custo-do-mes | carrossel | Reserva e patrimônio (conceitos) | APROVADO (T-0028; v2 em T-0029, 22/12); nova data em T-0031 | pendente (A-0014) | — |
+| 2026-12-26-story-custo-do-mes | story | Reserva e patrimônio (conceitos) | APROVADO (T-0028; v2 em T-0029, 22/12); nova data em T-0031 | pendente (A-0014) | — |
+| 2026-12-27-story-caixinha | story | Cartão, parcelas e dívidas | APROVADO (T-0028; v2 em T-0029, 22/12); nova data em T-0031 | pendente (A-0014) | — |
+| 2026-12-28-carrossel-retrospectiva-2026 | carrossel | Mês sob controle | APROVADO (T-0031, 22/12) | pendente (A-0014) | — |
+| 2026-12-28-story-retrospectiva | story | Mês sob controle | APROVADO (T-0031, 22/12) | pendente (A-0014) | — |
+| 2026-12-29-story-gastos-de-festa | story | Mês sob controle | APROVADO (T-0031, 22/12) | pendente (A-0014) | — |
+| 2026-12-30-carrossel-gastos-pequenos | carrossel | Mês sob controle | APROVADO (T-0031, 22/12) | pendente (A-0014) | — |
+| 2026-12-30-story-gastos-pequenos | story | Mês sob controle | APROVADO (T-0031, 22/12) | pendente (A-0014) | — |
 | 2026-12-31-carrossel-metas-2027 | carrossel | Mês sob controle | APROVADO (T-0028; v2 em T-0029, 22/12) | A-0012 + A-0013 (22/12, até 03/01) | — |
 | 2026-12-31-story-virada | story | Mês sob controle | APROVADO (T-0028; v2 em T-0029, 22/12) | A-0012 + A-0013 (22/12, até 03/01) | — |
 | 2027-01-01-story-ano-novo | story | Mês sob controle | APROVADO (T-0028; v2 em T-0029, 22/12) | A-0012 + A-0013 (22/12, até 03/01) | — |
-| 2027-01-02-carrossel-custo-do-mes | carrossel | Reserva e patrimônio (conceitos) | APROVADO (T-0028; v2 em T-0029, 22/12) | A-0012 + A-0013 (22/12, até 03/01) | — |
-| 2027-01-02-story-custo-do-mes | story | Reserva e patrimônio (conceitos) | APROVADO (T-0028; v2 em T-0029, 22/12) | A-0012 + A-0013 (22/12, até 03/01) | — |
-| 2027-01-03-story-caixinha | story | Cartão, parcelas e dívidas | APROVADO (T-0028; v2 em T-0029, 22/12) | A-0012 + A-0013 (22/12, até 03/01) | — |
-| fixado-1-o-que-e | carrossel | Por dentro da Valorum | APROVADO (T-0028; v2 em T-0029, 22/12) | A-0012 + A-0013 (22/12, até 03/01) | — |
-| fixado-2-convite | carrossel | Por dentro da Valorum | APROVADO (T-0028; v2 em T-0029, 22/12) | A-0012 + A-0013 (22/12, até 03/01) | — |
-| fixado-3-o-que-nao-faz | carrossel | Por dentro da Valorum | APROVADO (T-0028; v2 em T-0029, 22/12) | A-0012 + A-0013 (22/12, até 03/01) | — |
+| 2027-01-02-carrossel-datas-do-mes | carrossel | Calendário do bolso | APROVADO (T-0031, 22/12) | pendente (A-0014) | — |
+| 2027-01-02-story-datas-do-mes | story | Calendário do bolso | APROVADO (T-0031, 22/12) | pendente (A-0014) | — |
+| 2027-01-03-story-olhar-a-semana | story | Mês sob controle | APROVADO (T-0031, 22/12) | pendente (A-0014) | — |
+| fixado-1-o-que-e | carrossel | Por dentro da Valorum | APROVADO (T-0028; v2 em T-0029, 22/12); nova data em T-0031 | pendente (A-0014) | — |
+| fixado-2-convite | carrossel | Por dentro da Valorum | APROVADO (T-0028; v2 em T-0029, 22/12); nova data em T-0031 | pendente (A-0014) | — |
+| fixado-3-o-que-nao-faz | carrossel | Por dentro da Valorum | APROVADO (T-0028; v2 em T-0029, 22/12); nova data em T-0031 | pendente (A-0014) | — |
+
+Início antecipado (pedido do humano, 22/12): a semana 1 começa em 23/12; as peças sem data fixa foram para 23 a 27/12 (arquivos renomeados; só o selo da capa de contas-de-janeiro mudou para "Janeiro vem aí") e entraram 8 peças novas de 28/12 a 03/01 (T-0031). Metas, virada e ano-novo ficaram nos dias originais.
 
 Pedidos da semana 1 e do perfil: A-0010 (versão 1) e A-0011 (cards alternados) foram superados; **A-0012** (modelo visual v2) e **A-0013** (@valorumdash no CTA) aprovados em 22/12, válidos até 03/01/2027.

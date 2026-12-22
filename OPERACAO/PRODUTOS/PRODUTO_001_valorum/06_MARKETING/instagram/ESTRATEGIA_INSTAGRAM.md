@@ -137,43 +137,53 @@ A rotina (`PROCESSOS/INSTAGRAM_ROTINA_DIARIA.md`) segue esta estratégia: 4 peç
 
 ---
 
-## 6. Calendário de 4 semanas (28/12/2026 a 24/01/2027)
+## 6. Calendário (23/12/2026 a 24/01/2027)
 
 > Só a semana 1 tem JSON pronto (pasta `pecas/`). Semanas 2 a 4 = pauta; os textos são feitos na rotina diária e passam pelo mesmo fluxo (pesquisa do dia, revisão, aprovação).
 > Formato: C = carrossel · S = sequência de stories. Horários = [HIPÓTESE] (seção 5).
 
-### Semana 1 — virada do ano (JSON prontos)
+### Semana 1 — início antecipado e virada do ano, 23/12 a 03/01 (JSON prontos)
+> Mudança de 22/12 (pedido do humano, T-0031): a postagem começa em 23/12. As peças sem data fixa vieram para 23 a 27/12; metas, virada e ano-novo ficaram nos dias deles; 28/12 a 03/01 ganharam temas novos.
+
 | Data | Horário | Formato | Pilar | Tema | Arquivo |
 |---|---|---|---|---|---|
-| Seg 28/12 | 11:00 | C | P5 | **Fixado 3:** O que a Valorum não faz | `fixado-3-o-que-nao-faz.json` |
-| Seg 28/12 | 11:10 | C | P5 | **Fixado 2:** Como pedir o convite em 3 passos | `fixado-2-convite.json` |
-| Seg 28/12 | 11:20 | C | P5 | **Fixado 1:** O que é a Valorum | `fixado-1-o-que-e.json` |
-| Seg 28/12 | 13:00 / 20:00 | S (3) | P5 | Boas-vindas + enquete de assunto | `2026-12-28-story-boas-vindas.json` |
-| Ter 29/12 | 12:00 | C | P3 | Janeiro tem conta extra: ponha no papel antes | `2026-12-29-carrossel-contas-de-janeiro.json` |
-| Ter 29/12 | 09:00 / 13:00 | S (4) | P3 | O 13º já foi? + enquete | `2026-12-29-story-13-salario.json` |
-| Qua 30/12 | 09:00 / 20:00 | S (3) | P1 | Previsto x real + enquete "como você controla hoje" | `2026-12-30-story-previsto-real.json` |
+| Qua 23/12 | 11:00 | C | P5 | **Fixado 3:** O que a Valorum não faz | `fixado-3-o-que-nao-faz.json` |
+| Qua 23/12 | 11:10 | C | P5 | **Fixado 2:** Como pedir o convite em 3 passos | `fixado-2-convite.json` |
+| Qua 23/12 | 11:20 | C | P5 | **Fixado 1:** O que é a Valorum | `fixado-1-o-que-e.json` |
+| Qua 23/12 | 13:00 / 20:00 | S (4) | P5 | Boas-vindas + enquete de assunto | `2026-12-23-story-boas-vindas.json` |
+| Qui 24/12 | 12:00 | C | P3 | Janeiro tem conta extra: ponha no papel antes | `2026-12-24-carrossel-contas-de-janeiro.json` |
+| Qui 24/12 | 09:00 / 13:00 | S (5) | P3 | O 13º já foi? + enquete | `2026-12-24-story-13-salario.json` |
+| Sex 25/12 | 09:00 / 20:00 | S (4) | P1 | Previsto x real + enquete "como você controla hoje" | `2026-12-25-story-previsto-real.json` |
+| Sáb 26/12 | 10:00 | C | P4 | Quanto custa um mês da sua vida? | `2026-12-26-carrossel-custo-do-mes.json` |
+| Sáb 26/12 | 10:30 / 19:00 | S (4) | P4 | Enquete + a conta em 2 linhas | `2026-12-26-story-custo-do-mes.json` |
+| Dom 27/12 | 10:30 / 19:00 | S (4) | P2 | Caixinha de dúvidas sobre cartão | `2026-12-27-story-caixinha.json` |
+| Seg 28/12 | 12:00 | C | P1 | **Novo:** Seu 2026 em 4 perguntas (retrospectiva) | `2026-12-28-carrossel-retrospectiva-2026.json` |
+| Seg 28/12 | 09:00 / 13:00 | S (4) | P1 | **Novo:** "2026 foi um ano de quê no bolso?" enquete | `2026-12-28-story-retrospectiva.json` |
+| Ter 29/12 | 09:00 / 20:00 | S (4) | P1 | **Novo:** Você definiu um limite para as festas? enquete | `2026-12-29-story-gastos-de-festa.json` |
+| Qua 30/12 | 12:00 | C | P1 | **Novo:** R$ 10 aqui, R$ 15 ali: quanto dá no mês? | `2026-12-30-carrossel-gastos-pequenos.json` |
+| Qua 30/12 | 09:00 / 13:00 | S (4) | P1 | **Novo:** Qual gasto pequeno mais aparece? enquete | `2026-12-30-story-gastos-pequenos.json` |
 | Qui 31/12 | 10:00 | C | P1 | Meta boa é meta revisitada (metas 2027) | `2026-12-31-carrossel-metas-2027.json` |
-| Qui 31/12 | 10:30 / 16:00 | S (3) | P1 | Caixinha: sua meta de dinheiro para 2027 | `2026-12-31-story-virada.json` |
-| Sex 01/01 | 10:30 / 19:00 | S (3) | P1 | Ano novo, mês novo: 3 coisas para anotar | `2027-01-01-story-ano-novo.json` |
-| Sáb 02/01 | 10:00 | C | P4 | Quanto custa um mês da sua vida? | `2027-01-02-carrossel-custo-do-mes.json` |
-| Sáb 02/01 | 10:30 / 19:00 | S (3) | P4 | Enquete + a conta em 2 linhas | `2027-01-02-story-custo-do-mes.json` |
-| Dom 03/01 | 10:30 / 19:00 | S (3) | P2 | Caixinha de dúvidas sobre cartão | `2027-01-03-story-caixinha.json` |
+| Qui 31/12 | 10:30 / 16:00 | S (4) | P1 | Caixinha: sua meta de dinheiro para 2027 | `2026-12-31-story-virada.json` |
+| Sex 01/01 | 10:30 / 19:00 | S (4) | P1 | Ano novo, mês novo: 3 coisas para anotar | `2027-01-01-story-ano-novo.json` |
+| Sáb 02/01 | 10:00 | C | P3 | **Novo:** As datas que mandam no seu mês | `2027-01-02-carrossel-datas-do-mes.json` |
+| Sáb 02/01 | 10:30 / 19:00 | S (4) | P3 | **Novo:** Você sabe o dia em que a fatura fecha? enquete | `2027-01-02-story-datas-do-mes.json` |
+| Dom 03/01 | 10:30 / 19:00 | S (4) | P1 | **Novo:** 10 minutos para olhar a semana | `2027-01-03-story-olhar-a-semana.json` |
 
 Ordem de postagem dos fixados: 3, depois 2, depois 1 (o último postado aparece primeiro na grade). Para fixar: no post, menu "..." → "Fixar no perfil", na ordem 3, 2, 1, para o fixado 1 ficar à esquerda.
-No dia 28/12 não há outro post de feed: os 3 fixados formam a primeira linha da grade.
+No dia 23/12 não há outro post de feed: os 3 fixados formam a primeira linha da grade.
 
 ### Semana 2 — cartão e IPVA (04 a 10/01)
 | Data | Horário | Formato | Pilar | Tema e fonte |
 |---|---|---|---|---|
 | Seg 04/01 | 12:00 | C | P2 | "Parcelou em 10x? Ela volta todo mês." 85,7% das famílias endividadas têm o cartão como principal dívida (CNC/Peic nov/2026, F1). Tela `telas/cartoes.png` **sem** "veja quanto já está comprometido" (linha 14, defeito F3). **[Revisor]** A tela `cartoes.png` ainda não foi revisada: passa por revisão própria antes de entrar na peça (rótulo de exemplo, nada de planejador/meta/auditoria) |
 | Seg 04/01 | 09:00 / 20:00 | S | P2 | Enquete: "Você sabe quanto já tem de parcelas em fevereiro?" Sim / Não |
-| Ter 05/01 | 09:00 / 13:00 | S | P1 | "Qual conta vence primeiro em janeiro?" (caixinha) + dica: anote o vencimento |
+| Ter 05/01 | 09:00 / 13:00 | S | P1 | "Qual conta vence primeiro em janeiro?" (caixinha) + compartilhar o carrossel de 02/01 (datas do mês), sem repetir a dica |
 | Qua 06/01 | 12:00 | C | P2 | Endividado x inadimplente: a diferença. 81,8% endividadas, 29,2% inadimplentes (F1); 84,6 milhões de inadimplentes em out/2026 (Serasa, F2). Se a Peic de dezembro já tiver saído, atualizar com o release oficial da CNC |
 | Qua 06/01 | 13:00 / 20:00 | S | P2 | Quiz (adesivo de teste): "Atrasou uma parcela: endividado ou inadimplente?" |
 | Qui 07/01 | 09:00 / 20:00 | S | P3 | Lembrete: o desconto do IPVA em SP começa dia 11 (F16); outros estados, conferir o calendário local |
 | Sex 08/01 | 12:00 | C | P3 | IPVA 2027 em SP: desconto de 3% ou parcelar? Faça a conta com valores de **exemplo**. Texto obrigatório: "até 5 parcelas, sem desconto, conforme o valor do imposto" e "desconto de 3% para veículo usado, à vista em janeiro, na data do final da placa" (F16, CNN Brasil, 09/11/2026) |
 | Sex 08/01 | 13:00 / 20:00 | S | P3 | Enquete: "Vai pagar o IPVA à vista ou parcelado?" |
-| Sáb 09/01 | 10:30 / 19:00 | S | P5 | Respostas da caixinha de 03/01 (sem nomes); destaque "Dúvidas" |
+| Sáb 09/01 | 10:30 / 19:00 | S | P5 | Respostas da caixinha de 27/12 (sem nomes); destaque "Dúvidas" |
 | Dom 10/01 | 10:00 | C | P5 | Caderno, planilha ou app: prós e contras, sem torcida. CNDL/SPC 2020 e Lina Open X 2026 (RELATÓRIO S22, S23); dizer quando a planilha basta; sem citar concorrentes |
 | Dom 10/01 | 10:30 / 19:00 | S | P5 | "Isso ou aquilo": caderno x planilha |
 
@@ -258,16 +268,24 @@ Pautas guardadas para depois: Janeiro Branco (precisa de fonte), IR 2027 (calend
 | fixado-1-o-que-e | carrossel | O que é a Valorum |
 | fixado-2-convite | carrossel | Como pedir o convite |
 | fixado-3-o-que-nao-faz | carrossel | O que a Valorum não faz |
-| 2026-12-28-story-boas-vindas | story | Boas-vindas |
-| 2026-12-29-carrossel-contas-de-janeiro | carrossel | Contas de janeiro |
-| 2026-12-29-story-13-salario | story | O 13º já foi |
-| 2026-12-30-story-previsto-real | story | Previsto x real |
+| 2026-12-23-story-boas-vindas | story | Boas-vindas |
+| 2026-12-24-carrossel-contas-de-janeiro | carrossel | Contas de janeiro |
+| 2026-12-24-story-13-salario | story | O 13º já foi |
+| 2026-12-25-story-previsto-real | story | Previsto x real |
 | 2026-12-31-carrossel-metas-2027 | carrossel | Metas de 2027 |
 | 2026-12-31-story-virada | story | Meta para 2027 |
 | 2027-01-01-story-ano-novo | story | Ano novo, mês novo |
-| 2027-01-02-carrossel-custo-do-mes | carrossel | Quanto custa o seu mês |
-| 2027-01-02-story-custo-do-mes | story | Custo do mês em 2 linhas |
-| 2027-01-03-story-caixinha | story | Dúvidas sobre cartão |
+| 2026-12-26-carrossel-custo-do-mes | carrossel | Quanto custa o seu mês |
+| 2026-12-26-story-custo-do-mes | story | Custo do mês em 2 linhas |
+| 2026-12-27-story-caixinha | story | Dúvidas sobre cartão |
+| 2026-12-28-carrossel-retrospectiva-2026 | carrossel | Seu 2026 em 4 perguntas |
+| 2026-12-28-story-retrospectiva | story | 2026 foi um ano de quê |
+| 2026-12-29-story-gastos-de-festa | story | Limite para as festas |
+| 2026-12-30-carrossel-gastos-pequenos | carrossel | Quanto dão os gastos pequenos |
+| 2026-12-30-story-gastos-pequenos | story | Qual gasto pequeno mais aparece |
+| 2027-01-02-carrossel-datas-do-mes | carrossel | As datas que mandam no mês |
+| 2027-01-02-story-datas-do-mes | story | O dia em que a fatura fecha |
+| 2027-01-03-story-olhar-a-semana | story | 10 minutos para olhar a semana |
 
 Stories não têm legenda (campo vazio); o que o humano coloca à mão está em `story_adesivo`.
 
@@ -287,7 +305,7 @@ Stories não têm legenda (campo vazio); o que o humano coloca à mão está em 
 | N2 | "A Valorum não recomenda investimentos" / "não recomenda investimentos" (sem falar do planejador) | Fixado 1 (aviso), fixado 3 (lista), carrossel custo do mês (aviso), regras de interação | Linha 3 está PENDENTE pelo planejador. A frase está no rodapé publicado e nas "frases seguras" da pesquisa. Pedido: confirmar que pode ir para o Instagram |
 | N3 | "Para sincronizar, uma cópia vai para a nuvem, vinculada à sua conta, e quem opera o serviço tem acesso técnico a ela" | Legenda do fixado 3 | Texto da página (linha 27 OK). Incluído para não omitir limitação; confirmar a redação no Instagram |
 | N4 | Telas `visao-geral.png` e `consolidado.png` com elementos "Poupança potencial/Capacidade de poupança" e, fora do recorte, "meta de 35%" | Fixado 1, metas 2027 | Pedido: revisar as imagens geradas contra a linha 3 (meta de aporte de 35%) |
-| N5 | "As dúvidas mais comuns viram post nas próximas semanas" | Story de 03/01 | Compromisso editorial, não do produto. Baixo risco; confirmar |
+| N5 | "As dúvidas mais comuns viram post nas próximas semanas" | Story de 27/12 (era 03/01) | Compromisso editorial, não do produto. Baixo risco; confirmar |
 | N6 | "Saber o que um app não faz também é proteção" | Fixado 3 (subtítulo) | Opinião editorial, não afirma recurso. Confirmar tom |
 
 ## Limitações

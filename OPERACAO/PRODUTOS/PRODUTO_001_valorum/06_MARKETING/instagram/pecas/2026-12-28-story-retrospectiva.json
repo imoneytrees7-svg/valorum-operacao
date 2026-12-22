@@ -1,0 +1,44 @@
+{
+  "id": "2026-12-28-story-retrospectiva",
+  "tema_titulo": "2026 foi um ano de quê",
+  "formato": "story",
+  "tema": "claro",
+  "pilar": "Mês sob controle",
+  "rotulo": "Mês sob controle",
+  "horario_sugerido": "2026-12-28 09:00 (stories 1 e 2) e 13:00 (stories 3 e 4, depois do carrossel)",
+  "slides": [
+    {
+      "tipo": "capa",
+      "chamada": "Retrospectiva",
+      "titulo": "2026 foi um ano\n__de quê__ no bolso?",
+      "ilustracao": "pergunta"
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Escolha uma palavra",
+      "texto": "Vote aqui embaixo. Sem julgamento.",
+      "icone": "enquete"
+    },
+    {
+      "tipo": "passo",
+      "titulo": "4 perguntas no feed",
+      "texto": "Hoje tem carrossel: uma retrospectiva do dinheiro em 4 perguntas.",
+      "icone": "lista",
+      "ilustracao": "prancheta"
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Comece 2027 com o mês na tela",
+      "texto": "Controle financeiro pessoal, visual e sem planilha.",
+      "acao": "Solicitar convite · link na bio",
+      "aviso": "Acesso por convite.",
+      "ilustracao": "celular"
+    }
+  ],
+  "legenda": "",
+  "hashtags": [],
+  "fontes": [
+    "Sem números."
+  ],
+  "story_adesivo": "Story 2: enquete com 4 opções '2026 foi um ano de...': 'Aperto' / 'Equilíbrio' / 'Recomeço' / 'Conquista'. Story 3: adesivo 'Compartilhar post' com o carrossel 2026-12-28-carrossel-retrospectiva-2026 (postar este story só depois do carrossel). Salvar no destaque 'Meses'. Último story (4): adesivo de link para https://www.valorumdash.com.br com o texto \"Solicitar convite\"."
+}

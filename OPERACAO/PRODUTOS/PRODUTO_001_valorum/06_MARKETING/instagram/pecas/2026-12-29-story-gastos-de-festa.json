@@ -1,0 +1,46 @@
+{
+  "id": "2026-12-29-story-gastos-de-festa",
+  "tema_titulo": "Limite para as festas",
+  "formato": "story",
+  "tema": "escuro",
+  "pilar": "Mês sob controle",
+  "rotulo": "Mês sob controle",
+  "horario_sugerido": "2026-12-29 09:00 (stories 1 e 2) e 20:00 (stories 3 e 4)",
+  "slides": [
+    {
+      "tipo": "capa",
+      "chamada": "Festas de fim de ano",
+      "titulo": "Você definiu\n__um limite?__",
+      "ilustracao": "moedas"
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Conta pra gente",
+      "texto": "Vote aqui embaixo. Sem julgamento.",
+      "icone": "enquete"
+    },
+    {
+      "tipo": "passo",
+      "titulo": "Ainda dá tempo",
+      "texto": "Escolha um valor para a virada e anote cada gasto no mesmo dia. **Exemplo: R$ 300 para a ceia e a festa.**",
+      "icone": "carteira",
+      "ilustracao": "carteira",
+      "dica": "Valor de exemplo. **Use o seu.**",
+      "dica_icone": "lampada"
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Quer anotar sem planilha?",
+      "texto": "Você registra as contas, e o app faz as contas.",
+      "acao": "Solicitar convite · link na bio",
+      "aviso": "Acesso por convite.",
+      "ilustracao": "celular"
+    }
+  ],
+  "legenda": "",
+  "hashtags": [],
+  "fontes": [
+    "Sem números. Valor de exemplo marcado."
+  ],
+  "story_adesivo": "Story 2: enquete 'Para os gastos das festas, você...' com as opções 'Definiu um limite' / 'Vai no improviso'. Salvar no destaque 'Dicas'. Último story (4): adesivo de link para https://www.valorumdash.com.br com o texto \"Solicitar convite\"."
+}

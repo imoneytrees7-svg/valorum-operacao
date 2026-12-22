@@ -74,7 +74,7 @@ for (const chave of [...grupos.keys()].sort()) {
     for (const f of imgs) fs.copyFileSync(path.join(origem, f), path.join(dirPeca, f));
     total += imgs.length;
     const st = estado[p.id] || {};
-    const situacao = st.aprovacao && st.aprovacao !== '—' ? `aprovado (${st.aprovacao})` : 'AGUARDANDO APROVAÇÃO — não postar ainda';
+    const situacao = /^A-\d+/.test(st.aprovacao || '') ? `aprovado (${st.aprovacao})` : 'AGUARDANDO APROVAÇÃO — não postar ainda';
     const tags = (p.hashtags || []).map(t => t.startsWith('#') ? t : '#' + t).join(' ');
     legendas.push('='.repeat(60));
     legendas.push(`${nomePeca}`);

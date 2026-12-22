@@ -1,0 +1,47 @@
+{
+  "id": "2027-01-03-story-olhar-a-semana",
+  "tema_titulo": "10 minutos para olhar a semana",
+  "formato": "story",
+  "tema": "escuro",
+  "pilar": "Mês sob controle",
+  "rotulo": "Mês sob controle",
+  "horario_sugerido": "2027-01-03 10:30 (stories 1 e 2) e 19:00 (stories 3 e 4)",
+  "slides": [
+    {
+      "tipo": "capa",
+      "chamada": "Domingo",
+      "titulo": "10 minutos\n__para olhar a semana__",
+      "ilustracao": "relogio"
+    },
+    {
+      "tipo": "lista",
+      "titulo": "Antes de segunda",
+      "itens": [
+        "Quais contas vencem nesta semana?",
+        "Quanto já foi do previsto do mês?",
+        "Tem algum gasto grande chegando?"
+      ],
+      "icone": "lista"
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Já olhou?",
+      "texto": "Arraste o adesivo quando terminar.",
+      "icone": "check"
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Quer ver o mês em uma tela?",
+      "texto": "Controle financeiro pessoal, visual e sem planilha.",
+      "acao": "Solicitar convite · link na bio",
+      "aviso": "Acesso por convite.",
+      "ilustracao": "celular"
+    }
+  ],
+  "legenda": "",
+  "hashtags": [],
+  "fontes": [
+    "Sem números."
+  ],
+  "story_adesivo": "Story 3: adesivo de emoji deslizante (barra) com a pergunta 'Quanto da semana você já olhou?'. Salvar no destaque 'Meses'. Último story (4): adesivo de link para https://www.valorumdash.com.br com o texto \"Solicitar convite\"."
+}

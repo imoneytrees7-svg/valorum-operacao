@@ -1,0 +1,72 @@
+{
+  "id": "2026-12-30-carrossel-gastos-pequenos",
+  "tema_titulo": "Quanto dão os gastos pequenos",
+  "formato": "carrossel",
+  "tema": "claro",
+  "pilar": "Mês sob controle",
+  "rotulo": "Mês sob controle",
+  "horario_sugerido": "2026-12-30 12:00",
+  "slides": [
+    {
+      "tipo": "capa",
+      "chamada": "Gastos pequenos",
+      "titulo": "R$ 10 aqui, R$ 15 ali…\n__quanto dá no mês?__",
+      "sub": "Gasto pequeno some da memória. Do extrato, não.",
+      "ilustracao": "moedas"
+    },
+    {
+      "tipo": "passo",
+      "num": "1",
+      "titulo": "Escolha um gasto que se repete",
+      "texto": "Café, lanche, corrida de app, entrega. Um só, para começar.",
+      "icone": "lupa",
+      "ilustracao": "recibo"
+    },
+    {
+      "tipo": "passo",
+      "num": "2",
+      "titulo": "Faça a conta do mês",
+      "texto": "Valor × vezes por semana × 4 (um mês tem pouco mais de 4 semanas). Exemplo: R$ 12 × 5 × 4 = **R$ 240 por mês**.",
+      "icone": "calculadora",
+      "ilustracao": "carteira",
+      "dica": "Valores de exemplo. **Use os seus números.**",
+      "dica_icone": "lampada"
+    },
+    {
+      "tipo": "passo",
+      "num": "3",
+      "titulo": "E no ano?",
+      "texto": "Multiplique por 12. No exemplo: **R$ 2.880 no ano.**",
+      "icone": "calendario",
+      "ilustracao": "calendario"
+    },
+    {
+      "tipo": "passo",
+      "num": "4",
+      "titulo": "Decida, sem culpa",
+      "texto": "Manter, reduzir ou trocar é escolha sua. O ponto é **saber quanto custa.**",
+      "icone": "balanca",
+      "ilustracao": "lampada"
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Quer ver todos os gastos\n__somados no mês?__",
+      "texto": "Na Valorum, cada conta entra como custo fixo ou variável, com previsto e real.",
+      "acao": "Solicitar convite · link na bio",
+      "aviso": "Acesso por convite.",
+      "ilustracao": "celular"
+    }
+  ],
+  "legenda": "R$ 10 aqui, R$ 15 ali. Sozinho, parece pouco. Somado, nem sempre.\n\nFaça o teste com um gasto que se repete:\n1. Escolha um só: café, lanche, corrida de app, entrega.\n2. Conta do mês: valor × vezes por semana × 4 (um mês tem pouco mais de 4 semanas). Exemplo: R$ 12 × 5 × 4 = R$ 240 por mês.\n3. Conta do ano: × 12. No exemplo, R$ 2.880.\n4. Decida: manter, reduzir ou trocar é escolha sua. O ponto é saber quanto custa.\n\nOs valores são exemplos. Faça com os seus números.\n\nQual gasto pequeno mais aparece no seu mês? Responde aqui embaixo.\n\nSalve para fazer a conta depois e mande para quem vive dizendo \"é só um cafezinho\". Na Valorum, cada conta entra como custo fixo ou variável, com previsto e real. Convite pelo link na bio.",
+  "hashtags": [
+    "financaspessoais",
+    "controlefinanceiro",
+    "organizacaofinanceira",
+    "educacaofinanceira"
+  ],
+  "fontes": [
+    "Sem números de pesquisa. Valores de exemplo marcados.",
+    "MAPA_DE_AFIRMACOES.md (fixo/variável, previsto e real, OK; mesma frase das peças aprovadas da semana 1)"
+  ],
+  "story_adesivo": ""
+}

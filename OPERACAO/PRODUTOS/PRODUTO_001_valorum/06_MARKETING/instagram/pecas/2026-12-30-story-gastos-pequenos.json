@@ -1,0 +1,44 @@
+{
+  "id": "2026-12-30-story-gastos-pequenos",
+  "tema_titulo": "Qual gasto pequeno mais aparece",
+  "formato": "story",
+  "tema": "escuro",
+  "pilar": "Mês sob controle",
+  "rotulo": "Mês sob controle",
+  "horario_sugerido": "2026-12-30 09:00 (stories 1 e 2) e 13:00 (stories 3 e 4, depois do carrossel)",
+  "slides": [
+    {
+      "tipo": "capa",
+      "chamada": "Pergunta rápida",
+      "titulo": "Qual gasto pequeno\n__mais aparece__ no seu mês?",
+      "ilustracao": "moedas"
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Vote aqui embaixo",
+      "texto": "Sem valores, só o tipo de gasto.",
+      "icone": "enquete"
+    },
+    {
+      "tipo": "passo",
+      "titulo": "A conta está no feed",
+      "texto": "Hoje tem carrossel: R$ 12 × 5 × 4 = R$ 240 por mês. **Valores de exemplo.**",
+      "icone": "calculadora",
+      "ilustracao": "carteira"
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Quer ver o mês somado?",
+      "texto": "Você registra as contas, e o app faz as contas.",
+      "acao": "Solicitar convite · link na bio",
+      "aviso": "Acesso por convite.",
+      "ilustracao": "celular"
+    }
+  ],
+  "legenda": "",
+  "hashtags": [],
+  "fontes": [
+    "Sem números de pesquisa. Valores de exemplo marcados."
+  ],
+  "story_adesivo": "Story 2: enquete com 4 opções 'Qual gasto pequeno mais aparece?': 'Café e lanche' / 'Corrida de app' / 'Entrega de comida' / 'Outro'. Story 3: adesivo 'Compartilhar post' com o carrossel 2026-12-30-carrossel-gastos-pequenos (postar este story só depois do carrossel). Salvar no destaque 'Dicas'. Último story (4): adesivo de link para https://www.valorumdash.com.br com o texto \"Solicitar convite\"."
+}
