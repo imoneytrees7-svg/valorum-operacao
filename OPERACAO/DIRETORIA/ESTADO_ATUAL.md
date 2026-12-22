@@ -42,3 +42,9 @@ Infraestrutura implementada e validada (`OPERACAO/RELATORIO_VALIDACAO_FINAL.md`,
 - **Metas numéricas (`DIRETORIA/OBJETIVOS.md`):** N/D.
 - **Automação às 07:00 (`D-008`):** escolher opção A (Windows Task Scheduler + `ops.mjs rotina preparar pesquisa`), B (`/automation` no Antigravity) ou C (`claude` CLI).
 - **Segurança (arquivos protegidos — só o humano pode editar):** adicionar `"onFailure": "block"` ao hook em `.claude/settings.json` e corrigir `guardiao.mjs` (`catch` falhar fechado + falsos positivos).
+
+## Excluir convites no painel do administrador (22/12, pedido do humano)
+- Pedido: "coloque a opção de excluir convites, para que eu mantenha somente os que estão ativos"; só acrescentar, convidados não enviam convites (inalterado: painel e função exigem admin).
+- Código da função `valorum-invitations` (index.ts) recebido do humano; original guardado em `C:\Users\User\Documents\VALORUM\funcoes\valorum-invitations\original\`. Versão para colar: `...\funcoes\valorum-invitations\index.ts` (só acréscimos: função excluirConvite + ação delete_invite).
+- App: botão "Excluir convite" no painel (commit 03c57b5, branch candidata). Testes: npm test 170 de 170 (7 novos).
+- Falta: conferir `security.ts` (readBody) — pedido ao humano; depois, atualizar a função no Supabase (mudança em produção: precisa de pedido de aprovação) e publicar o site com o botão (novo pacote + aprovação). Ordem: função primeiro.
