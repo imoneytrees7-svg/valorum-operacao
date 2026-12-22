@@ -53,4 +53,4 @@ Infraestrutura implementada e validada (`OPERACAO/RELATORIO_VALIDACAO_FINAL.md`,
 - Pedido: "criar uma versão dark ... leve, mantendo a paleta ... botão na parte superior para alterar o tema".
 - Feito em `candidata` (ecb8615): `src/styles/tema-escuro.css` (~2 KB comprimido, só vale com html[data-theme=dark] e só no painel e janelas), `src/lib/tema.ts` (escolha guardada no aparelho, padrão claro), botão sol/lua no topo (App.tsx), rosca com cores por variável (Overview.tsx).
 - Testes: npm test 170 de 170; bateria no navegador 151 de 151 (nova suíte "Tema": botão, persistência, contraste WCAG de todos os textos visíveis no escuro em 5 seções, janela e 360 px); bateria inteira também com TEMA=escuro: 137 de 137. Pacote site-ecb8615: teste-site 12 de 12, bateria 151 de 151 em /login.
-- Pedido A-0008 (publicar site-ecb8615), AGUARDANDO. publicar.cmd usa esse pacote por padrão.
+- Pedido A-0008 APROVADO; **publicado pelo humano em 22/12/2026 18:33 UTC**; conferido no ar (assets/index-By06BG74.js com o tema; /, /privacidade e 404 iguais).
