@@ -58,5 +58,5 @@ Infraestrutura implementada e validada (`OPERACAO/RELATORIO_VALIDACAO_FINAL.md`,
 ## Texto de criptografia da página de vendas (22/12, pedido do humano)
 - Rodada 1 (texto "ponta a ponta"): REPROVADO pelo Revisor de Conformidade BR — lacuna I4 (senha da chave = senha do login, passa pelo serviço de login), §6.1 do E2EE_SINCRONIZACAO exige SEC-02 corrigida antes de divulgar cifra na nuvem.
 - Rodada 2 (correção mínima: tirar as frases "nuvem sem criptografia", manter "acesso técnico", acrescentar aviso do código de recuperação): APROVADO; ajustes I1/S1/S2 aplicados. MAPA_DE_AFIRMACOES linhas 27 e 27b.
-- Pacote site-ecb8615-v2 (só index.html da página de vendas muda), teste-site 12 de 12. Pedido A-0009, AGUARDANDO.
+- Pacote site-ecb8615-v2 (só index.html da página de vendas muda), teste-site 12 de 12. Pedido A-0009 APROVADO e publicado em 22/12 18:47 UTC pelo humano; conferido no ar: /, /login e /privacidade 200; o aviso de recuperação aparece 2 vezes; "ponta a ponta", "nem a Valorum" e "não para a cópia na nuvem" não aparecem; app sem mudança (index-By06BG74.js).
 - Futuro: divulgar a criptografia na nuvem exige SEC-02 (política de senha) e, idealmente, R1 (separar senha de login e chave), com nova revisão.
