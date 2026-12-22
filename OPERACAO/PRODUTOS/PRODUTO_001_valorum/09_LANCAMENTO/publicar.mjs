@@ -1,5 +1,5 @@
 // Publica a nova versão do Valorum na Vercel (projeto valorum-dash). Rodado pelo humano, no terminal dele.
-// Passos: confere o pedido A-0005 e o teste de migração, pergunta pela cópia do banco, faz login na Vercel,
+// Passos: confere o pedido de aprovação e o teste de migração, pergunta pela cópia do banco, faz login na Vercel,
 // gera uma PRÉVIA (endereço próprio, não mexe no site) e só põe no ar depois de você digitar PUBLICAR.
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
@@ -8,9 +8,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 const HERE=path.dirname(fileURLToPath(import.meta.url));
 const OPS=path.resolve(HERE,'../../../ops.mjs');
-// Uso: node publicar.mjs [pasta do pacote] [pedido]. Padrão: só o app (valorum-ba97dd5), pedido A-0005.
-const PKG=path.resolve(process.argv[2]||'C:\\Users\\User\\Documents\\VALORUM\\publicar\\valorum-ba97dd5');
-const PEDIDO=process.argv[3]||'A-0005';
+// Uso: node publicar.mjs [pasta do pacote] [pedido]. Padrão: site completo (página de vendas + app em /login), pedido A-0006.
+// O pacote só do app continua possível: node publicar.mjs C:\Users\User\Documents\VALORUM\publicar\valorum-ba97dd5 A-0005
+const PKG=path.resolve(process.argv[2]||'C:\\Users\\User\\Documents\\VALORUM\\publicar\\site-a914ea0-v3');
+const PEDIDO=process.argv[3]||'A-0006';
 const REPORT=path.resolve(HERE,'../08_QUALIDADE/teste-real/saida/resultado-real.md');
 const LOGF=path.join(HERE,'PUBLICACAO.md');
 const SITE='https://www.valorumdash.com.br';
@@ -26,6 +27,9 @@ if(!fs.existsSync(path.join(PKG,'.vercel','output','config.json')))stop('pacote 
 const legalPages=['index.html','privacidade.html'].map(f=>path.join(PKG,'.vercel','output','static',f)).filter(f=>fs.existsSync(f));
 if(fs.existsSync(path.join(PKG,'.vercel','output','static','login.html'))&&legalPages.some(f=>/data-pendente=/.test(fs.readFileSync(f,'utf8'))))stop('a página de vendas ainda tem pendências legais (veja os campos "a informar" e "Pendente" no rodapé e na política de privacidade).');
 if(PEDIDO==='A-0005'&&!PKG.endsWith('valorum-ba97dd5'))stop('o pedido A-0005 autoriza só o pacote valorum-ba97dd5.');
+if(PEDIDO==='A-0006'&&!PKG.endsWith('site-a914ea0-v3'))stop('o pedido A-0006 autoriza só o pacote site-a914ea0-v3.');
+const APPHTML=fs.existsSync(path.join(PKG,'.vercel','output','static','login.html'))?'login.html':'index.html';
+const APPPATH=APPHTML==='login.html'?'/login':'/';
 if(!fs.existsSync(REPORT))stop('não achei o resultado do teste de migração. Rode antes o teste com a 2ª conta.');
 const rep=fs.readFileSync(REPORT,'utf8');
 if(!/^- OK — Dados do site atual foram migrados/m.test(rep))stop('o último teste não conferiu a migração. Rode o teste com a 2ª conta de teste, que tem dados do site atual.');
@@ -48,7 +52,7 @@ const pre=vercel('deploy --prebuilt',{capture:true});
 const url=(pre.stdout||'').match(/https:\/\/\S+\.vercel\.app/)?.[0];
 if(pre.status!==0||!url)stop('a prévia não foi gerada.');
 note(`prévia gerada: ${url} (projeto ${proj.projectId})`);
-console.log(`\nPrévia: ${url}\nAbra no navegador e confira se a tela de login aparece com o visual do Valorum.`);
+console.log(APPPATH==='/login'?`\nPrévia: ${url}\nAbra no navegador: a página de vendas deve aparecer, e o botão Entrar deve abrir a tela de login (${url}/login).`:`\nPrévia: ${url}\nAbra no navegador e confira se a tela de login aparece com o visual do Valorum.`);
 console.log('Não entre com conta de cliente na prévia: as cotações da B3 só funcionam no endereço oficial.');
 if(await ask('\n3/3 Digite PUBLICAR para colocar esta versão no ar em www.valorumdash.com.br (ENTER para parar): ')!=='PUBLICAR'){note('parado antes de publicar');stop('você parou antes de publicar.');}
 const prod=vercel('deploy --prebuilt --prod',{capture:true});
@@ -56,9 +60,9 @@ if(prod.status!==0)stop('a Vercel recusou a publicação.');
 note('publicado em produção: '+((prod.stdout||'').match(/https:\/\/\S+/)?.[0]??'(sem endereço na saída)'));
 
 // Conferência: o site passou a servir o pacote novo, com os cabeçalhos de segurança?
-const want=fs.readFileSync(path.join(PKG,'.vercel','output','static','index.html'),'utf8').match(/assets\/index-[^"]+\.js/)[0];
+const want=fs.readFileSync(path.join(PKG,'.vercel','output','static',APPHTML),'utf8').match(/assets\/index-[^"]+\.js/)[0];
 let okSite=false,csp=false;
-for(let i=0;i<12&&!okSite;i++){try{const r=await fetch(SITE+'/?v='+Date.now(),{cache:'no-store'});okSite=(await r.text()).includes(want);csp=!!r.headers.get('content-security-policy');}catch{}if(!okSite)await new Promise(r=>setTimeout(r,5000));}
+for(let i=0;i<12&&!okSite;i++){try{const r=await fetch(SITE+APPPATH+'?v='+Date.now(),{cache:'no-store'});okSite=(await r.text()).includes(want);csp=!!r.headers.get('content-security-policy');}catch{}if(!okSite)await new Promise(r=>setTimeout(r,5000));}
 note(`conferência: site serve ${want}: ${okSite?'sim':'NÃO'}; cabeçalho CSP: ${csp?'sim':'NÃO'}`);
 console.log(okSite?`\nPRONTO: www.valorumdash.com.br já serve a versão nova${csp?'':' (ATENÇÃO: sem o cabeçalho de segurança CSP)'}.`:'\nATENÇÃO: a publicação terminou, mas o site ainda não mostra a versão nova. Avise a Diretoria.');
 console.log('Registro: '+LOGF);

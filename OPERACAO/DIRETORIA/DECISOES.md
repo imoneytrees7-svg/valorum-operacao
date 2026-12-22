@@ -70,3 +70,10 @@
 - **Site atual:** é substituído na mesma publicação. Quem usa o site recebe a versão nova ao recarregar (testado com o service worker do site no ar). **App 1.3.0:** não há APK/AAB/IPA gerado nem publicado (MOBILE_README); não há loja da qual retirar.
 - **Volta atrás:** a Vercel permite voltar à publicação anterior, mas contas já migradas não abrem no site antigo. Voltar só serve se ninguém tiver entrado na versão nova.
 - **Continua pendente:** A-0002 (F02 → F03 da assinatura), página de vendas (T-0019) e a função `valorum-b3` do servidor, que respondeu 503 no teste.
+
+## D-013 — Valorum: publicar o site completo sem endereço e sem termos de uso, por enquanto
+- **Data:** 2026-12-21 · **Decidido por:** humano ("Publica sem eles por enquanto, como o projeto ainda está em desenvolvimento estou fazendo esses processos legais").
+- **Contexto:** a página de vendas tinha três pendências legais marcadas (T-0019, bloqueante 5). O humano informou nome empresarial (68.288.824 VALORUM DASH), CNPJ (68.288.824/0001-42), e-mail (valorumdash@gmail.com) e uma política de privacidade temporária, e decidiu publicar sem o **endereço do fornecedor** e sem os **termos de uso** até concluir os processos legais.
+- **Alerta registrado:** o Decreto 7.962/2013 pede endereço físico em páginas de venda pela internet; a página hoje não vende (preço não definido, acesso por convite). A decisão jurídica é do humano; a Diretoria não emite parecer jurídico.
+- **O que se publica:** o pacote `C:\Users\User\Documents\VALORUM\publicar\site-a914ea0-v3` (página de vendas em /, app em /login, política em /privacidade), pedido `A-0006`. Substitui o pacote só do app (`A-0005`) como opção padrão de `publicar.cmd`; as condições de D-012 (teste de migração e cópia CSV) continuam valendo.
+- **Continua pendente:** endereço, termos de uso, revisão da política com advogado (citar a criptografia de ponta a ponta da nova versão e os serviços Google Fonts e cdnjs), advogado (CVM), INPI e autoria do emblema.
