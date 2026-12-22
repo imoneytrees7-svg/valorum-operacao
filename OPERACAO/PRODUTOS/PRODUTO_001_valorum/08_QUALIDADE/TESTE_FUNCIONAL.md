@@ -38,3 +38,8 @@ Primeira rodada completa: 86 verificações passaram e 5 falharam (F1 a F5). Dep
 - Rodada 3 (ba97dd5): 11 de 12 OK, agora com conta que já tinha chave e dados (aparelho novo, dois aparelhos, sem internet, conflito, novo login).
 - B3: a função valorum-b3 do servidor respondeu 503 em 5,7 s. O app mostrou "B3 indisponível no momento." sem travar. É falha da função no servidor, que é a mesma usada pelo site no ar; na rodada 1 ela passou de 10 s. O código da função não está disponível (N/D), então a causa não foi investigada.
 - Relatórios: `teste-real/saida/`.
+
+### Rodadas 4 e 5 (21/12, pacote do site completo, app em /login)
+- **Rodada 4 (2ª conta):** 11 de 12. A conta chegou sem dados do site atual na nuvem (a receita MigracaoTeste não subiu), então a migração não foi conferida. O teste passou a parar antes de cifrar quando a MigracaoTeste não está na nuvem.
+- **Rodada 5 (3ª conta):** 12 de 13. **Migração conferida no servidor real:** o registro sem cifra gravado pelo site atual apareceu na versão nova (MigracaoTeste visível) e ficou cifrado na nuvem. Única falha: função valorum-b3 do servidor respondeu 503 em 13,4 s (problema do servidor, também afeta o site atual; o app mostra "B3 indisponível no momento.").
+- Condição (1) de D-012 cumprida. Resultados: `teste-real/saida/resultado-real-rodada4.md` e `-rodada5.md`.
