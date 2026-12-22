@@ -7,15 +7,67 @@
   "pilar": "Por dentro da Valorum",
   "horario_sugerido": "2026-12-28 11:10",
   "slides": [
-    {"tipo": "capa", "chamada": "Acesso por convite", "titulo": "Como pedir o seu\n**convite em 3 passos**", "sub": "Individual. Cada pedido é analisado antes da liberação."},
-    {"tipo": "texto", "num": "01", "titulo": "Solicite o convite", "texto": "Em valorumdash.com.br, escolha **Solicitar convite**, cadastre-se e confirme o seu e-mail."},
-    {"tipo": "texto", "num": "02", "titulo": "Peça o acesso", "texto": "Entre e toque em **Solicitar acesso**. O pedido é analisado antes da liberação."},
-    {"tipo": "texto", "num": "03", "titulo": "Escolha seu usuário", "texto": "Com o pedido aprovado, escolha o seu nome de usuário e comece a registrar o mês."},
-    {"tipo": "lista", "titulo": "Perguntas rápidas", "itens": ["Quanto custa? O preço ainda não foi definido.", "Pedir convite gera cobrança? Não.", "Precisa da senha do banco? Não."]},
-    {"tipo": "cta", "titulo": "Pronto para começar?", "acao": "Solicitar convite · link na bio", "aviso": "Conta individual, liberada por convite e com e-mail confirmado."}
+    {
+      "tipo": "capa",
+      "chamada": "Acesso por convite",
+      "titulo": "passos para pedir\n__o seu convite__",
+      "sub": "Individual. Cada pedido é analisado antes da liberação.",
+      "numero": "3",
+      "ilustracao": "convite"
+    },
+    {
+      "tipo": "passo",
+      "num": "1",
+      "titulo": "Solicite o convite",
+      "texto": "Em valorumdash.com.br, escolha **Solicitar convite**, cadastre-se e confirme o seu e-mail.",
+      "icone": "convite",
+      "ilustracao": "convite"
+    },
+    {
+      "tipo": "passo",
+      "num": "2",
+      "titulo": "Peça o acesso",
+      "texto": "Entre e toque em **Solicitar acesso**. O pedido é analisado antes da liberação.",
+      "icone": "check",
+      "ilustracao": "lupa"
+    },
+    {
+      "tipo": "passo",
+      "num": "3",
+      "titulo": "Escolha seu usuário",
+      "texto": "Com o pedido aprovado, escolha o seu nome de usuário e comece a registrar o mês.",
+      "icone": "pessoa",
+      "ilustracao": "celular"
+    },
+    {
+      "tipo": "lista",
+      "titulo": "Perguntas rápidas",
+      "itens": [
+        "Quanto custa? O preço ainda não foi definido.",
+        "Pedir convite gera cobrança? Não.",
+        "Precisa da senha do banco? Não."
+      ],
+      "icone": "pergunta"
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Pronto para começar?",
+      "acao": "Solicitar convite · link na bio",
+      "aviso": "Conta individual, liberada por convite e com e-mail confirmado.",
+      "ilustracao": "celular"
+    }
   ],
   "legenda": "Viu a Valorum e ficou na dúvida de como entrar? São 3 passos.\n\n1. Em valorumdash.com.br, escolha \"Solicitar convite\", cadastre-se e confirme o seu e-mail.\n2. Entre e toque em \"Solicitar acesso\". Cada pedido é analisado antes da liberação.\n3. Com o pedido aprovado, escolha o seu nome de usuário e comece a registrar o mês.\n\nPerguntas que sempre aparecem:\n- Quanto custa? O preço ainda não foi definido.\n- Pedir convite gera cobrança? Não.\n- Precisa informar a senha do banco? Não. Você registra seus lançamentos, sem conectar conta bancária.\n\nFicou alguma dúvida sobre o acesso? Pergunte aqui nos comentários que a gente responde.\n\nManda este post para quem vive dizendo que vai organizar as contas \"semana que vem\". O link para pedir convite está na bio.",
-  "hashtags": ["controlefinanceiro", "appdefinancas", "financaspessoais", "valorum"],
-  "fontes": ["MAPA_DE_AFIRMACOES.md, linhas 5, 6, 7, 8, 9 e 10 (status OK em 21/12/2026)", "https://www.valorumdash.com.br (etapas de landing/index.html; site observado no mapa em 21/12/2026)"],
-  "story_adesivo": ""
+  "hashtags": [
+    "controlefinanceiro",
+    "appdefinancas",
+    "financaspessoais",
+    "valorum"
+  ],
+  "fontes": [
+    "MAPA_DE_AFIRMACOES.md, linhas 5, 6, 7, 8, 9 e 10 (status OK em 21/12/2026)",
+    "https://www.valorumdash.com.br (etapas de landing/index.html; site observado no mapa em 21/12/2026)"
+  ],
+  "story_adesivo": "",
+  "rotulo": "Por dentro da Valorum"
 }

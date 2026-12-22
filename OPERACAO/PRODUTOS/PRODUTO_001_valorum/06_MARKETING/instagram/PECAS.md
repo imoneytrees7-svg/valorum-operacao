@@ -55,9 +55,13 @@ node gerar-pecas.mjs pecas/<arquivo>.json # só uma
 }
 ```
 
-**Tipos de slide:** `capa` (título grande), `texto` (passo numerado), `lista` (até 5 itens), `dado` (número grande + fonte obrigatória), `tela` (captura do app com valores de exemplo), `cta` (chamada final).
+**Modelo visual v2 (22/12/2026, a partir das 4 referências enviadas pelo humano):** título forte em Space Grotesk com destaque em itálico serifado dourado; ícone dentro de círculo; passos numerados com barra dourada; ilustração do assunto (desenhada em código, `arte/ilustracoes.mjs`, sem imagens de terceiros) com halo e anéis dourados; faixa de dica na base; selo de rótulo e contador no topo; listras douradas nos cards brancos; capas de destaque com círculo azul-marinho e miolo claro.
 
-**Destaques no texto:** `**trecho**` fica dourado. `\n` quebra a linha.
+**Tipos de slide:** `capa` (título grande; `numero` opcional gigante ao lado), `passo` (ícone + "1. título" + texto + ilustração + dica), `texto` (igual ao passo, sem número), `lista` (até 5 itens numerados), `dado` (número grande + fonte obrigatória), `tela` (captura do app com valores de exemplo), `cta` (ilustração + título + botão "… link na bio" + "Siga a Valorum" + "Salve este post").
+
+**Campos visuais de cada slide:** `ilustracao` (cartao, calendario, carro, casa, mochila, moedas, cofrinho, carteira, prancheta, celular, grafico, cadeado, escudo, convite, alvo, recibo, lupa, balanca, presente, relogio, calculadora, lampada, ano, pergunta), `icone` (carteira, cartao, calendario, alvo, grafico, cadeado, lista, lupa, moeda, casa, carro, escola, relogio, lampada, convite, check, olho, salvar, pessoa, presente, balanca, calculadora, pergunta, enquete), `dica` + `dica_icone` (faixa na base). Na peça: `rotulo` (selo no topo, normalmente o pilar). Quando o @ do perfil estiver confirmado, crie `marca.json` com `{"arroba": "@..."}` e o CTA passa a dizer "Siga @...".
+
+**Destaques no texto:** `**trecho**` fica dourado; `__trecho__` fica em itálico serifado dourado; `\n` quebra a linha.
 
 **Regras:**
 - Capa com no máximo ~8 palavras no título. Texto de slide com no máximo 3 linhas.

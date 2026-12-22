@@ -10,14 +10,17 @@
     {
       "tipo": "capa",
       "chamada": "Prazer, Valorum",
-      "titulo": "Seu mês e seu patrimônio\n**na mesma tela.**",
-      "sub": "Controle financeiro e patrimonial pessoal, visual e sem planilha."
+      "titulo": "Seu mês e seu patrimônio\n__na mesma tela.__",
+      "sub": "Controle financeiro e patrimonial pessoal, visual e sem planilha.",
+      "ilustracao": "celular"
     },
     {
-      "tipo": "texto",
-      "num": "01",
+      "tipo": "passo",
+      "num": "1",
       "titulo": "Você registra",
-      "texto": "Receitas, custos fixos, custos variáveis e compras parceladas, com o **previsto** e o **real**."
+      "texto": "Receitas, custos fixos, custos variáveis e compras parceladas, com o **previsto** e o **real**.",
+      "icone": "carteira",
+      "ilustracao": "recibo"
     },
     {
       "tipo": "tela",
@@ -40,14 +43,16 @@
         "Cartão e parcelas, explicados",
         "Contas do ano: IPVA, IPTU, escola",
         "Como a Valorum funciona por dentro"
-      ]
+      ],
+      "icone": "lista"
     },
     {
       "tipo": "cta",
       "titulo": "Quer ver o seu mês assim?",
       "texto": "Acesso individual, por convite.",
       "acao": "Solicitar convite · link na bio",
-      "aviso": "Não é banco nem instituição financeira. Preço ainda não definido; pedir convite não gera cobrança."
+      "aviso": "Não é banco nem instituição financeira. Preço ainda não definido; pedir convite não gera cobrança.",
+      "ilustracao": "convite"
     }
   ],
   "legenda": "Seu mês e seu patrimônio na mesma tela, sem planilha e sem fórmula.\n\nA Valorum é um app de controle financeiro e patrimonial pessoal. Funciona assim:\n\n1. Você registra receitas, custos fixos, custos variáveis e compras parceladas, com o previsto e o real de cada item.\n2. O app faz as contas e monta os gráficos: distribuição da renda e sobra do mês.\n3. O consolidado mostra os 12 meses do ano em uma tabela, com renda, gastos, patrimônio e saldo de cada mês.\n\nAqui no perfil a gente fala de organização do mês, cartão e parcelas e das contas que pesam no ano. Sem promessa e sem fórmula mágica: só o passo a passo, com fonte.\n\nO que você mais quer entender sobre o seu dinheiro em 2027? Conta aqui nos comentários.\n\nSalve este post para voltar quando quiser. Acesso por convite: link na bio.\n\nAs telas usam valores de exemplo. A Valorum não é banco nem instituição financeira. O conteúdo deste perfil é educativo e não é recomendação de investimento.",
@@ -61,5 +66,6 @@
     "MAPA_DE_AFIRMACOES.md, linhas 1, 2, 6, 10, 11, 12, 18 e 19 (status OK em 21/12/2026)",
     "https://www.valorumdash.com.br (textos de landing/index.html; site observado no mapa em 21/12/2026)"
   ],
-  "story_adesivo": ""
+  "story_adesivo": "",
+  "rotulo": "Por dentro da Valorum"
 }

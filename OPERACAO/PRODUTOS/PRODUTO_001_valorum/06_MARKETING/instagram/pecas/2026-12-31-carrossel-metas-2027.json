@@ -9,22 +9,25 @@
     {
       "tipo": "capa",
       "chamada": "Metas de 2027",
-      "titulo": "Meta boa é meta\n**revisitada**",
-      "sub": "Um jeito simples de não esquecer o que você planejou."
+      "titulo": "Meta boa é meta\n__revisitada.__",
+      "sub": "Um jeito simples de não esquecer o que você planejou.",
+      "ilustracao": "alvo"
     },
     {
       "tipo": "dado",
       "chamada": "O dado",
       "numero": "4 em 10",
       "texto": "brasileiros revisitam os planos financeiros feitos no começo do ano.",
-      "fonte": "Serasa, julho/2025"
+      "fonte": "Serasa, julho/2025",
+      "ilustracao": "lupa"
     },
     {
       "tipo": "dado",
       "chamada": "E para 2027",
       "numero": "20%",
       "texto": "querem **controlar melhor o orçamento** e os gastos.",
-      "fonte": "Serasa/Opinion Box, via imprensa, 14/12/2026"
+      "fonte": "Serasa/Opinion Box, via imprensa, 14/12/2026",
+      "ilustracao": "grafico"
     },
     {
       "tipo": "lista",
@@ -35,13 +38,17 @@
         "Revisão marcada no fim de cada mês",
         "Na revisão: previsto x real",
         "Ajuste a meta sem culpa"
-      ]
+      ],
+      "icone": "alvo"
     },
     {
-      "tipo": "texto",
-      "num": "01",
+      "tipo": "passo",
       "titulo": "Uma revisão curta por mês",
-      "texto": "Compare o que você planejou com o que aconteceu. **A conversa é com os números, não com a culpa.**"
+      "texto": "Compare o que você planejou com o que aconteceu. **A conversa é com os números, não com a culpa.**",
+      "icone": "relogio",
+      "ilustracao": "relogio",
+      "dica": "Marque a revisão no **fim de cada mês**.",
+      "dica_icone": "calendario"
     },
     {
       "tipo": "tela",
@@ -55,7 +62,8 @@
       "titulo": "Quer revisitar com o ano na frente?",
       "texto": "O consolidado da Valorum mostra os 12 meses em uma tabela.",
       "acao": "Solicitar convite · link na bio",
-      "aviso": "Acesso por convite."
+      "aviso": "Acesso por convite.",
+      "ilustracao": "celular"
     }
   ],
   "legenda": "Fazer a meta é fácil. O difícil é lembrar dela em março.\n\nSegundo a Serasa, só 4 em cada 10 brasileiros revisitam os planos financeiros definidos no começo do ano. E, para 2027, 20% dizem que querem controlar melhor o orçamento e os gastos.\n\nComo escrever uma meta que dá para revisitar:\n1. Com número e prazo. Exemplo: guardar R$ 200 por mês até junho.\n2. Uma meta principal, no máximo três.\n3. Revisão marcada na agenda: último dia de cada mês.\n4. Na revisão, compare o previsto com o real.\n5. Se a vida mudou, ajuste a meta. Sem culpa.\n\nQual é a sua meta de dinheiro para 2027? Escreve aqui embaixo, sem valores nem dados pessoais.\n\nSalve este post e abra de novo no fim de janeiro. Na Valorum, o consolidado mostra os 12 meses do ano em uma tabela, com renda, gastos, patrimônio e saldo de cada mês. Convite pelo link na bio.\n\nBoa virada para você!",
@@ -70,5 +78,6 @@
     "https://muitainformacao.com.br/negocios/39-dos-brasileiros-querem-limpar-o-nome-ou-negociar-dividas-em-2027-aponta-serasa/ (Serasa/Opinion Box, publ. 14/12/2026; acesso em 22/12/2026, via pesquisa T-0026, F7)",
     "MAPA_DE_AFIRMACOES.md, linhas 11 e 12 (OK)"
   ],
-  "story_adesivo": ""
+  "story_adesivo": "",
+  "rotulo": "Mês sob controle"
 }

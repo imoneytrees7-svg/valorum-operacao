@@ -9,24 +9,29 @@
     {
       "tipo": "texto",
       "titulo": "Você sabe quanto custa um mês da sua vida?",
-      "texto": "Vote aqui embaixo."
+      "texto": "Vote aqui embaixo.",
+      "icone": "enquete"
     },
     {
-      "tipo": "texto",
+      "tipo": "passo",
       "titulo": "A conta em 2 linhas",
-      "texto": "Custos fixos + custos variáveis = **o custo do seu mês**."
+      "texto": "Custos fixos + custos variáveis = **o custo do seu mês**.",
+      "icone": "calculadora",
+      "ilustracao": "calculadora"
     },
     {
       "tipo": "texto",
       "titulo": "Exemplo",
-      "texto": "R$ 2.200 de fixos + R$ 1.300 de variáveis = R$ 3.500 por mês. O passo a passo está no feed."
+      "texto": "R$ 2.200 de fixos + R$ 1.300 de variáveis = R$ 3.500 por mês. O passo a passo está no feed.",
+      "icone": "moeda"
     },
     {
       "tipo": "cta",
       "titulo": "Quer ver esse número sem planilha?",
       "texto": "Você registra fixos e variáveis, e o app faz as contas.",
       "acao": "Solicitar convite · link na bio",
-      "aviso": "Acesso por convite."
+      "aviso": "Acesso por convite.",
+      "ilustracao": "celular"
     }
   ],
   "legenda": "",
@@ -34,5 +39,6 @@
   "fontes": [
     "Sem números de pesquisa. Valores do story 3 são exemplo."
   ],
-  "story_adesivo": "Story 1: enquete com as opções 'Sei de cabeça' / 'Mais ou menos' / 'Não faço ideia'. Story 3: adesivo 'Compartilhar post' com o carrossel 2027-01-02-carrossel-custo-do-mes. Salvar no destaque 'Patrimônio'. Último story (4): adesivo de link para https://www.valorumdash.com.br com o texto \"Solicitar convite\"."
+  "story_adesivo": "Story 1: enquete com as opções 'Sei de cabeça' / 'Mais ou menos' / 'Não faço ideia'. Story 3: adesivo 'Compartilhar post' com o carrossel 2027-01-02-carrossel-custo-do-mes. Salvar no destaque 'Patrimônio'. Último story (4): adesivo de link para https://www.valorumdash.com.br com o texto \"Solicitar convite\".",
+  "rotulo": "Reserva e patrimônio"
 }

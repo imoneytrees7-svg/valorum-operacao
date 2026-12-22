@@ -9,24 +9,29 @@
     {
       "tipo": "capa",
       "chamada": "Pergunta rápida",
-      "titulo": "Você anota o que\n**planeja gastar?**"
+      "titulo": "Você anota o que\n__planeja gastar?__",
+      "ilustracao": "prancheta"
     },
     {
-      "tipo": "texto",
+      "tipo": "passo",
       "titulo": "Previsto x real",
-      "texto": "Previsto é o que você planeja. Real é o que aconteceu. **A diferença conta a história do mês.**"
+      "texto": "Previsto é o que você planeja. Real é o que aconteceu. **A diferença conta a história do mês.**",
+      "icone": "balanca",
+      "ilustracao": "balanca"
     },
     {
       "tipo": "texto",
       "titulo": "Isso ou aquilo?",
-      "texto": "Como você controla o seu dinheiro hoje? Vote aqui embaixo."
+      "texto": "Como você controla o seu dinheiro hoje? Vote aqui embaixo.",
+      "icone": "enquete"
     },
     {
       "tipo": "cta",
       "titulo": "Previsto e real, lado a lado",
       "texto": "Na Valorum, cada conta tem o previsto e o real.",
       "acao": "Solicitar convite · link na bio",
-      "aviso": "Acesso por convite."
+      "aviso": "Acesso por convite.",
+      "ilustracao": "celular"
     }
   ],
   "legenda": "",
@@ -34,5 +39,6 @@
   "fontes": [
     "Sem números. Conceito de previsto e real: MAPA_DE_AFIRMACOES.md, linha 11 (OK)"
   ],
-  "story_adesivo": "Story 3: enquete com 4 opções 'Como você controla hoje?': 'Caderno' / 'Planilha' / 'App' / 'Na cabeça'. O resultado alimenta o carrossel de 10/01 (caderno, planilha ou app). Salvar no destaque 'Meses'. Último story (4): adesivo de link para https://www.valorumdash.com.br com o texto \"Solicitar convite\"."
+  "story_adesivo": "Story 3: enquete com 4 opções 'Como você controla hoje?': 'Caderno' / 'Planilha' / 'App' / 'Na cabeça'. O resultado alimenta o carrossel de 10/01 (caderno, planilha ou app). Salvar no destaque 'Meses'. Último story (4): adesivo de link para https://www.valorumdash.com.br com o texto \"Solicitar convite\".",
+  "rotulo": "Mês sob controle"
 }

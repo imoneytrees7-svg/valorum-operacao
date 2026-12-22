@@ -9,24 +9,29 @@
     {
       "tipo": "capa",
       "chamada": "Último dia de 2026",
-      "titulo": "Antes da virada,\n**uma pergunta só**"
+      "titulo": "Antes da virada,\n**uma pergunta só**",
+      "ilustracao": "ano"
     },
     {
       "tipo": "texto",
       "titulo": "Qual é a sua meta de dinheiro para 2027?",
-      "texto": "Responda na caixinha. Não precisa colocar valores nem dados pessoais."
+      "texto": "Responda na caixinha. Não precisa colocar valores nem dados pessoais.",
+      "icone": "pergunta"
     },
     {
-      "tipo": "texto",
+      "tipo": "passo",
       "titulo": "Dica para amanhã",
-      "texto": "Escreva a meta com número e prazo. Exemplo: guardar R$ 200 por mês até junho."
+      "texto": "Escreva a meta com número e prazo. Exemplo: guardar R$ 200 por mês até junho.",
+      "icone": "lampada",
+      "ilustracao": "alvo"
     },
     {
       "tipo": "cta",
       "titulo": "Comece 2027 com o mês na tela",
       "texto": "Controle financeiro pessoal, visual e sem planilha.",
       "acao": "Solicitar convite · link na bio",
-      "aviso": "Acesso por convite."
+      "aviso": "Acesso por convite.",
+      "ilustracao": "convite"
     }
   ],
   "legenda": "",
@@ -34,5 +39,6 @@
   "fontes": [
     "Sem números de pesquisa. Valor do story 3 é exemplo."
   ],
-  "story_adesivo": "Story 2: caixinha de perguntas com o texto 'Minha meta de dinheiro para 2027 é...'. Ao repostar respostas, nunca mostrar o nome de quem respondeu. Story 3: adesivo 'Compartilhar post' com o carrossel 2026-12-31-carrossel-metas-2027. Salvar no destaque 'Meses'. Último story (4): adesivo de link para https://www.valorumdash.com.br com o texto \"Solicitar convite\"."
+  "story_adesivo": "Story 2: caixinha de perguntas com o texto 'Minha meta de dinheiro para 2027 é...'. Ao repostar respostas, nunca mostrar o nome de quem respondeu. Story 3: adesivo 'Compartilhar post' com o carrossel 2026-12-31-carrossel-metas-2027. Salvar no destaque 'Meses'. Último story (4): adesivo de link para https://www.valorumdash.com.br com o texto \"Solicitar convite\".",
+  "rotulo": "Mês sob controle"
 }

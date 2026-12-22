@@ -9,8 +9,9 @@
     {
       "tipo": "capa",
       "chamada": "Feliz 2027",
-      "titulo": "Ano novo,\n**mês novo**",
-      "sub": "Três coisas para anotar hoje, sem pressa."
+      "titulo": "Ano novo,\n__mês novo.__",
+      "sub": "Três coisas para anotar hoje, sem pressa.",
+      "ilustracao": "ano"
     },
     {
       "tipo": "lista",
@@ -19,19 +20,22 @@
         "Quanto entra em janeiro",
         "Contas fixas e vencimentos",
         "Contas extras do início do ano"
-      ]
+      ],
+      "icone": "lista"
     },
     {
       "tipo": "texto",
       "titulo": "Já anotou?",
-      "texto": "Toque no adesivo quando terminar a sua lista."
+      "texto": "Toque no adesivo quando terminar a sua lista.",
+      "icone": "check"
     },
     {
       "tipo": "cta",
       "titulo": "Sua lista em um lugar só",
       "texto": "Você registra as contas, e o app faz as contas.",
       "acao": "Solicitar convite · link na bio",
-      "aviso": "Acesso por convite."
+      "aviso": "Acesso por convite.",
+      "ilustracao": "prancheta"
     }
   ],
   "legenda": "",
@@ -39,5 +43,6 @@
   "fontes": [
     "Sem números."
   ],
-  "story_adesivo": "Story 3: adesivo de emoji deslizante (barra) com a pergunta 'Quanto da lista você já fez?'. Opcional: adesivo 'Compartilhar post' com o carrossel 2026-12-29-carrossel-contas-de-janeiro. Salvar no destaque 'Meses'. Último story (4): adesivo de link para https://www.valorumdash.com.br com o texto \"Solicitar convite\"."
+  "story_adesivo": "Story 3: adesivo de emoji deslizante (barra) com a pergunta 'Quanto da lista você já fez?'. Opcional: adesivo 'Compartilhar post' com o carrossel 2026-12-29-carrossel-contas-de-janeiro. Salvar no destaque 'Meses'. Último story (4): adesivo de link para https://www.valorumdash.com.br com o texto \"Solicitar convite\".",
+  "rotulo": "Mês sob controle"
 }

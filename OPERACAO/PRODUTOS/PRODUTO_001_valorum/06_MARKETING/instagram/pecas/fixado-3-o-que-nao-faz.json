@@ -10,8 +10,9 @@
     {
       "tipo": "capa",
       "chamada": "Privacidade",
-      "titulo": "O que a Valorum\n**não faz**",
-      "sub": "Saber o que um app não faz também é proteção."
+      "titulo": "O que a Valorum\n__não faz__",
+      "sub": "Saber o que um app não faz também é proteção.",
+      "ilustracao": "escudo"
     },
     {
       "tipo": "lista",
@@ -21,32 +22,40 @@
         "conecta sua conta bancária",
         "guarda nem movimenta dinheiro",
         "emite cartão nem faz transações"
-      ]
+      ],
+      "icone": "cadeado"
     },
     {
-      "tipo": "texto",
-      "num": "01",
+      "tipo": "passo",
+      "num": "1",
       "titulo": "Quem registra é você",
-      "texto": "Nada é puxado da sua conta bancária. **Você decide o que registrar.**"
+      "texto": "Nada é puxado da sua conta bancária. **Você decide o que registrar.**",
+      "icone": "pessoa",
+      "ilustracao": "prancheta"
     },
     {
-      "tipo": "texto",
-      "num": "02",
+      "tipo": "passo",
+      "num": "2",
       "titulo": "Cartão sem número completo",
-      "texto": "Para cadastrar um cartão, o app pede só os **quatro últimos dígitos**."
+      "texto": "Para cadastrar um cartão, o app pede só os **quatro últimos dígitos**.",
+      "icone": "cartao",
+      "ilustracao": "cartao"
     },
     {
-      "tipo": "texto",
-      "num": "03",
+      "tipo": "passo",
+      "num": "3",
       "titulo": "Cópia no aparelho, criptografada",
-      "texto": "A cópia guardada no aparelho é criptografada com uma chave derivada da sua senha. Hoje o cadastro aceita senhas de 6 a 8 caracteres, e uma senha curta reduz essa proteção."
+      "texto": "A cópia guardada no aparelho é criptografada com uma chave derivada da sua senha. Hoje o cadastro aceita senhas de 6 a 8 caracteres, e uma senha curta reduz essa proteção.",
+      "icone": "cadeado",
+      "ilustracao": "cadeado"
     },
     {
       "tipo": "cta",
       "titulo": "Quer ler os detalhes?",
       "texto": "A política de privacidade está em valorumdash.com.br/privacidade.",
       "acao": "Solicitar convite · link na bio",
-      "aviso": "Acesso por convite."
+      "aviso": "Acesso por convite.",
+      "ilustracao": "escudo"
     }
   ],
   "legenda": "Antes de pôr suas finanças num app, vale perguntar: o que ele NÃO faz?\n\nA Valorum:\n- não pede a senha do seu banco;\n- não conecta sua conta bancária: você registra seus lançamentos;\n- não guarda nem movimenta dinheiro;\n- não emite cartão nem faz transações.\n\nNo cartão, o app pede só os quatro últimos dígitos.\n\nSobre os dados: a cópia guardada no aparelho é criptografada com uma chave derivada da sua senha. Para sincronizar, uma cópia vai para a nuvem, vinculada à sua conta, e quem opera o serviço tem acesso técnico a ela. Você pode desligar a sincronização automática no app. E guarde o código de recuperação que o app mostra no primeiro acesso à versão atual: se você perder a senha e também esse código, os dados da nuvem não poderão ser recuperados.\n\nHoje o cadastro aceita senhas de 6 a 8 caracteres, e uma senha curta reduz essa proteção. Use uma senha que você não usa em outros serviços.\n\nQual é a sua maior dúvida sobre privacidade em apps de finanças? Deixa nos comentários.\n\nSalve para consultar depois. Política de privacidade em valorumdash.com.br/privacidade e convite pelo link na bio.",
@@ -61,5 +70,6 @@
     "https://www.valorumdash.com.br (seção Privacidade e perguntas frequentes; textos de landing/index.html, publicada conforme commit cb40693)",
     "https://www.valorumdash.com.br/privacidade (política publicada com A-0006, conforme mapa linha 31; não aberta nesta tarefa)"
   ],
-  "story_adesivo": ""
+  "story_adesivo": "",
+  "rotulo": "Por dentro da Valorum"
 }

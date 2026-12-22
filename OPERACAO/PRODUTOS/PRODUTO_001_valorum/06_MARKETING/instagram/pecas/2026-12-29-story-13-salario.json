@@ -11,29 +11,35 @@
       "chamada": "O 13º já foi?",
       "numero": "28%",
       "texto": "já gastaram o 13º **sem planejamento** e ficaram sem dinheiro para contas importantes.",
-      "fonte": "Serasa/Opinion Box, 2.050 pessoas, out/2026 (publicado em nov/2026)"
+      "fonte": "Serasa/Opinion Box, 2.050 pessoas, out/2026 (publicado em nov/2026)",
+      "ilustracao": "presente"
     },
     {
-      "tipo": "texto",
+      "tipo": "passo",
       "titulo": "Se sobrou algo, separe já",
-      "texto": "Antes de janeiro: reserve o que vai para IPVA, IPTU e material escolar."
+      "texto": "Antes de janeiro: reserve o que vai para IPVA, IPTU e material escolar.",
+      "icone": "moeda",
+      "ilustracao": "cofrinho"
     },
     {
       "tipo": "texto",
       "titulo": "E o seu 13º?",
-      "texto": "Vote aqui embaixo. Sem julgamento."
+      "texto": "Vote aqui embaixo. Sem julgamento.",
+      "icone": "enquete"
     },
     {
-      "tipo": "cta",
+      "tipo": "passo",
       "titulo": "Passo a passo no feed",
-      "texto": "Hoje tem carrossel: como pôr as contas de janeiro no papel."
+      "texto": "Hoje tem carrossel: como pôr as contas de janeiro no papel.",
+      "icone": "grafico"
     },
     {
       "tipo": "cta",
       "titulo": "Quer ver janeiro em uma tela?",
       "texto": "Na Valorum, cada conta entra como custo fixo ou variável, com previsto e real.",
       "acao": "Solicitar convite · link na bio",
-      "aviso": "Acesso por convite."
+      "aviso": "Acesso por convite.",
+      "ilustracao": "celular"
     }
   ],
   "legenda": "",
@@ -41,5 +47,6 @@
   "fontes": [
     "https://www.serasa.com.br/imprensa/4-em-cada-10-pretendem-usar-13o-salario-para-pagar-dividas-revela-serasa/ (Serasa/Opinion Box, campo de 16 a 20/10/2026, 2.050 pessoas, publ. nov/2026; acesso em 22/12/2026, via pesquisa T-0026, F12)"
   ],
-  "story_adesivo": "Story 3: enquete 'Seu 13º já foi?' com as opções 'Já foi todo' / 'Ainda tenho uma parte'. Story 4: adesivo 'Compartilhar post' com o carrossel 2026-12-29-carrossel-contas-de-janeiro (postar este story só depois do carrossel). Salvar no destaque 'Dicas'. Último story (5): adesivo de link para https://www.valorumdash.com.br com o texto \"Solicitar convite\"."
+  "story_adesivo": "Story 3: enquete 'Seu 13º já foi?' com as opções 'Já foi todo' / 'Ainda tenho uma parte'. Story 4: adesivo 'Compartilhar post' com o carrossel 2026-12-29-carrossel-contas-de-janeiro (postar este story só depois do carrossel). Salvar no destaque 'Dicas'. Último story (5): adesivo de link para https://www.valorumdash.com.br com o texto \"Solicitar convite\".",
+  "rotulo": "Calendário do bolso"
 }
