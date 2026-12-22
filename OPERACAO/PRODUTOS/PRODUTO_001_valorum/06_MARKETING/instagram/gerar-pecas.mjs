@@ -155,7 +155,7 @@ function slideHTML(peca, s, i, total) {
       centro = true;
       corpo = `${s.ilustracao ? ilustra(s.ilustracao, 'ilus fluxo') : ''}${chamada}<h2>${rico(s.titulo)}</h2>${s.texto ? `<p class="txt" style="margin-left:auto;margin-right:auto">${rico(s.texto)}</p>` : ''}
 <span class="botao">${esc(s.acao)}${icone('seta')}</span>
-<div class="acoes"><span class="pill">${icone('pessoa')}${esc(s.seguir || SEGUIR)}</span>${story ? '' : `<span class="pill">${icone('salvar')}Salve este post</span>`}</div>${s.aviso ? `<p class="aviso">${rico(s.aviso)}</p>` : ''}`;
+<div class="acoes"><span class="pill" style="text-transform:none;letter-spacing:.02em">${icone('pessoa')}${esc(s.seguir || SEGUIR)}</span>${story ? '' : `<span class="pill">${icone('salvar')}Salve este post</span>`}</div>${s.aviso ? `<p class="aviso">${rico(s.aviso)}</p>` : ''}`;
       break;
     default:
       throw new Error(`${peca.id}: tipo de slide desconhecido "${s.tipo}"`);
