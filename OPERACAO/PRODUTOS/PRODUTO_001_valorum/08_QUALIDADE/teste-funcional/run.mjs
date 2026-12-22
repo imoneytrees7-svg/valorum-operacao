@@ -60,6 +60,8 @@ const browser=await chromium.launch({channel:'msedge',headless:true});
 const brl=s=>s.replace(/\u00a0/g,' ');
 async function device(st,opts={}){
   const ctx=await browser.newContext({baseURL:BASE,locale:'pt-BR',timezoneId:'America/Sao_Paulo',serviceWorkers:'block',viewport:{width:1360,height:900},acceptDownloads:true,...opts});
+  // TEMA=escuro: roda tudo com o tema escuro escolhido (o app guarda a escolha em localStorage).
+  if(process.env.TEMA==='escuro')await ctx.addInitScript(()=>{try{localStorage.setItem('valorum-tema','escuro');}catch{}});
   await ctx.route('**/*',r=>{const url=r.request().url();if(url.startsWith(BASE)||url.startsWith('data:')||url.startsWith('blob:'))return r.continue();if(url.startsWith(SUPA))return st.handle(r);st.external.push(url);return r.abort();});
   const page=await ctx.newPage();page.setDefaultTimeout(8000);page.errors=[];
   page.on('pageerror',e=>page.errors.push('pageerror: '+e.message));
@@ -237,6 +239,38 @@ suite('Aviso revisar',async({st,dev,check})=>{
     st.docs.set(k,old);await p.locator('.v-sync').click();await has(p,'versão mais antiga',10000);
     await quick(p,'expense',{value:4,desc:'Tres'});await p.waitForTimeout(800);ok((await text(p)).includes('versão mais antiga')||await btn(p,'Revisar').count(),'o aviso sumiu com a pendência ainda aberta');});
   for(const w of [390,360])await check(`${w}px · aviso sem palavra partida`,async()=>{await p.setViewportSize({width:w,height:800});await p.waitForTimeout(300);await p.screenshot({path:path.join(SHOTS,`texto-aviso-${w}.png`)});const c=await splitWords(p);ok(!c.length,'partido: '+c.join(' | '));});
+}),
+suite('Tema',async({st,dev,check})=>{
+  // Tema claro/escuro: botão no topo, escolha guardada no aparelho, contraste dos textos no escuro.
+  const p=await dev();await check('Login',()=>login(p,st),true);
+  const dark=()=>p.evaluate(()=>document.documentElement.dataset.theme==='dark');
+  const bg=()=>p.evaluate(()=>getComputedStyle(document.querySelector('.v-app')).backgroundColor);
+  const pedido=process.env.TEMA==='escuro';
+  await check('Abre no tema '+(pedido?'escuro escolhido antes':'claro (padrão)'),async()=>{ok(await dark()===pedido,'tema inicial errado');return await bg();});
+  if(pedido){await p.getByRole('button',{name:'Usar tema claro'}).click();ok(!await dark(),'não voltou ao claro');}
+  await check('Botão do topo liga o tema escuro',async()=>{await p.getByRole('button',{name:'Usar tema escuro'}).click();ok(await dark(),'sem data-theme=dark');const c=await bg();ok(c==='rgb(10, 22, 40)','fundo '+c);ok(await p.getByRole('button',{name:'Usar tema claro'}).isVisible(),'botão não mudou');});
+  await check('A escolha continua depois de recarregar',async()=>{await p.reload();await login(p,st).catch(()=>{});await p.getByRole('button',{name:'Usar tema claro'}).waitFor({timeout:15000});ok(await dark(),'perdeu o tema');});
+  // Contraste: cada texto visível contra o fundo efetivo (primeiro ancestral com fundo sólido). WCAG: 4,5 (3 para texto grande).
+  const contrast=()=>p.evaluate(()=>{
+    const rgb=c=>{const m=c.match(/[\d.]+/g)?.map(Number)||[0,0,0,0];return {r:m[0],g:m[1],b:m[2],a:m[3]??1};};
+    const lum=({r,g,b})=>{const f=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4;};return .2126*f(r)+.7152*f(g)+.0722*f(b);};
+    const mix=(t,b)=>({r:t.r*t.a+b.r*(1-t.a),g:t.g*t.a+b.g*(1-t.a),b:t.b*t.a+b.b*(1-t.a),a:1});
+    const back=e=>{const layers=[];for(let n=e;n;n=n.parentElement){const s=getComputedStyle(n);if(s.backgroundImage!=='none'&&!n.matches('.v-donut'))return null;const c=rgb(s.backgroundColor);if(c.a>0){layers.push(c);if(c.a>=1)break;}}
+      let out={r:255,g:255,b:255,a:1};for(const c of layers.reverse())out=mix(c,out);return out;};
+    const bad=[],w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+    for(let t;t=w.nextNode();){const e=t.parentElement;if(!t.textContent.trim()||!e||['SCRIPT','STYLE','OPTION','TITLE'].includes(e.tagName)||e.closest('svg,.v-sr-only,[aria-hidden=true]'))continue;
+      const r=e.getBoundingClientRect();if(!r.width||!r.height)continue;const s=getComputedStyle(e);if(s.visibility==='hidden'||+s.opacity===0||e.closest('button:disabled,.read,.v-nav-measured>[aria-current=page]'))continue;
+      const b=back(e);if(!b)continue;const f=mix(rgb(s.color),b);const L1=lum(f),L2=lum(b),cr=(Math.max(L1,L2)+.05)/(Math.min(L1,L2)+.05);
+      const big=parseFloat(s.fontSize)>=24||(parseFloat(s.fontSize)>=18.6&&+s.fontWeight>=700);if(cr<(big?3:4.5))bad.push(cr.toFixed(2)+' "'+t.textContent.trim().slice(0,30)+'"');}
+    return [...new Set(bad)];});
+  for(const s of ['Visão geral','Meses','Patrimônio','Cartões','Auditoria'])await check('Escuro · '+s+': contraste dos textos',async()=>{await nav(p,s);await p.waitForTimeout(500);
+    await p.screenshot({path:path.join(SHOTS,'escuro-'+s.normalize('NFD').replace(/[^A-Za-z]/g,'')+'.png'),fullPage:true});const b=await contrast();ok(!b.length,b.slice(0,6).join(' | '));});
+  await check('Escuro · janela de lançamento: contraste',async()=>{await nav(p,'Visão geral');await p.getByRole('button',{name:'Registrar despesa'}).first().click();await p.getByRole('dialog').waitFor();await p.waitForTimeout(400);
+    await p.screenshot({path:path.join(SHOTS,'escuro-janela.png')});const b=await contrast();await p.keyboard.press('Escape');ok(!b.length,b.slice(0,6).join(' | '));});
+  await check('Escuro · celular 360 px: contraste e sem rolagem lateral',async()=>{await p.setViewportSize({width:360,height:800});await p.waitForTimeout(300);await p.screenshot({path:path.join(SHOTS,'escuro-360.png'),fullPage:true});
+    const w=await p.evaluate(()=>document.documentElement.scrollWidth);ok(w<=360,'largura '+w);const b=await contrast();ok(!b.length,b.slice(0,6).join(' | '));await p.setViewportSize({width:1360,height:900});});
+  await check('Botão volta ao tema claro, e o claro continua igual',async()=>{await p.getByRole('button',{name:'Usar tema claro'}).click();ok(!await dark(),'ainda escuro');await p.mouse.move(5,5);await p.waitForTimeout(700);const c=await bg();ok(c==='rgb(246, 244, 239)','fundo '+c);
+    await p.screenshot({path:path.join(SHOTS,'claro-Visaogeral.png'),fullPage:true});const b=await contrast();return b.length?'claro já tinha: '+b.slice(0,3).join(' | '):'';});
 }),
 suite('Planejador',async({st,dev,check})=>{
   const p=await dev();await check('Login',()=>login(p,st),true);
