@@ -23,8 +23,8 @@ if(!process.stdin.isTTY)stop('rode este comando direto no seu terminal.');
 if(spawnSync(process.execPath,[OPS,'aprovacao','status',PEDIDO],{stdio:'pipe'}).status!==0)stop(`o pedido ${PEDIDO} ainda não está aprovado. Registre a sua decisão neste terminal e rode de novo.`);
 if(!fs.existsSync(path.join(PKG,'.vercel','output','config.json')))stop('pacote não encontrado em '+PKG);
 // Página de vendas: a publicação fica bloqueada enquanto houver pendência legal marcada (data-pendente).
-const landing=path.join(PKG,'.vercel','output','static','index.html');
-if(fs.existsSync(path.join(PKG,'.vercel','output','static','login.html'))&&/data-pendente=/.test(fs.readFileSync(landing,'utf8')))stop('a página de vendas ainda tem pendências legais (fornecedor, termos de uso, política de privacidade).');
+const legalPages=['index.html','privacidade.html'].map(f=>path.join(PKG,'.vercel','output','static',f)).filter(f=>fs.existsSync(f));
+if(fs.existsSync(path.join(PKG,'.vercel','output','static','login.html'))&&legalPages.some(f=>/data-pendente=/.test(fs.readFileSync(f,'utf8'))))stop('a página de vendas ainda tem pendências legais (veja os campos "a informar" e "Pendente" no rodapé e na política de privacidade).');
 if(PEDIDO==='A-0005'&&!PKG.endsWith('valorum-ba97dd5'))stop('o pedido A-0005 autoriza só o pacote valorum-ba97dd5.');
 if(!fs.existsSync(REPORT))stop('não achei o resultado do teste de migração. Rode antes o teste com a 2ª conta.');
 const rep=fs.readFileSync(REPORT,'utf8');

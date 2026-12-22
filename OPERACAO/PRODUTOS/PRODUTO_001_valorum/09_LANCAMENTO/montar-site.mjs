@@ -35,6 +35,10 @@ html=html.split('href="https://www.valorumdash.com.br"').join('href="/login"');
 if(!html.includes('<meta charset="utf-8">'))fail('página de vendas sem <meta charset="utf-8">.');
 html=html.replace('<meta charset="utf-8">','<meta charset="utf-8">\n<script src="/entrada.js"></script>');
 fs.writeFileSync(path.join(STATIC,'index.html'),html);
+// Política de privacidade em /privacidade (sem script e sem arquivo externo: vale a regra estrita do app).
+const priv=fs.readFileSync(path.join(path.dirname(LANDING),'privacidade.html'),'utf8');
+if(/<script/i.test(priv)||/https?:\/\/[^"']*\.(css|js)/i.test(priv))fail('a política de privacidade não pode ter script nem arquivo externo.');
+fs.writeFileSync(path.join(STATIC,'privacidade.html'),priv);
 fs.writeFileSync(path.join(STATIC,'entrada.js'),`// Links de convite e de confirmação de e-mail chegam na raiz do site: repassa ao app, com o mesmo endereço.
 (function(){var h=location.hash,s=location.search;
 if(/(^|[#&])(invite|access_token|refresh_token|error|error_code|error_description|token_hash|type)=/.test(h)||/[?&](code|token_hash|type|error|error_code)=/.test(s))location.replace('/login'+s+h);})();
@@ -52,6 +56,7 @@ const config={version:3,routes:[
   {src:'^/sw\\.js$',continue:true,headers:{'Cache-Control':'no-cache'}},
   {handle:'filesystem'},
   {src:'^/login/?$',dest:'/login.html'},
+  {src:'^/privacidade/?$',dest:'/privacidade.html'},
 ]};
 fs.writeFileSync(path.join(OUT,'.vercel','output','config.json'),JSON.stringify(config,null,1));
 console.log(`\nSite montado em ${OUT}\n- página de vendas: / (${links} links para /login)\n- app: /login\n- service worker e manifesto do app em /login`);
