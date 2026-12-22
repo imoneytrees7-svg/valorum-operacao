@@ -58,7 +58,11 @@ let total = 0;
 for (const chave of [...grupos.keys()].sort()) {
   const lista = grupos.get(chave).sort((a, b) => String(a.horario_sugerido).localeCompare(String(b.horario_sugerido)));
   const dirDia = path.join(DEST, chave);
-  fs.rmSync(dirDia, {recursive: true, force: true});
+  // pasta aberta no Explorador não pode ser apagada: nesse caso, limpa o que der e sobrescreve
+  try { fs.rmSync(dirDia, {recursive: true, force: true}); } catch (e) {
+    console.warn(`aviso: não deu para apagar ${chave} (pasta aberta?); os arquivos serão sobrescritos`);
+    for (const x of fs.readdirSync(dirDia)) { try { fs.rmSync(path.join(dirDia, x), {recursive: true, force: true}); } catch {} }
+  }
   fs.mkdirSync(dirDia, {recursive: true});
   const legendas = [`LEGENDAS — ${chave}`, ''];
   calendario.push(chave.toUpperCase());
