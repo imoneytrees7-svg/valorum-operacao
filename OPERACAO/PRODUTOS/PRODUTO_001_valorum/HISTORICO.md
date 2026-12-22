@@ -152,3 +152,15 @@
 - 2026-12-22T22:26:51Z — Tarefa T-0031: EM_EXECUCAO → EM_REVISAO
 - 2026-12-22T22:31:05Z — Tarefa T-0031: EM_REVISAO → APROVADO
 - 2026-12-22T22:31:05Z — Tarefa T-0031: APROVADO → AGUARDANDO_APROVACAO
+- 2026-12-22T23:01:03Z — Tarefa T-0032 criada: Valorum: revisão dos Termos de Uso e da Política (docx do humano) para venda por assinatura (Revisor de Conformidade BR)
+- 2026-12-22T23:01:03Z — Tarefa T-0033 criada: Valorum: comparação de plataformas de cobrança recorrente (mensalidade de app) (Engenheiro de Ofertas)
+- 2026-12-22T23:01:03Z — Tarefa T-0034 criada: Valorum: oferta da assinatura (preço, teste, cancelamento, contas por assinante) (Engenheiro de Ofertas)
+- 2026-12-22T23:01:03Z — Tarefa T-0032: PENDENTE → EM_EXECUCAO
+- 2026-12-22T23:01:04Z — Tarefa T-0033: PENDENTE → EM_EXECUCAO
+- 2026-12-22T23:08:03Z — Tarefa T-0032: EM_EXECUCAO → EM_REVISAO
+- 2026-12-22T23:10:32Z — Tarefa T-0032: EM_REVISAO → REPROVADO
+- 2026-12-22T23:10:42Z — Tarefa T-0032: REPROVADO → EM_EXECUCAO
+- 2026-12-22T23:11:20Z — Tarefa T-0033: EM_EXECUCAO → EM_REVISAO
+- 2026-12-22T23:11:46Z — Tarefa T-0032: EM_EXECUCAO → EM_REVISAO
+- 2026-12-22T23:13:21Z — Tarefa T-0032: EM_REVISAO → APROVADO
+- 2026-12-22T23:13:21Z — Tarefa T-0032: APROVADO → CONCLUIDO

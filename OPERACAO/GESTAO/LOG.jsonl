@@ -206,3 +206,15 @@
 {"em":"2026-12-22T22:31:05Z","tipo":"tarefa_estado","id":"T-0031","de":"EM_REVISAO","para":"APROVADO","por":"Revisor de Conformidade BR"}
 {"em":"2026-12-22T22:31:05Z","tipo":"aprovacao_pedida","id":"A-0014","tarefa":"T-0031","acao":"Humano publica manualmente no Instagram da Valorum, de 23/12/2026 a 03/01/2027: (a) monta o perfil (BIO E PERFIL.txt, foto e capas de destaque) em 23/12; (b) posta em datas novas as peças já revisadas fixado-3-o-que-nao-faz, fixado-2-convite, fixado-1-o-que-e, 2026-12-23-story-boas-vindas, 2026-12-24-carrossel-contas-de-janeiro (selo 'Janeiro vem aí'), 2026-12-24-story-13-salario, 2026-12-25-story-previsto-real, 2026-12-26-carrossel-custo-do-mes, 2026-12-26-story-custo-do-mes, 2026-12-27-story-caixinha; (c) posta as 8 peças novas revisadas em T-0031: 2026-12-28-carrossel-retrospectiva-2026, 2026-12-28-story-retrospectiva, 2026-12-29-story-gastos-de-festa, 2026-12-30-carrossel-gastos-pequenos, 2026-12-30-story-gastos-pequenos, 2027-01-02-carrossel-datas-do-mes, 2027-01-02-story-datas-do-mes, 2027-01-03-story-olhar-a-semana. Metas-2027, virada e ano-novo seguem cobertas por A-0012 + A-0013. Sem impulsionamento nem gasto.","escopo":"nenhum"}
 {"em":"2026-12-22T22:31:05Z","tipo":"tarefa_estado","id":"T-0031","de":"APROVADO","para":"AGUARDANDO_APROVACAO","por":"diretoria"}
+{"em":"2026-12-22T23:01:03Z","tipo":"tarefa_criada","id":"T-0032","produto":"PRODUTO_001_valorum","fase":"—","responsavel":"Revisor de Conformidade BR"}
+{"em":"2026-12-22T23:01:03Z","tipo":"tarefa_criada","id":"T-0033","produto":"PRODUTO_001_valorum","fase":"—","responsavel":"Engenheiro de Ofertas"}
+{"em":"2026-12-22T23:01:03Z","tipo":"tarefa_criada","id":"T-0034","produto":"PRODUTO_001_valorum","fase":"—","responsavel":"Engenheiro de Ofertas"}
+{"em":"2026-12-22T23:01:03Z","tipo":"tarefa_estado","id":"T-0032","de":"PENDENTE","para":"EM_EXECUCAO","por":"diretoria"}
+{"em":"2026-12-22T23:01:04Z","tipo":"tarefa_estado","id":"T-0033","de":"PENDENTE","para":"EM_EXECUCAO","por":"diretoria"}
+{"em":"2026-12-22T23:08:03Z","tipo":"tarefa_estado","id":"T-0032","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
+{"em":"2026-12-22T23:10:32Z","tipo":"tarefa_estado","id":"T-0032","de":"EM_REVISAO","para":"REPROVADO","por":"Verificador de Conformidade Legal"}
+{"em":"2026-12-22T23:10:42Z","tipo":"tarefa_estado","id":"T-0032","de":"REPROVADO","para":"EM_EXECUCAO","por":"diretoria"}
+{"em":"2026-12-22T23:11:20Z","tipo":"tarefa_estado","id":"T-0033","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
+{"em":"2026-12-22T23:11:46Z","tipo":"tarefa_estado","id":"T-0032","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
+{"em":"2026-12-22T23:13:21Z","tipo":"tarefa_estado","id":"T-0032","de":"EM_REVISAO","para":"APROVADO","por":"Verificador de Conformidade Legal"}
+{"em":"2026-12-22T23:13:21Z","tipo":"tarefa_estado","id":"T-0032","de":"APROVADO","para":"CONCLUIDO","por":"diretoria"}
