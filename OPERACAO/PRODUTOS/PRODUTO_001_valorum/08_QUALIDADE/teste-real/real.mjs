@@ -100,6 +100,13 @@ if(!again){
 const docs=async()=>{const r=await api('GET',`/rest/v1/valorum_documents?select=kind,month_key,payload,updated_at&user_id=eq.${uid}&limit=500`);ok(r.status===200,'leitura dos documentos: '+r.status);return r.body;};
 const first=!user.user_metadata?.valorum_keyring,before=await docs();
 console.log(`\nConta conferida: papel "${pf.role}", criada em ${user.created_at.slice(0,10)}, ${before.length} registro(s) na nuvem${again?', já usada neste teste':''}.`);
+// Teste da migração: sem a receita MigracaoTeste salva na nuvem pelo site atual, não há o que migrar.
+// Para antes de criar a chave, assim a conta continua servindo depois que a receita for salva.
+if(first&&!process.env.SEM_MIGRACAO&&!JSON.stringify(before.filter(d=>d.payload?.valorum_e2ee!==1)).includes('MigracaoTeste'))
+  stop('a receita MigracaoTeste não está na nuvem desta conta, então não há dado do site atual para migrar.\n'+
+    'No site atual, entre com esta conta, registre em Outubro de 2026 uma receita com a descrição MigracaoTeste\n'+
+    'e confira em OUTRO navegador (ou janela anônima), entrando com a mesma conta, se ela aparece. Depois rode de novo.\n'+
+    'Esta conta não foi alterada.');
 console.log('O teste vai cifrar os dados desta conta. Depois disso ela não abre mais no site atual.');
 if(!FAKE&&(await ask('Digite TESTE para continuar: ')).trim()!=='TESTE')stop('cancelado por você. Nada foi gravado.');
 if(!again)fs.writeFileSync(ledger,JSON.stringify([...known,hash]));
