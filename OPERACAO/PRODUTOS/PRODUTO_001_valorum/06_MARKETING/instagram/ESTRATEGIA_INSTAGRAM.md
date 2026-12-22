@@ -128,7 +128,7 @@ Regra prática: a cada 4 posts de feed, no máximo 1 é do pilar P5. Nos outros,
 | Pergunta na legenda | Em todo post | [DADO OBSERVADO] +37% de comentários em média (F22) |
 | Hashtags | 3 a 5 específicas por post | [DADO OBSERVADO] limite de 5 e "não aumentam o alcance" (F27) |
 
-A rotina diária fala em 1 peça de feed por dia; esta estratégia propõe começar com 4 por semana (stories nos outros dias) para caber no tempo do humano. Se a linha de base mostrar fôlego, sobe para 5.
+A rotina (`PROCESSOS/INSTAGRAM_ROTINA_DIARIA.md`) segue esta estratégia: 4 peças de feed por semana nos dias do calendário da §6 (que podem variar por semana: na semana 1, terça, quinta e sábado, mais os fixados na segunda) e stories todos os dias. Se a linha de base mostrar fôlego, sobe para 5.
 
 **Horários sugeridos — todos [HIPÓTESE]**, porque não há fonte de melhor horário para o Brasil nem dado do perfil:
 - Dias úteis: feed às **12:00** (almoço); stories às **09:00**, **13:00** e **20:00**.
