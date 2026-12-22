@@ -4,3 +4,4 @@ Uma linha por dia. Processo: `OPERACAO/PROCESSOS/INSTAGRAM_ROTINA_DIARIA.md`.
 
 | data | tarefa | peças (ids) | revisão | pedido | aprovado | postado (data/hora) | observação |
 |---|---|---|---|---|---|---|---|
+| 22/12/2026 | T-0028/T-0029 | semana 1 (13 peças) + perfil | APROVADO (Revisor de Conformidade BR) | A-0010 | sim, até 03/01 | — | pasta Documentos/VALORUM/Instagram Valorum |

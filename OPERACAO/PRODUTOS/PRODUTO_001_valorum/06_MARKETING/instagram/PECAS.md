@@ -69,20 +69,20 @@ node gerar-pecas.mjs pecas/<arquivo>.json # só uma
 
 | id | formato | pilar | revisão | aprovação | postado |
 |---|---|---|---|---|---|
-| 00-perfil | perfil | — | — | — | — |
-| 00-destaques | destaque | — | — | — | — |
-| 2026-12-28-story-boas-vindas | story | Por dentro da Valorum | APROVADO (T-0028, 22/12) | — | — |
-| 2026-12-29-carrossel-contas-de-janeiro | carrossel | Calendário do bolso | APROVADO (T-0028, 22/12) | — | — |
-| 2026-12-29-story-13-salario | story | Calendário do bolso | APROVADO (T-0028, 22/12) | — | — |
-| 2026-12-30-story-previsto-real | story | Mês sob controle | APROVADO (T-0028, 22/12) | — | — |
-| 2026-12-31-carrossel-metas-2027 | carrossel | Mês sob controle | APROVADO (T-0028, 22/12) | — | — |
-| 2026-12-31-story-virada | story | Mês sob controle | APROVADO (T-0028, 22/12) | — | — |
-| 2027-01-01-story-ano-novo | story | Mês sob controle | APROVADO (T-0028, 22/12) | — | — |
-| 2027-01-02-carrossel-custo-do-mes | carrossel | Reserva e patrimônio (conceitos) | APROVADO (T-0028, 22/12) | — | — |
-| 2027-01-02-story-custo-do-mes | story | Reserva e patrimônio (conceitos) | APROVADO (T-0028, 22/12) | — | — |
-| 2027-01-03-story-caixinha | story | Cartão, parcelas e dívidas | APROVADO (T-0028, 22/12) | — | — |
-| fixado-1-o-que-e | carrossel | Por dentro da Valorum | APROVADO (T-0028, 22/12) | — | — |
-| fixado-2-convite | carrossel | Por dentro da Valorum | APROVADO (T-0028, 22/12) | — | — |
-| fixado-3-o-que-nao-faz | carrossel | Por dentro da Valorum | APROVADO (T-0028, 22/12) | — | — |
+| 00-perfil | perfil | — | — | A-0010 (22/12, até 03/01) | — |
+| 00-destaques | destaque | — | — | A-0010 (22/12, até 03/01) | — |
+| 2026-12-28-story-boas-vindas | story | Por dentro da Valorum | APROVADO (T-0028, 22/12) | A-0010 (22/12, até 03/01) | — |
+| 2026-12-29-carrossel-contas-de-janeiro | carrossel | Calendário do bolso | APROVADO (T-0028, 22/12) | A-0010 (22/12, até 03/01) | — |
+| 2026-12-29-story-13-salario | story | Calendário do bolso | APROVADO (T-0028, 22/12) | A-0010 (22/12, até 03/01) | — |
+| 2026-12-30-story-previsto-real | story | Mês sob controle | APROVADO (T-0028, 22/12) | A-0010 (22/12, até 03/01) | — |
+| 2026-12-31-carrossel-metas-2027 | carrossel | Mês sob controle | APROVADO (T-0028, 22/12) | A-0010 (22/12, até 03/01) | — |
+| 2026-12-31-story-virada | story | Mês sob controle | APROVADO (T-0028, 22/12) | A-0010 (22/12, até 03/01) | — |
+| 2027-01-01-story-ano-novo | story | Mês sob controle | APROVADO (T-0028, 22/12) | A-0010 (22/12, até 03/01) | — |
+| 2027-01-02-carrossel-custo-do-mes | carrossel | Reserva e patrimônio (conceitos) | APROVADO (T-0028, 22/12) | A-0010 (22/12, até 03/01) | — |
+| 2027-01-02-story-custo-do-mes | story | Reserva e patrimônio (conceitos) | APROVADO (T-0028, 22/12) | A-0010 (22/12, até 03/01) | — |
+| 2027-01-03-story-caixinha | story | Cartão, parcelas e dívidas | APROVADO (T-0028, 22/12) | A-0010 (22/12, até 03/01) | — |
+| fixado-1-o-que-e | carrossel | Por dentro da Valorum | APROVADO (T-0028, 22/12) | A-0010 (22/12, até 03/01) | — |
+| fixado-2-convite | carrossel | Por dentro da Valorum | APROVADO (T-0028, 22/12) | A-0010 (22/12, até 03/01) | — |
+| fixado-3-o-que-nao-faz | carrossel | Por dentro da Valorum | APROVADO (T-0028, 22/12) | A-0010 (22/12, até 03/01) | — |
 
 Pedido de aprovação da semana 1 e do perfil: **A-0010**. A coluna "aprovação" é preenchida quando o humano aprovar.
