@@ -122,3 +122,26 @@
 - 2026-12-21T18:44:27Z — Tarefa T-0024: EM_EXECUCAO → EM_REVISAO
 - 2026-12-21T18:50:13Z — Tarefa T-0024: EM_REVISAO → APROVADO
 - 2026-12-21T18:50:13Z — Tarefa T-0024: APROVADO → CONCLUIDO
+- 2026-12-22T20:40:45Z — Tarefa T-0026 criada: Instagram Valorum: pesquisa de assuntos do nicho (finanças pessoais visuais / dashboard) (Pesquisador de Tendências)
+- 2026-12-22T20:40:45Z — Tarefa T-0027 criada: Instagram Valorum: plano de métricas orgânicas e planilha de acompanhamento (Repórter de Analytics)
+- 2026-12-22T20:40:53Z — Tarefa T-0028 criada: Instagram Valorum: bio, pilares, calendário e textos dos primeiros posts (Estrategista de Redes Sociais)
+- 2026-12-22T20:40:53Z — Tarefa T-0029 criada: Instagram Valorum: cards de post, carrossel e story (modelos + primeiras peças) (Diretoria)
+- 2026-12-22T20:40:53Z — Tarefa T-0030 criada: Instagram Valorum: processo diário (pesquisa → peças → revisão → aprovação → postagem) (Diretoria)
+- 2026-12-22T20:41:08Z — Tarefa T-0026: PENDENTE → EM_EXECUCAO
+- 2026-12-22T20:41:08Z — Tarefa T-0027: PENDENTE → EM_EXECUCAO
+- 2026-12-22T20:46:40Z — Tarefa T-0027: EM_EXECUCAO → EM_REVISAO
+- 2026-12-22T20:48:16Z — Tarefa T-0027: EM_REVISAO → APROVADO
+- 2026-12-22T20:48:16Z — Tarefa T-0027: APROVADO → CONCLUIDO
+- 2026-12-22T20:50:39Z — Tarefa T-0026: EM_EXECUCAO → EM_REVISAO
+- 2026-12-22T20:53:03Z — Tarefa T-0026: EM_REVISAO → APROVADO
+- 2026-12-22T20:53:03Z — Tarefa T-0026: APROVADO → CONCLUIDO
+- 2026-12-22T20:53:03Z — Tarefa T-0028: PENDENTE → EM_EXECUCAO
+- 2026-12-22T21:03:12Z — Tarefa T-0028: EM_EXECUCAO → EM_REVISAO
+- 2026-12-22T21:10:15Z — Tarefa T-0028: EM_REVISAO → APROVADO
+- 2026-12-22T21:10:15Z — Tarefa T-0028: APROVADO → CONCLUIDO
+- 2026-12-22T21:10:15Z — Tarefa T-0029: PENDENTE → EM_EXECUCAO
+- 2026-12-22T21:10:15Z — Tarefa T-0029: EM_EXECUCAO → EM_REVISAO
+- 2026-12-22T21:10:16Z — Tarefa T-0029: EM_REVISAO → APROVADO
+- 2026-12-22T21:10:21Z — Tarefa T-0029: APROVADO → CONCLUIDO
+- 2026-12-22T21:11:10Z — Tarefa T-0030: PENDENTE → EM_EXECUCAO
+- 2026-12-22T21:11:11Z — Tarefa T-0030: EM_EXECUCAO → EM_REVISAO

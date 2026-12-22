@@ -1,0 +1,67 @@
+{
+  "id": "2027-01-02-carrossel-custo-do-mes",
+  "tema_titulo": "Quanto custa o seu mês",
+  "formato": "carrossel",
+  "tema": "claro",
+  "pilar": "Reserva e patrimônio (conceitos)",
+  "horario_sugerido": "2027-01-02 10:00",
+  "slides": [
+    {
+      "tipo": "capa",
+      "chamada": "Reserva de emergência",
+      "titulo": "Quanto custa\n**um mês da sua vida?**",
+      "sub": "O primeiro passo da reserva não é investir. É saber esse número."
+    },
+    {
+      "tipo": "dado",
+      "chamada": "O dado",
+      "numero": "3 em 10",
+      "texto": "adultos não tinham **nenhuma reserva** financeira no fim de 2025 (31%).",
+      "fonte": "ANBIMA, Raio X do Investidor, 9ª edição, via InfoMoney, abr/2026"
+    },
+    {
+      "tipo": "texto",
+      "num": "01",
+      "titulo": "Some os custos fixos",
+      "texto": "Aluguel, contas da casa, transporte, escola, parcelas: o que vence todo mês."
+    },
+    {
+      "tipo": "texto",
+      "num": "02",
+      "titulo": "Some os variáveis",
+      "texto": "Mercado, farmácia, lazer. Se puder, use a média dos últimos 3 meses."
+    },
+    {
+      "tipo": "texto",
+      "num": "03",
+      "titulo": "Esse é o seu número",
+      "texto": "Exemplo: R$ 2.200 de fixos + R$ 1.300 de variáveis = **R$ 3.500 por mês**."
+    },
+    {
+      "tipo": "texto",
+      "num": "04",
+      "titulo": "Daí sai a meta da reserva",
+      "texto": "Quantos meses desse custo guardar é decisão sua. Onde guardar é outra conversa."
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Quer ver esse número sem planilha?",
+      "texto": "Você registra fixos e variáveis, e o app faz as contas.",
+      "acao": "Solicitar convite · link na bio",
+      "aviso": "Conteúdo educativo. Não é recomendação de investimento."
+    }
+  ],
+  "legenda": "Antes de pensar em onde guardar, responda: quanto custa um mês da sua vida?\n\nSegundo o Raio X do Investidor da ANBIMA (dados de 2025), 31% dos brasileiros adultos não tinham nenhuma reserva financeira no fim de 2025. E a falta de reserva de emergência aparece como o segundo maior receio para 2027, citado por 30% numa pesquisa da Serasa com a Opinion Box.\n\nO primeiro passo é saber o custo do seu mês:\n1. Some os custos fixos: aluguel, contas da casa, transporte, escola, parcelas.\n2. Some os variáveis: mercado, farmácia, lazer. Se puder, use a média dos últimos 3 meses.\n3. O total é o custo do seu mês. Exemplo: R$ 2.200 de fixos + R$ 1.300 de variáveis = R$ 3.500 por mês.\n\nCom esse número na mão, você decide quantos meses quer ter guardados. Onde guardar é outra conversa, e cada caso é um caso.\n\nVocê já sabe o custo do seu mês ou vai descobrir agora? Responde com \"já sei\" ou \"vou fazer\".\n\nSalve para fazer a conta com calma e mande para alguém que está começando a reserva. Na Valorum, você registra fixos e variáveis e o app faz as contas. Convite pelo link na bio.",
+  "hashtags": [
+    "reservadeemergencia",
+    "financaspessoais",
+    "educacaofinanceira",
+    "organizacaofinanceira"
+  ],
+  "fontes": [
+    "https://www.infomoney.com.br/onde-investir/quase-1-3-dos-brasileiros-nao-tem-nenhuma-reserva-financeira-diz-estudo-da-anbima/ (ANBIMA Raio X do Investidor, 9ª ed., dados de 2025, publ. 16/04/2026; acesso em 22/12/2026, via pesquisa T-0026, F9)",
+    "https://muitainformacao.com.br/negocios/39-dos-brasileiros-querem-limpar-o-nome-ou-negociar-dividas-em-2027-aponta-serasa/ (Serasa/Opinion Box, publ. 14/12/2026; acesso em 22/12/2026, via pesquisa T-0026, F7)",
+    "MAPA_DE_AFIRMACOES.md, linhas 11 e 18 (OK)"
+  ],
+  "story_adesivo": ""
+}

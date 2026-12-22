@@ -62,9 +62,17 @@
 |---|---|---|---|
 | 29 | Esta página não pede seu e-mail, não tem formulário nem ferramenta de análise | `index.html`: 0 `form`, 0 `input`, 0 `fetch`, 0 script de medição (busca em 2026-12-21) | OK. Rever se a hospedagem ligar alguma medição |
 | 30 | Carrega Google Fonts e cdnjs, que recebem o IP de quem visita | Teste no Edge: `fonts.googleapis.com`, `fonts.gstatic.com` e `cdnjs.cloudflare.com` são os únicos hosts chamados | OK |
-| 31 | Identificação do fornecedor, Termos de uso e Política de privacidade | Não existem | **PENDENTE.** Bloqueia a publicação |
+| 31 | Identificação do fornecedor, Termos de uso e Política de privacidade | Atualizado em 22/12/2026: identificação (nome empresarial, CNPJ, e-mail) e Política de privacidade (`/privacidade`) publicadas com A-0006. Endereço do fornecedor e Termos de uso ainda não existem; a página foi publicada sem eles por decisão do humano (D-013, 22/12/2026) | **PARCIAL.** Endereço e Termos de uso pendentes, a cargo do humano (D-013) |
 | 32 | Valores fictícios dos mockups. Visão do mês: R$ 1.350, R$ 6.200, R$ 4.850, R$ 3.100. Patrimônio: R$ 84.200 e 48%/32%/20%. Cartões: R$ 1.180, parcelas 3/10 e 6/12. Lançamento: R$ 86,40. Distribuição da renda: 50%/28%/22%. Também contas, proventos, parcelas (3 de 10, 6 de 12, 4 de 4), datas e barras dos cards | Inventados para ilustrar e rotulados "Representação ilustrativa" ou "Exemplo ilustrativo". Os painéis são desenhos, não capturas | OK |
 | 33 | "Assuma o controle do seu futuro patrimonial" | Frase aspiracional do pedido do humano. Aceita no parecer T-0017, item 16 | OK |
+
+## Instagram (incluídas em 22/12/2026, parecer do Revisor de Conformidade BR na T-0028)
+| # | Afirmação | Onde | Fonte | Site no ar | Versão nova | Status |
+|---|---|---|---|---|---|---|
+| I1 | "Seu patrimônio à vista, mês a mês" | Bio, opção C | Título da página publicada; linhas 12 e 13 | Sim | Sim | OK. Frase aspiracional ligada a recurso existente |
+| I2 | "O conteúdo deste perfil é educativo e não é recomendação de investimento" / "Aqui no perfil não fazemos recomendação de investimentos" | Fixado 1, carrossel do custo do mês, regras de interação | Estratégia §3 e §8: o perfil não trata de ativos | — | — | OK **só sobre o perfil**. Sobre o produto ("a Valorum não recomenda investimentos") continua proibido enquanto a linha 3 estiver pendente. O aviso não protege conteúdo que recomende (CVM, pesquisa F41/F42) |
+| I3 | Telas reais do app com valores de exemplo: visão geral e consolidado, com o rótulo "Tela do app com valores de exemplo" | Fixado 1, carrossel Metas de 2027 | `instagram/telas/` (capturas com dados fictícios); imagens conferidas em 22/12/2026: sem meta de 35%, sem "Quantidade a comprar", sem planejador | — | Sim | OK. Qualquer outra tela (ex.: cartões) precisa de revisão própria antes do uso |
+| I4 | "As dúvidas mais comuns viram post nas próximas semanas" | Story de 03/01/2027 | Compromisso editorial; calendário prevê 09/01 e 23/01 | — | — | OK. Cumprir no calendário |
 
 ## Afirmações retiradas ou ajustadas
 | Original (v2) | Motivo | Agora |

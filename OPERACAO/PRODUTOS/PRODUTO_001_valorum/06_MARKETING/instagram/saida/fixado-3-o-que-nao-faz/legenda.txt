@@ -1,0 +1,19 @@
+Antes de pôr suas finanças num app, vale perguntar: o que ele NÃO faz?
+
+A Valorum:
+- não pede a senha do seu banco;
+- não conecta sua conta bancária: você registra seus lançamentos;
+- não guarda nem movimenta dinheiro;
+- não emite cartão nem faz transações.
+
+No cartão, o app pede só os quatro últimos dígitos.
+
+Sobre os dados: a cópia guardada no aparelho é criptografada com uma chave derivada da sua senha. Para sincronizar, uma cópia vai para a nuvem, vinculada à sua conta, e quem opera o serviço tem acesso técnico a ela. Você pode desligar a sincronização automática no app. E guarde o código de recuperação que o app mostra no primeiro acesso à versão atual: se você perder a senha e também esse código, os dados da nuvem não poderão ser recuperados.
+
+Hoje o cadastro aceita senhas de 6 a 8 caracteres, e uma senha curta reduz essa proteção. Use uma senha que você não usa em outros serviços.
+
+Qual é a sua maior dúvida sobre privacidade em apps de finanças? Deixa nos comentários.
+
+Salve para consultar depois. Política de privacidade em valorumdash.com.br/privacidade e convite pelo link na bio.
+
+#financaspessoais #controlefinanceiro #appdefinancas #valorum

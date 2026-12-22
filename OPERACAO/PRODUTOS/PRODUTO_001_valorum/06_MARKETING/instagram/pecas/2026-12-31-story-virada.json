@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-31-story-virada",
+  "tema_titulo": "Meta para 2027",
+  "formato": "story",
+  "tema": "escuro",
+  "pilar": "Mês sob controle",
+  "horario_sugerido": "2026-12-31 10:30 (stories 1 e 2) e 16:00 (story 3)",
+  "slides": [
+    {"tipo": "capa", "chamada": "Último dia de 2026", "titulo": "Antes da virada,\n**uma pergunta só**"},
+    {"tipo": "texto", "titulo": "Qual é a sua meta de dinheiro para 2027?", "texto": "Responda na caixinha. Não precisa colocar valores nem dados pessoais."},
+    {"tipo": "texto", "titulo": "Dica para amanhã", "texto": "Escreva a meta com número e prazo. Exemplo: guardar R$ 200 por mês até junho."}
+  ],
+  "legenda": "",
+  "hashtags": [],
+  "fontes": ["Sem números de pesquisa. Valor do story 3 é exemplo."],
+  "story_adesivo": "Story 2: caixinha de perguntas com o texto 'Minha meta de dinheiro para 2027 é...'. Ao repostar respostas, nunca mostrar o nome de quem respondeu. Story 3: adesivo 'Compartilhar post' com o carrossel 2026-12-31-carrossel-metas-2027. Salvar no destaque 'Meses'."
+}

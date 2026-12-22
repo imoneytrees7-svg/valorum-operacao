@@ -1,0 +1,31 @@
+{
+  "id": "2027-01-03-story-caixinha",
+  "tema_titulo": "Dúvidas sobre cartão",
+  "formato": "story",
+  "tema": "claro",
+  "pilar": "Cartão, parcelas e dívidas",
+  "horario_sugerido": "2027-01-03 10:30 (stories 1 e 2) e 19:00 (story 3)",
+  "slides": [
+    {
+      "tipo": "capa",
+      "chamada": "Domingo de dúvidas",
+      "titulo": "Pergunte sobre\n**cartão e parcelas**"
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Como funciona",
+      "texto": "Mande sua dúvida na caixinha. As mais comuns viram post nas próximas semanas."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Um cuidado",
+      "texto": "Não envie CPF, senhas, valores pessoais nem prints de extrato. Não falamos de investimentos específicos."
+    }
+  ],
+  "legenda": "",
+  "hashtags": [],
+  "fontes": [
+    "Sem números."
+  ],
+  "story_adesivo": "Story 2: caixinha de perguntas 'Qual é a sua maior dúvida sobre cartão de crédito?'. As respostas vão para o diário como pauta; ao repostar, não mostrar o nome de quem perguntou. Dúvida de suporte, reclamação ou dado pessoal: encaminhar ao humano (ESTRATEGIA, seção 8). Salvar no destaque 'Dúvidas'."
+}

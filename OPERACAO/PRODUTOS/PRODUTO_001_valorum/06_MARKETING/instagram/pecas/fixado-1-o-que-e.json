@@ -1,0 +1,65 @@
+{
+  "id": "fixado-1-o-que-e",
+  "tema_titulo": "O que é a Valorum",
+  "fixado": true,
+  "formato": "carrossel",
+  "tema": "escuro",
+  "pilar": "Por dentro da Valorum",
+  "horario_sugerido": "2026-12-28 11:20",
+  "slides": [
+    {
+      "tipo": "capa",
+      "chamada": "Prazer, Valorum",
+      "titulo": "Seu mês e seu patrimônio\n**na mesma tela.**",
+      "sub": "Controle financeiro e patrimonial pessoal, visual e sem planilha."
+    },
+    {
+      "tipo": "texto",
+      "num": "01",
+      "titulo": "Você registra",
+      "texto": "Receitas, custos fixos, custos variáveis e compras parceladas, com o **previsto** e o **real**."
+    },
+    {
+      "tipo": "tela",
+      "titulo": "O app faz as contas",
+      "imagem": "telas/visao-geral.png",
+      "rotulo": "Tela do app com valores de exemplo"
+    },
+    {
+      "tipo": "tela",
+      "titulo": "12 meses na mesma visão",
+      "imagem": "telas/consolidado.png",
+      "rotulo": "Tela do app com valores de exemplo",
+      "altura": 585
+    },
+    {
+      "tipo": "lista",
+      "titulo": "O que você encontra aqui",
+      "itens": [
+        "Como organizar o mês sem planilha",
+        "Cartão e parcelas, explicados",
+        "Contas do ano: IPVA, IPTU, escola",
+        "Como a Valorum funciona por dentro"
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Quer ver o seu mês assim?",
+      "texto": "Acesso individual, por convite.",
+      "acao": "Solicitar convite · link na bio",
+      "aviso": "Não é banco nem instituição financeira. Preço ainda não definido; pedir convite não gera cobrança."
+    }
+  ],
+  "legenda": "Seu mês e seu patrimônio na mesma tela, sem planilha e sem fórmula.\n\nA Valorum é um app de controle financeiro e patrimonial pessoal. Funciona assim:\n\n1. Você registra receitas, custos fixos, custos variáveis e compras parceladas, com o previsto e o real de cada item.\n2. O app faz as contas e monta os gráficos: distribuição da renda e sobra do mês.\n3. O consolidado mostra os 12 meses do ano em uma tabela, com renda, gastos, patrimônio e saldo de cada mês.\n\nAqui no perfil a gente fala de organização do mês, cartão e parcelas e das contas que pesam no ano. Sem promessa e sem fórmula mágica: só o passo a passo, com fonte.\n\nO que você mais quer entender sobre o seu dinheiro em 2027? Conta aqui nos comentários.\n\nSalve este post para voltar quando quiser. Acesso por convite: link na bio.\n\nAs telas usam valores de exemplo. A Valorum não é banco nem instituição financeira. O conteúdo deste perfil é educativo e não é recomendação de investimento.",
+  "hashtags": [
+    "controlefinanceiro",
+    "financaspessoais",
+    "organizacaofinanceira",
+    "valorum"
+  ],
+  "fontes": [
+    "MAPA_DE_AFIRMACOES.md, linhas 1, 2, 6, 10, 11, 12, 18 e 19 (status OK em 21/12/2026)",
+    "https://www.valorumdash.com.br (textos de landing/index.html; site observado no mapa em 21/12/2026)"
+  ],
+  "story_adesivo": ""
+}

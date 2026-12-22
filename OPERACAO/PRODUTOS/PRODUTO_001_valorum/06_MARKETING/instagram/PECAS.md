@@ -1,0 +1,88 @@
+# Peças do Instagram da Valorum
+
+Como montar uma peça (post, carrossel, story) e lista das peças prontas.
+Processo completo: `OPERACAO/PROCESSOS/INSTAGRAM_ROTINA_DIARIA.md`.
+
+## Como gerar
+
+```
+cd OPERACAO/PRODUTOS/PRODUTO_001_valorum/06_MARKETING/instagram
+node gerar-pecas.mjs                      # todas as peças de pecas/
+node gerar-pecas.mjs pecas/<arquivo>.json # só uma
+```
+- Saída: `saida/<id>/01.png, 02.png…` e `saida/<id>/legenda.txt` (legenda + hashtags, pronta para colar).
+- Galeria para revisar tudo: abrir `saida/index.html` no navegador.
+- Requisitos: Node e o Edge do Windows; usa o Playwright já instalado no app (`C:\Users\User\Documents\VALORUM\worktrees\candidata`, ou a variável `VALORUM_APP`). As fontes vêm do Google Fonts, então a primeira geração precisa de internet.
+
+## Tamanhos
+
+| formato | tamanho | uso |
+|---|---|---|
+| `post` | 1080×1350 (4:5) | 1 imagem no feed |
+| `carrossel` | 1080×1350 (4:5) | 2 a 10 imagens no feed |
+| `story` | 1080×1920 (9:16) | stories; topo e base ficam livres para a interface e os adesivos |
+| `perfil` | 1080×1080 | foto do perfil (o Instagram corta em círculo) |
+| `destaque` | 1080×1920 | capas dos destaques (o Instagram mostra o círculo central) |
+
+## Identidade visual
+- Cores da marca (as mesmas da página de vendas): azul-marinho `#08172b`, superfície `#12233d`, dourado `#c7aa70` / `#dcc28c`; tema claro com papel `#f6f4ef` e dourado escuro `#8a6a2b`.
+- Fontes: Libre Baskerville (títulos), Inter (texto), Space Grotesk (números e rótulos).
+- Logo dourado da Valorum no topo, `valorumdash.com.br` no rodapé, contador `1/6` no carrossel, "arraste →" na capa do carrossel.
+- Tema `escuro` é o padrão; use `claro` para variar o feed (por exemplo, stories ou um post por semana).
+
+## Modelo do arquivo JSON (`pecas/AAAA-MM-DD-<formato>-<tema>.json`)
+
+```json
+{
+  "id": "2027-01-04-carrossel-parcelas",
+  "formato": "carrossel",
+  "tema": "escuro",
+  "pilar": "Cartão e parcelas",
+  "horario_sugerido": "2027-01-04 12:00",
+  "slides": [
+    {"tipo": "capa", "chamada": "Cartão de crédito", "titulo": "Parcelou em 10x?\n**Ele volta todo mês.**", "sub": "Texto de apoio curto."},
+    {"tipo": "texto", "num": "01", "titulo": "Título do passo", "texto": "Explicação em até 3 linhas."},
+    {"tipo": "lista", "titulo": "Três passos", "itens": ["Item 1", "Item 2", "Item 3"]},
+    {"tipo": "dado", "chamada": "Dado do mês", "numero": "81,8%", "texto": "das famílias ...", "fonte": "CNC, Peic novembro/2026"},
+    {"tipo": "tela", "titulo": "Assim aparece no app", "imagem": "telas/arquivo.png", "rotulo": "Tela do app com valores de exemplo"},
+    {"tipo": "cta", "titulo": "Quer ver isso no seu mês?", "texto": "...", "acao": "Solicitar convite · link na bio", "aviso": "Acesso por convite."}
+  ],
+  "legenda": "Texto da legenda...",
+  "hashtags": ["financaspessoais", "organizacaofinanceira"],
+  "fontes": ["https://... (acesso em 22/12/2026)"],
+  "story_adesivo": "Story 2: enquete 'Você sabe quanto já gastou no cartão este mês?' Sim / Não"
+}
+```
+
+**Tipos de slide:** `capa` (título grande), `texto` (passo numerado), `lista` (até 5 itens), `dado` (número grande + fonte obrigatória), `tela` (captura do app com valores de exemplo), `cta` (chamada final).
+
+**Destaques no texto:** `**trecho**` fica dourado. `\n` quebra a linha.
+
+**Regras:**
+- Capa com no máximo ~8 palavras no título. Texto de slide com no máximo 3 linhas.
+- Todo slide `dado` leva `fonte`. Valor de exemplo leva a palavra "exemplo".
+- Até 5 hashtags por post (limite atual do Instagram, ver pesquisa).
+- Se a geração avisar "texto reduzido", encurte.
+- Story que pede enquete, pergunta ou link: escreva em `story_adesivo`. O adesivo é colocado pelo humano no próprio Instagram.
+
+## Peças prontas
+
+| id | formato | pilar | revisão | aprovação | postado |
+|---|---|---|---|---|---|
+| 00-perfil | perfil | — | — | — | — |
+| 00-destaques | destaque | — | — | — | — |
+| 2026-12-28-story-boas-vindas | story | Por dentro da Valorum | APROVADO (T-0028, 22/12) | — | — |
+| 2026-12-29-carrossel-contas-de-janeiro | carrossel | Calendário do bolso | APROVADO (T-0028, 22/12) | — | — |
+| 2026-12-29-story-13-salario | story | Calendário do bolso | APROVADO (T-0028, 22/12) | — | — |
+| 2026-12-30-story-previsto-real | story | Mês sob controle | APROVADO (T-0028, 22/12) | — | — |
+| 2026-12-31-carrossel-metas-2027 | carrossel | Mês sob controle | APROVADO (T-0028, 22/12) | — | — |
+| 2026-12-31-story-virada | story | Mês sob controle | APROVADO (T-0028, 22/12) | — | — |
+| 2027-01-01-story-ano-novo | story | Mês sob controle | APROVADO (T-0028, 22/12) | — | — |
+| 2027-01-02-carrossel-custo-do-mes | carrossel | Reserva e patrimônio (conceitos) | APROVADO (T-0028, 22/12) | — | — |
+| 2027-01-02-story-custo-do-mes | story | Reserva e patrimônio (conceitos) | APROVADO (T-0028, 22/12) | — | — |
+| 2027-01-03-story-caixinha | story | Cartão, parcelas e dívidas | APROVADO (T-0028, 22/12) | — | — |
+| fixado-1-o-que-e | carrossel | Por dentro da Valorum | APROVADO (T-0028, 22/12) | — | — |
+| fixado-2-convite | carrossel | Por dentro da Valorum | APROVADO (T-0028, 22/12) | — | — |
+| fixado-3-o-que-nao-faz | carrossel | Por dentro da Valorum | APROVADO (T-0028, 22/12) | — | — |
+
+Pedido de aprovação da semana 1 e do perfil: **A-0010**. A coluna "aprovação" é preenchida quando o humano aprovar.

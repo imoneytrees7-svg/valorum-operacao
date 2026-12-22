@@ -60,3 +60,11 @@ Infraestrutura implementada e validada (`OPERACAO/RELATORIO_VALIDACAO_FINAL.md`,
 - Rodada 2 (correção mínima: tirar as frases "nuvem sem criptografia", manter "acesso técnico", acrescentar aviso do código de recuperação): APROVADO; ajustes I1/S1/S2 aplicados. MAPA_DE_AFIRMACOES linhas 27 e 27b.
 - Pacote site-ecb8615-v2 (só index.html da página de vendas muda), teste-site 12 de 12. Pedido A-0009 APROVADO e publicado em 22/12 18:47 UTC pelo humano; conferido no ar: /, /login e /privacidade 200; o aviso de recuperação aparece 2 vezes; "ponta a ponta", "nem a Valorum" e "não para a cópia na nuvem" não aparecem; app sem mudança (index-By06BG74.js).
 - Futuro: divulgar a criptografia na nuvem exige SEC-02 (política de senha) e, idealmente, R1 (separar senha de login e chave), com nova revisão.
+
+## Instagram orgânico da Valorum (22/12/2026)
+- Pedido do humano: organizar o Instagram (bio, pesquisa do nicho, cards de post/carrossel/story, rotina diária) para crescer organicamente antes do tráfego pago. Postagem **manual** pelo humano (decisão de 22/12; conexão com a API da Meta não será feita por ora).
+- T-0026 pesquisa do nicho (Pesquisador de Tendências; Verificador de Realidade APROVADO, 12 dados conferidos). T-0027 plano de métricas e planilha (Repórter de Analytics; Verificador de Realidade APROVADO). T-0028 estratégia: bio, destaques, pilares, calendário de 4 semanas 28/12–24/01 (Estrategista de Redes Sociais; Revisor de Conformidade BR APROVADO com ajustes J1–J7, E1–E4). T-0029 peças: gerador `instagram/gerar-pecas.mjs`, 70 imagens (perfil, 7 destaques, 3 fixados, semana 1). T-0030 rotina `PROCESSOS/INSTAGRAM_ROTINA_DIARIA.md` + comando `/instagram-dia` (em revisão pelo Otimizador de Processos).
+- Mapa de afirmações: linha 31 atualizada (política e identificação publicadas; endereço e Termos pendentes, D-013); linhas I1–I4 do Instagram.
+- Pasta de postagem: `C:\Users\User\Documents\VALORUM\Instagram Valorum` (CALENDARIO.txt, LEGENDAS.txt por dia, BIO E PERFIL.txt), gerada por `instagram/exportar-dias.mjs`.
+- **Pedido A-0010 AGUARDANDO** o humano: publicação manual das 13 peças da semana 1 + bio, foto e destaques. Validade sugerida: `--validade 288` (até 03/01).
+- Pendências: revisar `telas/cartoes.png` antes da semana 2; semanas 2–4 pelo `/instagram-dia`; linha 3 do mapa (CVM) com advogado.

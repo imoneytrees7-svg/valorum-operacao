@@ -1,0 +1,29 @@
+PERFIL DO INSTAGRAM DA VALORUM — o que preencher
+(fonte: ESTRATEGIA_INSTAGRAM.md §1 e §2, revisado pelo Revisor de Conformidade BR em 22/12/2026)
+
+TIPO DE CONTA: Profissional (Empresa ou Criador) — libera o Insights.
+NOME (campo "Nome"): Valorum | Controle financeiro
+NOME DE USUÁRIO (@): @valorumdash  — se estiver ocupado: @valorum, @valorum.app, @usevalorum
+   (confira a disponibilidade no próprio Instagram)
+CATEGORIA: Aplicativo ou Software. Não usar "Serviços financeiros", "Banco" ou "Consultor financeiro".
+
+BIO (copie as 3 linhas, 141 caracteres):
+Controle financeiro e patrimonial pessoal, visual e sem planilha.
+Não pede a senha do banco. O app faz as contas.
+Acesso por convite no link:
+
+LINK: https://www.valorumdash.com.br   — título do link: Solicitar convite
+BOTÃO DE CONTATO: só e-mail (valorumdash@gmail.com). Não usar "Comprar", "Reservar" ou "Doar".
+FOTO DE PERFIL: pasta "Foto de perfil" — recomendada: foto-perfil-simbolo.png
+
+DESTAQUES (capas na pasta "Capas dos destaques", nesta ordem):
+1. Comece       — os 3 passos do convite, o que é a Valorum
+2. Meses        — previsto x real, contas de janeiro, custo do mês
+3. Cartões      — parcelas, rotativo, lista de dívidas (a partir da semana 2)
+4. Patrimônio   — só conceitos (reserva, patrimônio líquido); sem tela de patrimônio/planejador
+5. Dicas        — IPVA, IPTU, volta às aulas, 13º
+6. Privacidade  — o que a Valorum não faz, link da política de privacidade
+7. Dúvidas      — respostas da caixinha, sem nome de quem perguntou (a partir da semana 2)
+Um destaque só aparece depois que você salvar nele o primeiro story.
+
+ATENÇÃO: o link leva à página publicada, que ainda não tem Termos de uso nem endereço do fornecedor (decisão D-013).

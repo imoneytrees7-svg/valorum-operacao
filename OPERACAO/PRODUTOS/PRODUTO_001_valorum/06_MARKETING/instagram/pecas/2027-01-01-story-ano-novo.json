@@ -1,0 +1,17 @@
+{
+  "id": "2027-01-01-story-ano-novo",
+  "tema_titulo": "Ano novo, mês novo",
+  "formato": "story",
+  "tema": "claro",
+  "pilar": "Mês sob controle",
+  "horario_sugerido": "2027-01-01 10:30 (stories 1 e 2) e 19:00 (story 3)",
+  "slides": [
+    {"tipo": "capa", "chamada": "Feliz 2027", "titulo": "Ano novo,\n**mês novo**", "sub": "Três coisas para anotar hoje, sem pressa."},
+    {"tipo": "lista", "titulo": "Para anotar hoje", "itens": ["Quanto entra em janeiro", "Contas fixas e vencimentos", "Contas extras do início do ano"]},
+    {"tipo": "texto", "titulo": "Já anotou?", "texto": "Toque no adesivo quando terminar a sua lista."}
+  ],
+  "legenda": "",
+  "hashtags": [],
+  "fontes": ["Sem números."],
+  "story_adesivo": "Story 3: adesivo de emoji deslizante (barra) com a pergunta 'Quanto da lista você já fez?'. Opcional: adesivo 'Compartilhar post' com o carrossel 2026-12-29-carrossel-contas-de-janeiro. Salvar no destaque 'Meses'."
+}

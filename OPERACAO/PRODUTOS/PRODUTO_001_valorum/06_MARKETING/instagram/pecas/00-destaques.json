@@ -1,0 +1,8 @@
+{"id":"00-destaques","formato":"destaque","tema":"escuro","slides":[
+{"icone":"inicio","nome":"Comece","arquivo":"01-comece.png"},
+{"icone":"meses","nome":"Meses","arquivo":"02-meses.png"},
+{"icone":"cartao","nome":"Cartões","arquivo":"03-cartoes.png"},
+{"icone":"patrimonio","nome":"Patrimônio","arquivo":"04-patrimonio.png"},
+{"icone":"dicas","nome":"Dicas","arquivo":"05-dicas.png"},
+{"icone":"privacidade","nome":"Privacidade","arquivo":"06-privacidade.png"},
+{"icone":"perguntas","nome":"Dúvidas","arquivo":"07-duvidas.png"}]}

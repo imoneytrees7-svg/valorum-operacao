@@ -1,0 +1,74 @@
+{
+  "id": "2026-12-29-carrossel-contas-de-janeiro",
+  "tema_titulo": "Contas de janeiro",
+  "formato": "carrossel",
+  "tema": "escuro",
+  "pilar": "Calendário do bolso",
+  "horario_sugerido": "2026-12-29 12:00",
+  "slides": [
+    {
+      "tipo": "capa",
+      "chamada": "Janeiro chegou",
+      "titulo": "Janeiro tem conta extra.\n**Ponha no papel antes.**",
+      "sub": "IPVA, IPTU, escola: veja o mês antes de ele começar."
+    },
+    {
+      "tipo": "dado",
+      "chamada": "Você não está só",
+      "numero": "88%",
+      "texto": "dizem sentir o acúmulo de despesas do início do ano como **fator de estresse financeiro**.",
+      "fonte": "Serasa/Opinion Box, 1.266 entrevistas (17 a 30/12/2025), publicado em jan/2026"
+    },
+    {
+      "tipo": "lista",
+      "titulo": "Liste as contas extras",
+      "itens": [
+        "IPVA (calendário do seu estado)",
+        "IPTU (datas da sua cidade)",
+        "Matrícula e material escolar",
+        "Seguros, anuidades, renovações",
+        "Parcelas das compras de dezembro"
+      ]
+    },
+    {
+      "tipo": "texto",
+      "num": "01",
+      "titulo": "Valor e vencimento",
+      "texto": "Para cada conta: quanto é, quando vence e se dá para pagar à vista ou parcelado."
+    },
+    {
+      "tipo": "texto",
+      "num": "02",
+      "titulo": "À vista ou parcelado?",
+      "texto": "Em SP, o IPVA 2027 de veículo usado tem 3% de desconto à vista em janeiro ou **até 5 parcelas, conforme o valor do imposto**.",
+      "fonte": "CNN Brasil, IPVA 2027 em SP, publicado em 09/11/2026"
+    },
+    {
+      "tipo": "texto",
+      "num": "03",
+      "titulo": "Some e compare",
+      "texto": "Some as contas extras e compare com a renda de janeiro. **Melhor saber agora do que no dia 10.**"
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Quer ver janeiro em uma tela?",
+      "texto": "Na Valorum, cada conta entra como custo fixo ou variável, com previsto e real.",
+      "acao": "Solicitar convite · link na bio",
+      "aviso": "Acesso por convite."
+    }
+  ],
+  "legenda": "Janeiro não é um mês comum: é o mês das contas extras. E dá para ver isso antes de ele começar.\n\nNuma pesquisa da Serasa com a Opinion Box, 88% disseram sentir o acúmulo de despesas do início do ano como um fator de estresse financeiro. Entre os donos de veículo, 47% ainda não sabiam como iam pagar o IPVA ou nem tinham pensado nisso, e 43% pretendiam parcelar.\n\nO passo a passo:\n1. Liste as contas extras: IPVA, IPTU, matrícula e material escolar, seguros e anuidades, parcelas das compras de dezembro.\n2. Para cada uma, anote valor, vencimento e se dá para pagar à vista ou parcelado.\n3. Em SP, o IPVA 2027 de veículo usado tem desconto de 3% para pagamento à vista em janeiro (vencimentos de 11 a 22/01, conforme o final da placa) ou pode ser pago em até 5 parcelas, sem desconto, conforme o valor do imposto. Em outros estados, confira o calendário da Secretaria da Fazenda local.\n4. Some tudo e compare com a renda de janeiro.\n\nQual dessas contas pesa mais aí em janeiro? Conta nos comentários.\n\nSalve para fazer a lista com calma e mande para quem divide as contas com você. Na Valorum, cada conta entra como custo fixo ou variável, com previsto e real. Convite pelo link na bio.",
+  "hashtags": [
+    "ipva2027",
+    "organizacaofinanceira",
+    "financaspessoais",
+    "controlefinanceiro",
+    "educacaofinanceira"
+  ],
+  "fontes": [
+    "https://www.serasa.com.br/imprensa/ipva-pesa-no-bolso-e-falta-de-planejamento-preocupa-motoristas-aponta-serasa/ (Serasa/Opinion Box, 1.266 entrevistas de 17 a 30/12/2025, publ. jan/2026; acesso em 22/12/2026, via pesquisa T-0026, F15)",
+    "https://www.cnnbrasil.com.br/auto/ipva-2027-confira-calendario-de-pagamento-e-descontos-em-sp/ (IPVA 2027 SP, publ. 09/11/2026; acesso em 22/12/2026, via pesquisa T-0026, F16)",
+    "MAPA_DE_AFIRMACOES.md, linha 11 (OK)"
+  ],
+  "story_adesivo": ""
+}
