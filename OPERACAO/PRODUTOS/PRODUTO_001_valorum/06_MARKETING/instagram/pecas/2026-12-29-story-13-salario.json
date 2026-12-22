@@ -31,7 +31,8 @@
       "tipo": "passo",
       "titulo": "Passo a passo no feed",
       "texto": "Hoje tem carrossel: como pôr as contas de janeiro no papel.",
-      "icone": "grafico"
+      "icone": "grafico",
+      "ilustracao": "calendario"
     },
     {
       "tipo": "cta",

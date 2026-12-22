@@ -21,7 +21,7 @@ export const ILUSTRACOES = {
 <g transform="rotate(6 200 210)" filter="url(#f-sombra)"><rect x="80" y="150" width="250" height="160" rx="22" fill="url(#g-navy)"/>
 <rect x="108" y="190" width="46" height="36" rx="7" fill="url(#g-ouro)"/><path d="M108 202h46M108 214h46M124 190v36M138 190v36" stroke="#9c7f45" stroke-width="1.5"/>
 <text x="108" y="268" font-family="Space Grotesk,Arial" font-size="18" letter-spacing="2" fill="#dcc28c">•••• •••• •••• 4821</text>
-<circle cx="282" cy="200" r="16" fill="#c7aa70" opacity=".9"/><circle cx="302" cy="200" r="16" fill="#dcc28c" opacity=".7"/></g>`),
+<rect x="270" y="190" width="34" height="8" rx="4" fill="#dcc28c" opacity=".7"/></g>`),
 
   calendario: svg(`${sombra()}
 <g filter="url(#f-sombra)"><rect x="80" y="90" width="240" height="240" rx="26" fill="url(#g-creme)"/><path d="M80 116a26 26 0 0 1 26-26h188a26 26 0 0 1 26 26v38H80z" fill="url(#g-navy)"/>
@@ -55,11 +55,11 @@ ${pilha(130, 340, 5)}${pilha(225, 340, 8)}${pilha(310, 340, 3, 80)}
 ${moeda(150, 150, 44)}${moeda(265, 120, 36)}`),
 
   cofrinho: svg(`${sombra(200, 350, 120)}
-<g filter="url(#f-sombra)"><rect x="128" y="108" width="144" height="26" rx="10" fill="url(#g-navy)"/>
+<g filter="url(#f-sombra)"><rect x="128" y="108" width="144" height="26" rx="10" fill="url(#g-navy)" stroke="#dcc28c" stroke-width="4"/>
 <path d="M120 150c0-10 8-16 18-16h124c10 0 18 6 18 16v170c0 14-10 24-24 24H144c-14 0-24-10-24-24z" fill="#e9eef5" opacity=".92"/>
 ${pilha(200, 330, 6, 120)}<circle cx="170" cy="222" r="20" fill="url(#g-ouro)"/><circle cx="226" cy="236" r="18" fill="url(#g-ouro)"/>
 <path d="M120 150c0-10 8-16 18-16h124c10 0 18 6 18 16v170c0 14-10 24-24 24H144c-14 0-24-10-24-24z" fill="url(#g-vidro)" stroke="#c9d3e0" stroke-width="3"/></g>
-<path d="M200 108c0-30 10-52 36-66-2 30-14 48-36 66zM200 108c-4-26-18-42-44-46 6 26 20 40 44 46z" fill="#4c8f6a"/>`),
+`),
 
   carteira: svg(`${sombra(200, 345, 140)}
 <g filter="url(#f-sombra)"><rect x="96" y="96" width="170" height="92" rx="10" fill="#e7dcc2" transform="rotate(-10 180 140)"/><rect x="118" y="86" width="170" height="92" rx="10" fill="#f3efe6" transform="rotate(6 200 130)"/>
@@ -87,7 +87,7 @@ ${[0, 1, 2, 3, 4].map(i => `<rect x="${146 + i * 23}" y="${300 - [30, 46, 38, 60
 
   escudo: svg(`${sombra()}
 <g filter="url(#f-sombra)"><path d="M200 60l120 44v90c0 76-52 130-120 150-68-20-120-74-120-150v-90z" fill="url(#g-navy)"/><path d="M200 88l94 34v72c0 60-40 104-94 122z" fill="#1d3354"/>
-<path d="M150 200l34 34 66-72" stroke="url(#g-ouro)" stroke-width="22" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`),
+<circle cx="200" cy="186" r="26" fill="url(#g-ouro)"/><rect x="189" y="196" width="22" height="52" rx="11" fill="url(#g-ouro)"/></g>`),
 
   convite: svg(`${sombra(200, 345, 140)}
 <g filter="url(#f-sombra)"><rect x="70" y="140" width="260" height="190" rx="22" fill="url(#g-navy)"/>

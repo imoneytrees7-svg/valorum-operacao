@@ -15,7 +15,7 @@
     {
       "tipo": "passo",
       "titulo": "A conta em 2 linhas",
-      "texto": "Custos fixos + custos variáveis = **o custo do seu mês**.",
+      "texto": "Custos fixos + custos variáveis = **o custo do seu mês**. O número na calculadora é um exemplo.",
       "icone": "calculadora",
       "ilustracao": "calculadora"
     },
