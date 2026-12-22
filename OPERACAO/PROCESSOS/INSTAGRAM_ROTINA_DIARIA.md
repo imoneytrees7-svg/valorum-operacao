@@ -67,6 +67,8 @@ C:\Users\User\Documents\VALORUM\Instagram Valorum\   pasta do humano (gerada por
 - Escrever o JSON de cada peça em `pecas/` (modelo em `PECAS.md`), com a legenda (com uma pergunta no fim), **3 a 5 hashtags** (limite atual do Instagram: 5) e as fontes.
 - Registrar em `diario/AAAA-MM-DD.md`, seção **Pauta**, e acrescentar as peças na tabela "Peças prontas" do `PECAS.md`.
 
+**Regras de formato (sempre):** cards alternando escuro e claro (branco) dentro de cada peça; o **último card de toda peça é um CTA para o link na bio** (no story, com adesivo de link). Detalhes em `PECAS.md`.
+
 **Regras de texto (sempre):**
 - Educar primeiro. O app aparece no fim, como uma forma de fazer, nunca como promessa.
 - Sem promessa de economia, de enriquecimento ou de "sair das dívidas".

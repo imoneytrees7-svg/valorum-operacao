@@ -4,14 +4,40 @@
   "formato": "story",
   "tema": "claro",
   "pilar": "Por dentro da Valorum",
-  "horario_sugerido": "2026-12-28 13:00 (stories 1 e 2) e 20:00 (story 3)",
+  "horario_sugerido": "2026-12-28 13:00 (stories 1 e 2) e 20:00 (stories 3 e 4)",
   "slides": [
-    {"tipo": "capa", "chamada": "Novo por aqui", "titulo": "Oi! Este é o perfil\n**da Valorum**", "sub": "Organização financeira sem planilha e sem promessa."},
-    {"tipo": "lista", "titulo": "O que vai ter aqui", "itens": ["Contas de janeiro, sem susto", "Cartão e parcelas, explicados", "Como a Valorum funciona"]},
-    {"tipo": "texto", "titulo": "Do que você quer saber mais?", "texto": "Vote aqui embaixo. A resposta decide os próximos posts."}
+    {
+      "tipo": "capa",
+      "chamada": "Novo por aqui",
+      "titulo": "Oi! Este é o perfil\n**da Valorum**",
+      "sub": "Organização financeira sem planilha e sem promessa."
+    },
+    {
+      "tipo": "lista",
+      "titulo": "O que vai ter aqui",
+      "itens": [
+        "Contas de janeiro, sem susto",
+        "Cartão e parcelas, explicados",
+        "Como a Valorum funciona"
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Do que você quer saber mais?",
+      "texto": "Vote aqui embaixo. A resposta decide os próximos posts."
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Quer conhecer a Valorum?",
+      "texto": "Controle financeiro e patrimonial pessoal, visual e sem planilha.",
+      "acao": "Solicitar convite · link na bio",
+      "aviso": "Acesso por convite."
+    }
   ],
   "legenda": "",
   "hashtags": [],
-  "fontes": ["Sem números. Sobre a Valorum: MAPA_DE_AFIRMACOES.md, linha 1 (OK)"],
-  "story_adesivo": "Story 1: adesivo de link para https://www.valorumdash.com.br com o texto 'Solicitar convite' (opcional). Story 2: adesivo 'Compartilhar post' com o fixado 1 (o que é a Valorum), se o humano quiser. Story 3: enquete 'Do que você quer saber mais?' com as opções 'Cartão e parcelas' / 'Contas de janeiro'. Depois, salvar os 3 no destaque 'Comece'."
+  "fontes": [
+    "Sem números. Sobre a Valorum: MAPA_DE_AFIRMACOES.md, linha 1 (OK)"
+  ],
+  "story_adesivo": "Story 2: adesivo 'Compartilhar post' com o fixado 1 (o que é a Valorum), se o humano quiser. Story 3: enquete 'Do que você quer saber mais?' com as opções 'Cartão e parcelas' / 'Contas de janeiro'. Depois, salvar os 4 no destaque 'Comece'. Último story (4): adesivo de link para https://www.valorumdash.com.br com o texto \"Solicitar convite\"."
 }

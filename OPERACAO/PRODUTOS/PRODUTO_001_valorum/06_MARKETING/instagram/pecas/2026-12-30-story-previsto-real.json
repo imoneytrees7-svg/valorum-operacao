@@ -4,14 +4,35 @@
   "formato": "story",
   "tema": "claro",
   "pilar": "Mês sob controle",
-  "horario_sugerido": "2026-12-30 09:00 (stories 1 e 2) e 20:00 (story 3)",
+  "horario_sugerido": "2026-12-30 09:00 (stories 1 e 2) e 20:00 (stories 3 e 4)",
   "slides": [
-    {"tipo": "capa", "chamada": "Pergunta rápida", "titulo": "Você anota o que\n**planeja gastar?**"},
-    {"tipo": "texto", "titulo": "Previsto x real", "texto": "Previsto é o que você planeja. Real é o que aconteceu. **A diferença conta a história do mês.**"},
-    {"tipo": "texto", "titulo": "Isso ou aquilo?", "texto": "Como você controla o seu dinheiro hoje? Vote aqui embaixo."}
+    {
+      "tipo": "capa",
+      "chamada": "Pergunta rápida",
+      "titulo": "Você anota o que\n**planeja gastar?**"
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Previsto x real",
+      "texto": "Previsto é o que você planeja. Real é o que aconteceu. **A diferença conta a história do mês.**"
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Isso ou aquilo?",
+      "texto": "Como você controla o seu dinheiro hoje? Vote aqui embaixo."
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Previsto e real, lado a lado",
+      "texto": "Na Valorum, cada conta tem o previsto e o real.",
+      "acao": "Solicitar convite · link na bio",
+      "aviso": "Acesso por convite."
+    }
   ],
   "legenda": "",
   "hashtags": [],
-  "fontes": ["Sem números. Conceito de previsto e real: MAPA_DE_AFIRMACOES.md, linha 11 (OK)"],
-  "story_adesivo": "Story 3: enquete com 4 opções 'Como você controla hoje?': 'Caderno' / 'Planilha' / 'App' / 'Na cabeça'. O resultado alimenta o carrossel de 10/01 (caderno, planilha ou app). Salvar no destaque 'Meses'."
+  "fontes": [
+    "Sem números. Conceito de previsto e real: MAPA_DE_AFIRMACOES.md, linha 11 (OK)"
+  ],
+  "story_adesivo": "Story 3: enquete com 4 opções 'Como você controla hoje?': 'Caderno' / 'Planilha' / 'App' / 'Na cabeça'. O resultado alimenta o carrossel de 10/01 (caderno, planilha ou app). Salvar no destaque 'Meses'. Último story (4): adesivo de link para https://www.valorumdash.com.br com o texto \"Solicitar convite\"."
 }

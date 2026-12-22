@@ -33,7 +33,14 @@ const CSS = `
 html,body{width:var(--w);height:var(--h);overflow:hidden}
 body{font-family:Inter,'Segoe UI',sans-serif;background:var(--bg);color:var(--tx);position:relative;-webkit-font-smoothing:antialiased}
 .escuro{--bg:#08172b;--card:#12233d;--tx:#f8fafc;--mu:#a9b6c8;--ac:#c7aa70;--ac2:#dcc28c;--ln:rgba(199,170,112,.28)}
-.claro{--bg:#f6f4ef;--card:#ffffff;--tx:#08172b;--mu:#5b6b80;--ac:#8a6a2b;--ac2:#a88b52;--ln:rgba(8,23,43,.14)}
+.claro{--bg:#ffffff;--card:#f6f4ef;--tx:#08172b;--mu:#4f5f74;--ac:#8a6a2b;--ac2:#a88b52;--ln:rgba(199,170,112,.45)}
+.claro .moldura{position:absolute;inset:30px;border:3px solid rgba(199,170,112,.7);border-radius:30px}
+.claro .fundo .brilho{background:radial-gradient(circle,rgba(199,170,112,.22),transparent 65%)}
+.claro .fundo .barras{opacity:.22}
+.claro ul.lista li{border-color:rgba(199,170,112,.5)}
+.claro .tela{box-shadow:0 24px 60px rgba(8,23,43,.18)}
+.claro .botao{background:#08172b;color:#dcc28c}
+.escuro .botao{background:#c7aa70;color:#08172b}
 .claro .logo{filter:none}
 .fundo{position:absolute;inset:0;pointer-events:none}
 .fundo .brilho{position:absolute;width:900px;height:900px;border-radius:50%;right:-380px;top:-380px;background:radial-gradient(circle,rgba(199,170,112,.16),transparent 65%)}
@@ -62,7 +69,6 @@ ul.lista li::before{content:attr(data-n);position:absolute;left:30px;top:28px;fo
 .claro .grande{color:var(--ac)}
 .fonte{position:absolute;left:80px;right:80px;bottom:calc(var(--rod) + 70px);font:400 24px/1.4 Inter,sans-serif;color:var(--mu)}
 .botao{display:inline-block;margin-top:56px;padding:30px 52px;border-radius:999px;background:var(--ac);color:#08172b;font:700 34px 'Space Grotesk',sans-serif;letter-spacing:.04em;align-self:flex-start}
-.claro .botao{color:#fff}
 .aviso{margin-top:40px;font:400 26px/1.45 Inter,sans-serif;color:var(--mu)}
 .tela{max-height:640px;margin-top:44px;border-radius:24px;border:1px solid var(--ln);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35)}
 .tela img{display:block;width:100%}
@@ -86,7 +92,9 @@ function slideHTML(peca, s, i, total) {
   const story = peca.formato === 'story';
   // Story: margens livres para a interface do Instagram (topo ~250px, base ~340px)
   const v = story ? {topo: '120px', mt: '300px', mb: '420px', rod: '170px'} : {topo: '70px', mt: '190px', mb: '170px', rod: '70px'};
-  const tema = s.tema || peca.tema || 'escuro';
+  const base = peca.tema || 'escuro';
+  const outro = base === 'escuro' ? 'claro' : 'escuro';
+  const tema = s.tema || (peca.alternar === false ? base : (i % 2 === 0 ? base : outro));
   const contador = total > 1 ? `<span class="cont">${i + 1}/${total}</span>` : '<span></span>';
   const rodDir = s.tipo === 'capa' && peca.formato === 'carrossel' ? '<span class="seta">arraste →</span>' : '';
   let corpo = '';
@@ -116,7 +124,7 @@ function slideHTML(peca, s, i, total) {
   const fonte = s.fonte ? `<p class="fonte">Fonte: ${esc(s.fonte)}</p>` : '';
   return `<!doctype html><html><head><meta charset="utf-8"><style>${CSS}</style></head>
 <body class="${tema}${story ? ' story' : ''}" style="--w:${w}px;--h:${h}px;--topo:${v.topo};--mt:${v.mt};--mb:${v.mb};--rod:${v.rod}">
-<div class="fundo"><div class="brilho"></div>${fundoExtra}</div>
+<div class="fundo"><div class="brilho"></div>${fundoExtra}</div>${tema === 'claro' ? '<div class="moldura"></div>' : ''}
 <div class="topo"><img class="logo" src="${LOGO}">${contador}</div>
 <div class="miolo" id="miolo">${corpo}</div>${fonte}
 <div class="rodape"><span>valorumdash.com.br</span>${rodDir}</div>
@@ -162,6 +170,10 @@ try {
     fs.mkdirSync(dir, {recursive: true});
     const p = await browser.newPage({viewport: {width: w, height: h}});
     const slides = peca.slides || [];
+    if (TAM[peca.formato] && !['perfil', 'destaque'].includes(peca.formato)) {
+      const ult = slides[slides.length - 1] || {};
+      if (ult.tipo !== 'cta' || !/link na bio/i.test(ult.acao || '')) throw new Error(`${peca.id}: o último card precisa ser um CTA (tipo "cta") com "acao" levando ao link na bio`);
+    }
     for (let i = 0; i < slides.length; i++) {
       const html = ['perfil', 'destaque'].includes(peca.formato) ? especialHTML(peca, slides[i]) : slideHTML(peca, slides[i], i, slides.length);
       const f = path.join(tmp, `${peca.id}-${i}.html`);
