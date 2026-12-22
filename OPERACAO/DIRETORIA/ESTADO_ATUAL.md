@@ -54,3 +54,9 @@ Infraestrutura implementada e validada (`OPERACAO/RELATORIO_VALIDACAO_FINAL.md`,
 - Feito em `candidata` (ecb8615): `src/styles/tema-escuro.css` (~2 KB comprimido, só vale com html[data-theme=dark] e só no painel e janelas), `src/lib/tema.ts` (escolha guardada no aparelho, padrão claro), botão sol/lua no topo (App.tsx), rosca com cores por variável (Overview.tsx).
 - Testes: npm test 170 de 170; bateria no navegador 151 de 151 (nova suíte "Tema": botão, persistência, contraste WCAG de todos os textos visíveis no escuro em 5 seções, janela e 360 px); bateria inteira também com TEMA=escuro: 137 de 137. Pacote site-ecb8615: teste-site 12 de 12, bateria 151 de 151 em /login.
 - Pedido A-0008 APROVADO; **publicado pelo humano em 22/12/2026 18:33 UTC**; conferido no ar (assets/index-By06BG74.js com o tema; /, /privacidade e 404 iguais).
+
+## Texto de criptografia da página de vendas (22/12, pedido do humano)
+- Rodada 1 (texto "ponta a ponta"): REPROVADO pelo Revisor de Conformidade BR — lacuna I4 (senha da chave = senha do login, passa pelo serviço de login), §6.1 do E2EE_SINCRONIZACAO exige SEC-02 corrigida antes de divulgar cifra na nuvem.
+- Rodada 2 (correção mínima: tirar as frases "nuvem sem criptografia", manter "acesso técnico", acrescentar aviso do código de recuperação): APROVADO; ajustes I1/S1/S2 aplicados. MAPA_DE_AFIRMACOES linhas 27 e 27b.
+- Pacote site-ecb8615-v2 (só index.html da página de vendas muda), teste-site 12 de 12. Pedido A-0009, AGUARDANDO.
+- Futuro: divulgar a criptografia na nuvem exige SEC-02 (política de senha) e, idealmente, R1 (separar senha de login e chave), com nova revisão.
