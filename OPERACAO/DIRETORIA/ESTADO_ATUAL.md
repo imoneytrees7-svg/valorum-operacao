@@ -1,6 +1,6 @@
 # Estado atual
 
-**Atualizado em:** 2026-12-19 · **Por:** Diretoria (F02 no portão humano; SEC-01 implementada)
+**Atualizado em:** 2026-12-23 · **Por:** Diretoria (auditoria: `DIRETORIA/AUDITORIA_2026-12-23.md`)
 
 ## Situação
 Infraestrutura implementada e validada (`OPERACAO/RELATORIO_VALIDACAO_FINAL.md`, motor `ops.mjs` com **57/57 testes passando**). Tarefas de base concluídas (`T-0001` a `T-0005`).
@@ -68,3 +68,27 @@ Infraestrutura implementada e validada (`OPERACAO/RELATORIO_VALIDACAO_FINAL.md`,
 - Pasta de postagem: `C:\Users\User\Documents\VALORUM\Instagram Valorum` (CALENDARIO.txt, LEGENDAS.txt por dia, BIO E PERFIL.txt), gerada por `instagram/exportar-dias.mjs`.
 - **Pedido A-0010 APROVADO** pelo humano em 22/12 21:21Z, válido até 03/01/2027: publicação manual das 13 peças da semana 1 + bio, foto e destaques. Pasta re-exportada com "aprovado". Peças refeitas no mesmo dia (cards alternados claro/escuro e CTA final nos stories, pedido do humano), revisão APROVADA; novo pedido A-0011 (superado). Modelo visual v2 (referências do humano: ilustrações em código, ícones, passos, faixa de dica, novas capas de destaque), Revisor de Conformidade BR APROVADO na 2ª rodada; pedido A-0012 APROVADO pelo humano em 22/12 22:10Z (até 03/01). @ confirmado: @valorumdash (marca.json); CTA passou a "Siga @valorumdash" — alteração mínima no pedido A-0013, APROVADO em 22/12 22:14Z (até 03/01). Semana 1 pronta para postar a partir de 28/12.
 - Pendências: revisar `telas/cartoes.png` antes da semana 2; semanas 2–4 pelo `/instagram-dia`; linha 3 do mapa (CVM) com advogado.
+
+## 23/12/2026: cobrança, materiais e auditoria
+- **Decisões:**
+  - D-019: PRODUTO_003, a planilha, descartado.
+  - D-020 a D-024: oferta da assinatura.
+    - R$ 19,90 por mês ou R$ 99,90 por ano, com 7 dias de teste.
+    - 3 meses grátis para os cadastros atuais e modo básico sem plano.
+    - Pagamento pela Asaas.
+    - Primeira cobrança na hora e renovação automática.
+- **Aprovações:** A-0017 (oferta como documento) e A-0018 (texto dos e-mails; não autoriza envio).
+- **Tarefas concluídas:**
+  - T-0043: especificação da cobrança (`04_PRODUCAO/ESPEC_COBRANCA.md`).
+  - T-0044: e-mails aos convidados.
+  - T-0045: rascunho dos Termos para o advogado.
+  - T-0047: vídeo de campanha (`C:\Users\User\Documents\VALORUM\videos\valorum-campanha-v1.mp4`, não publicado).
+- **T-0046 (intro do painel):** recusada pelo humano ("não insira no site"). Retirada da `candidata` (`0a55b3d`); o código ficou na branch `intro-painel-arquivo`.
+- **Aguardando o humano:**
+  - as 4 respostas da cobrança, que viram D-025;
+  - o advogado;
+  - o endereço do fornecedor;
+  - as contas Asaas e Supabase de teste;
+  - uma cópia de segurança fora do computador (nenhum repositório tem remoto);
+  - confirmar a mudança não salva em `PROCESSOS/FLUXO_DE_TRABALHO.md`.
+- **Prontidão para venda:** cerca de 57%. Detalhe em `DIRETORIA/AUDITORIA_2026-12-23.md`.
