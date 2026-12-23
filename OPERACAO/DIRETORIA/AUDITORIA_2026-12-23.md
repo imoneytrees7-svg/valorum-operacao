@@ -20,7 +20,7 @@ Feita pela Diretoria em 23/12/2026, a pedido do humano: "Faça uma auditoria de 
 
 **Riscos encontrados:**
 1. **Alto: sem cópia fora do computador.** O repositório da operação e o do app não têm remoto (`git remote` vazio). Se o disco falhar, tudo se perde. Para resolver, o humano precisa escolher onde guardar: um GitHub privado (push só com aprovação), um disco externo ou uma nuvem.
-2. **Médio: mudança não salva nas regras do processo.** `OPERACAO/PROCESSOS/FLUXO_DE_TRABALHO.md` tem 3 linhas alteradas sem commit, sobre quando a Diretoria executa sozinha. Não foram feitas nesta conversa e mudam uma regra central. O humano precisa confirmar se a mudança é dele antes de salvar ou descartar.
+2. **Médio (resolvido): mudança nas regras do processo.** `OPERACAO/PROCESSOS/FLUXO_DE_TRABALHO.md`: o humano confirmou que a mudança é dele ("Sim, fui eu, pode salvar"). Salva no commit `fec8bbb`.
 3. **Baixo: tarefas abertas de produtos descartados.** T-0041 (planilha, PRODUTO_003, descartado) está EM_REVISAO e T-0037 (PRODUTO_002, descartado) está PENDENTE. T-0019 (landing) está APROVADO, mas não foi concluída. Ficam assim porque o motor não tem estado "cancelado". O registro está no STATUS de cada produto.
 
 O `ESTADO_ATUAL.md` não tinha o trabalho de 23/12. Foi atualizado nesta auditoria.

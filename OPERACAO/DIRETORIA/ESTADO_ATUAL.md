@@ -90,5 +90,4 @@ Infraestrutura implementada e validada (`OPERACAO/RELATORIO_VALIDACAO_FINAL.md`,
   - o endereço do fornecedor;
   - as contas Asaas e Supabase de teste;
   - uma cópia de segurança fora do computador (nenhum repositório tem remoto);
-  - confirmar a mudança não salva em `PROCESSOS/FLUXO_DE_TRABALHO.md`.
 - **Prontidão para venda:** cerca de 57%. Detalhe em `DIRETORIA/AUDITORIA_2026-12-23.md`.
