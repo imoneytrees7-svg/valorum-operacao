@@ -78,3 +78,10 @@
 - **O que se publica:** o pacote `C:\Users\User\Documents\VALORUM\publicar\site-a914ea0-v3` (página de vendas em /, app em /login, política em /privacidade), pedido `A-0006`. Substitui o pacote só do app (`A-0005`) como opção padrão de `publicar.cmd`; as condições de D-012 (teste de migração e cópia CSV) continuam valendo.
 - **Continua pendente:** endereço, termos de uso, revisão da política com advogado (citar a criptografia de ponta a ponta da nova versão e os serviços Google Fonts e cdnjs), advogado (CVM), INPI e autoria do emblema.
 - **Execução de D-012 e D-013 (2026-12-22 01:31 UTC):** o humano registrou A-0006 e publicou o pacote `site-a914ea0-v3` com `publicar.cmd`. Conferido no ar pela Diretoria (leitura, sem login): / = página de vendas, /login = app novo (assets/index-BJFW5K7L.js), /privacidade = política, endereço desconhecido = 404, regras de segurança por página ativas. Registro: `PRODUTOS/PRODUTO_001_valorum/09_LANCAMENTO/PUBLICACAO.md`. A-0005 (só o app) não foi usado.
+
+## D-014 — Abrir o PRODUTO_002 em paralelo ao Valorum
+- **Data:** 2026-12-23 · **Status:** APROVADA · **Decidido por:** humano (`A-0015`, no terminal)
+- **Escolha:** abrir o kit editável da primeira reunião de pais 2027 (educação infantil), low ticket, em paralelo ao `PRODUTO_001_valorum`, que segue ativo e sem alteração.
+- **Motivo:** o humano quer um produto mais simples que o Valorum e o Fluxo Real para começar a vender.
+- **Altera:** D-011 (produto novo adiado). Ela não é apagada.
+- **Não autoriza:** publicar, gastar, anunciar nem criar contas. O portão F02 → F03 continua exigindo decisão do humano.
