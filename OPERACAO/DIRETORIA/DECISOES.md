@@ -138,3 +138,12 @@
 - **Primeira cobrança:** no momento da assinatura, mesmo durante os 3 meses. Quem assina antes deixa de usar o restante do período grátis, e os e-mails e o checkout precisam dizer isso.
 - **Lista dos 3 meses:** todos os cadastros, inclusive os que aguardam aprovação de acesso.
 - **Renovação:** automática no mensal e no anual, com aviso antes de cada cobrança.
+
+## D-024 — Pendentes de acesso, guarda dos dados, desistência e teste
+- **Data:** 2026-12-23 · **Status:** APROVADA · **Decidido por:** humano (no chat: "Aprovados no dia, enquanto existir, fica sem plano, sim, aceito", respondendo aos itens 1 a 5)
+- **Pedidos de acesso pendentes:** aprovados todos no dia em que a cobrança for ligada.
+- **Dados de quem fica sem plano:** a pessoa continua vendo e exportando os dados, guardados enquanto a conta existir (confirma o acréscimo da Diretoria na D-023). A compatibilidade com a LGPD (arts. 15 e 16) fica para o advogado.
+- **Assinou durante os 3 meses e desistiu em 7 dias:** recebe a devolução e fica sem plano, no modo básico. Não volta aos 3 meses.
+- **Teste de 7 dias:** quem assina durante o teste paga na hora e perde os dias restantes.
+- **Aprovação condicionada:** o humano aceita que os textos (e-mails e Termos) sejam aprovados com a condição de o advogado validar os pontos jurídicos antes de qualquer envio ou publicação. Não autoriza enviar nem publicar.
+- **Ainda em aberto (T-0043):** tolerância após falha de pagamento, antecedência do aviso do mensal, consolidado e importação no modo básico, isenção da conta de administrador.

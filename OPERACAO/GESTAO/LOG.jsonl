@@ -303,3 +303,4 @@
 {"em":"2026-12-23T13:53:31Z","tipo":"tarefa_estado","id":"T-0045","de":"EM_REVISAO","para":"APROVADO","por":"Revisor de Conformidade BR"}
 {"em":"2026-12-23T13:53:50Z","tipo":"tarefa_estado","id":"T-0045","de":"APROVADO","para":"CONCLUIDO","por":"diretoria"}
 {"em":"2026-12-23T13:55:49Z","tipo":"tarefa_estado","id":"T-0043","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
+{"em":"2026-12-23T13:58:39Z","tipo":"tarefa_estado","id":"T-0044","de":"REPROVADO","para":"EM_EXECUCAO","por":"diretoria"}
