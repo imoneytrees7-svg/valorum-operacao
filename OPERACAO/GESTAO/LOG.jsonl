@@ -237,3 +237,12 @@
 {"em":"2026-12-23T11:49:40Z","tipo":"aprovacao_decidida","id":"A-0015","decisao":"APROVADO"}
 {"em":"2026-12-23T11:49:49Z","tipo":"produto_criado","produto":"PRODUTO_002_kit-reuniao-de-pais"}
 {"em":"2026-12-23T11:50:01Z","tipo":"tarefa_criada","id":"T-0037","produto":"PRODUTO_002_kit-reuniao-de-pais","fase":"F02","responsavel":"Pesquisador de Tendências"}
+{"em":"2026-12-23T11:53:57Z","tipo":"tarefa_estado","id":"T-0036","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
+{"em":"2026-12-23T11:55:54Z","tipo":"tarefa_estado","id":"T-0035","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
+{"em":"2026-12-23T11:56:29Z","tipo":"tarefa_estado","id":"T-0036","de":"EM_REVISAO","para":"REPROVADO","por":"Verificador de Realidade"}
+{"em":"2026-12-23T11:56:29Z","tipo":"tarefa_estado","id":"T-0036","de":"REPROVADO","para":"EM_EXECUCAO","por":"diretoria"}
+{"em":"2026-12-23T11:57:37Z","tipo":"tarefa_estado","id":"T-0035","de":"EM_REVISAO","para":"REPROVADO","por":"Verificador de Realidade"}
+{"em":"2026-12-23T11:57:37Z","tipo":"tarefa_estado","id":"T-0035","de":"REPROVADO","para":"EM_EXECUCAO","por":"diretoria"}
+{"em":"2026-12-23T11:58:52Z","tipo":"tarefa_estado","id":"T-0036","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
+{"em":"2026-12-23T11:59:36Z","tipo":"tarefa_estado","id":"T-0036","de":"EM_REVISAO","para":"APROVADO","por":"Verificador de Realidade"}
+{"em":"2026-12-23T11:59:36Z","tipo":"tarefa_estado","id":"T-0036","de":"APROVADO","para":"CONCLUIDO","por":"diretoria"}
