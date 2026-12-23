@@ -2,7 +2,7 @@
 produto: PRODUTO_002_kit-reuniao-de-pais
 titulo: Kit editável Primeira Reunião de Pais 2027 (educação infantil)
 fase_atual: F01
-situacao: EM_ANDAMENTO
+situacao: DESCARTADO
 criado_em: 2026-12-23T11:49:49Z
 fases_concluidas: []
 ---

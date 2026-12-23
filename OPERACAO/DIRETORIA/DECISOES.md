@@ -85,3 +85,15 @@
 - **Motivo:** o humano quer um produto mais simples que o Valorum e o Fluxo Real para começar a vender.
 - **Altera:** D-011 (produto novo adiado). Ela não é apagada.
 - **Não autoriza:** publicar, gastar, anunciar nem criar contas. O portão F02 → F03 continua exigindo decisão do humano.
+
+## D-015 — Trocar o kit de professoras por uma planilha de dívidas ligada ao Valorum
+- **Data:** 2026-12-23 · **Status:** APROVADA (direção) · **Decidido por:** humano (no chat: "pode trocar de produto, vamos focar em algum produto de finanças que possa ser renda extra ou dívidas, a planilha pode ser uma isca para topo de funil [...] Coloque um preço de R$ 19,90")
+- **Escolha:** descartar o `PRODUTO_002`. Novo produto: planilha para organizar e quitar dívidas, a R$ 19,90, com captura de nome e e-mail e uso posterior da lista para divulgar o Valorum.
+- **Escolha da Diretoria entre dívidas e renda extra:** dívidas, por combinar com o Valorum e não depender de promessa de ganho.
+- **Condição:** divulgar o Valorum para a lista exige consentimento separado e opcional (LGPD), a confirmar pelo Revisor de Conformidade BR.
+- **Falta:** aprovação formal `A-0016` para abrir o produto (regra de um produto ativo).
+
+## D-016 — Preço da planilha de dívidas
+- **Data:** 2026-12-23 · **Status:** APROVADA · **Decidido por:** humano (no chat: "pode ser R$ 19,90 com cupom, sem cupom R$ 29,90")
+- **Escolha:** R$ 29,90 sem cupom e R$ 19,90 com cupom de cadastro. Substitui o preço único de R$ 19,90 da D-015 e a sugestão de R$ 14,90, não adotada.
+- **Condição:** o preço de R$ 29,90 deve estar realmente à venda para todos.
