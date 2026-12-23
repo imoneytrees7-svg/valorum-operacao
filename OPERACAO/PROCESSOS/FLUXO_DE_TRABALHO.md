@@ -2,11 +2,11 @@
 
 ## Papéis
 - **Humano:** define metas, aprova decisões críticas (no terminal dele), autoriza gastos e publicações.
-- **Diretoria = sessão principal do Claude Code** (comando `/operacao`): planeja, cria tarefas, convoca especialistas, verifica, muda estados, consolida. Não executa trabalho de especialista quando existe um especialista para isso.
+- **Diretoria = sessão principal do Claude Code** (comando `/operacao`): planeja, cria tarefas, convoca especialistas, verifica, muda estados, consolida. Convoca um especialista quando o trabalho é grande e independente ou depende da especialidade dele (pesquisa, produção, copy, design, código). O que se resolve em poucas chamadas de ferramenta, a própria Diretoria faz, como responsável `Diretoria`.
 - **Especialistas = subagentes** (`.claude/agents/` do projeto e `~/.claude/agents/`): executam uma tarefa e escrevem o entregável + relato.
 - **Revisores = subagentes de outro departamento:** escrevem o parecer. Nunca revisam o próprio trabalho.
 
-> Limitação técnica: subagentes não convocam outros subagentes. Toda convocação passa pela Diretoria.
+> Regra da operação: subagentes não convocam outros subagentes. Toda convocação passa pela Diretoria, para que cada tarefa fique registrada em `ops.mjs`.
 
 ## Ciclo de uma tarefa
 ```
@@ -21,7 +21,7 @@ Todas as transições são feitas com `node OPERACAO/ops.mjs tarefa estado ...`,
 ## Roteiro da Diretoria para cada tarefa
 1. `ops.mjs tarefa criar ...` com responsável, revisor, entregável(is), dependências e critérios.
 2. `ops.mjs tarefa estado T-x EM_EXECUCAO`.
-3. Convocar o especialista (ferramenta Agent, `subagent_type` = nome do agente) com o **briefing padrão** abaixo.
+3. Se a responsável for a Diretoria, ela mesma executa e preenche o relato. Senão, convocar o especialista (ferramenta Agent, `subagent_type` = nome do agente) com o **briefing padrão** abaixo.
 4. Conferir que o entregável existe e o relato foi preenchido → `EM_REVISAO`.
 5. Convocar o revisor com o briefing de revisão → ler o parecer → `APROVADO --por "<revisor>"` ou `REPROVADO --por "<revisor>"`.
 6. `CONCLUIDO` (ou `AGUARDANDO_APROVACAO` quando a tarefa exige o humano).
