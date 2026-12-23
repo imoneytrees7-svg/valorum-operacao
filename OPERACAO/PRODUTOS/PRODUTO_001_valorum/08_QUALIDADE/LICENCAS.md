@@ -28,6 +28,9 @@ Se as fontes forem hospedadas junto com o site, o arquivo `OFL.txt` de cada uma 
 | Ícones de interface (sprite SVG, 20 símbolos `i-*`) | Escritos dentro da página na T-0017. A origem não foi registrada na época | — | **Não confirmada.** Comparei cada traço com o `lucide-react` 0.344.0: só o sinal de "certo" do `i-shield` é igual ao de um ícone Lucide |
 | Painéis, celulares, cartões e gráficos | HTML e CSS desenhados para a página, com valores fictícios | Criação da operação | Sem material de terceiros identificado |
 | Fotos | Nenhuma | — | Não se aplica |
+| Fontes Cinzel e Manrope (vídeo de campanha, T-0047) | `06_MARKETING/video-campanha/assets/`, copiadas do app | SIL Open Font License 1.1 (`assets/OFL.txt`) | Uso comercial permitido. A licença acompanha os arquivos |
+| Símbolo Valorum no vídeo e na intro do painel (T-0046/T-0047) | `public/brand/symbol.svg` do app, sem alteração | Marca do humano | Mesma pendência do emblema acima (autoria/INPI) |
+| Vídeo `valorum-campanha-v1.mp4` | Gerado pela operação a partir de `cena.html`, sem música nem imagens de terceiros | Criação da operação | Sem material de terceiros |
 
 ## Limitações
 - Li as páginas de licença com uma ferramenta que resume o conteúdo. O humano ou o advogado deve abrir os links antes da publicação.

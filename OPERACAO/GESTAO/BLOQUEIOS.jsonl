@@ -16,3 +16,6 @@
 {"em":"2026-12-23T12:09:42.695Z","ferramenta":"Bash","motivo":"o registro de aprovações não pode ser manipulado por comando."}
 {"em":"2026-12-23T13:54:31.972Z","ferramenta":"Bash","motivo":"ação externa \"deploy\" exige aprovação humana (marque o comando com APROVACAO=A-xxxx de um pedido aprovado com escopo \"bash\")."}
 {"em":"2026-12-23T18:31:49.247Z","ferramenta":"Bash","motivo":"ação externa \"curl com envio de dados\" exige aprovação humana (marque o comando com APROVACAO=A-xxxx de um pedido aprovado com escopo \"bash\")."}
+{"em":"2026-12-23T19:29:48.666Z","ferramenta":"Bash","motivo":"ação externa \"curl com envio de dados\" exige aprovação humana (marque o comando com APROVACAO=A-xxxx de um pedido aprovado com escopo \"bash\")."}
+{"em":"2026-12-23T19:40:08.711Z","ferramenta":"Bash","motivo":"configurações e hooks de segurança só podem ser alterados pelo humano."}
+{"em":"2026-12-23T19:40:55.458Z","ferramenta":"Bash","motivo":"ação externa \"curl com envio de dados\" exige aprovação humana (marque o comando com APROVACAO=A-xxxx de um pedido aprovado com escopo \"bash\")."}
