@@ -89,5 +89,5 @@ Infraestrutura implementada e validada (`OPERACAO/RELATORIO_VALIDACAO_FINAL.md`,
   - o advogado;
   - o endereço do fornecedor;
   - as contas Asaas e Supabase de teste;
-  - uma cópia de segurança fora do computador (nenhum repositório tem remoto);
 - **Prontidão para venda:** cerca de 57%. Detalhe em `DIRETORIA/AUDITORIA_2026-12-23.md`.
+- **Cópia de segurança (D-025):** GitHub privado (`valorum-operacao` e `valorum-app`), atualizado pelo humano com `OPERACAO\backup-github.ps1`.
