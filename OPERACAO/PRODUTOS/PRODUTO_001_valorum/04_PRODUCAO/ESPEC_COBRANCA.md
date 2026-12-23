@@ -200,7 +200,9 @@ returns text language sql stable security definer set search_path = public as $$
   select case
     when not (select cobranca_ativa from valorum_billing_config where id = 1) then 'completo'
     when auth.uid() is null then 'leitura'
-    when auth.uid() = any (select admin_isentos from valorum_billing_config where id = 1) then 'completo'
+    -- Parênteses duplos: o subselect devolve um uuid[], e "= any (array)" compara com cada item.
+    -- Se a config não existir, o resultado é NULL e a linha cai no ramo seguinte: intencional (ninguém fica isento por falta de config).
+    when auth.uid() = any ((select admin_isentos from valorum_billing_config where id = 1)) then 'completo'
     else coalesce((
       select case
         when s.status = 'encerrada' or s.bloqueio_motivo is not null then 'leitura'
@@ -236,6 +238,9 @@ create policy "pagamentos: dono le" on public.valorum_billing_payments
 -- valorum_billing_log e valorum_billing_config: nenhuma política = nenhum acesso pelo cliente.
 revoke all on public.valorum_billing_log, public.valorum_billing_config from anon, authenticated;
 revoke insert, update, delete on public.valorum_subscriptions, public.valorum_billing_payments from anon, authenticated;
+-- anon nunca grava documentos (ajuste D): as restritivas abaixo valem só para authenticated, e uma
+-- política antiga permissiva para anon (risco da SEC-03) continuaria valendo sem este revoke.
+revoke insert, update, delete on public.valorum_documents from anon;
 
 -- valorum_documents: as políticas de dono que já existem (permissivas, nomes N/D) ficam como estão.
 -- As regras de nível são RESTRITIVAS (item 2 do parecer): no Postgres, políticas permissivas se somam
@@ -373,10 +378,28 @@ begin
 end $$;
 
 -- Para funções criadas no futuro neste schema:
-alter default privileges in schema public revoke execute on functions from public, anon, authenticated;
+-- Os privilégios padrão da Supabase vêm do papel postgres (ajuste E); sem "for role", o comando só
+-- valeria para funções criadas pelo papel que o executa.
+alter default privileges for role postgres in schema public revoke execute on functions from public, anon, authenticated;
+-- O revoke explícito do laço acima continua sendo a garantia; o caso 38b roda depois do script inteiro.
 ```
 - Os corpos (`...`) ficam para a implementação; as assinaturas, o `security definer`, o `search_path` e os grants acima são obrigatórios.
-- O `alter default privileges` muda o padrão do schema `public` para **todas** as funções novas. Conferir antes se alguma função futura do app precisa de grant explícito a `authenticated` (as RPCs `valorum_activate` e `valorum_decide_request` já existem e não são afetadas).
+- O `alter default privileges` muda o padrão do schema `public` para **todas** as funções novas. Conferir antes se alguma função futura do app precisa de grant explícito a `authenticated`. As RPCs que já existem (`valorum_activate`, `valorum_decide_request`) mantêm os grants que têm hoje.
+
+**`valorum_activate`: a única função chamada pelo cliente que grava assinatura** (ajuste A). Ela é chamada pelo app com o login da pessoa (`AccessGate.tsx:46`, `supabase.rpc('valorum_activate',{p_username})`) e, por isso, continua com EXECUTE para `authenticated`. A parte de cobrança acrescentada a ela segue estas regras, todas obrigatórias:
+1. Usa **só** `auth.uid()` e valores fixos do servidor. Nenhum parâmetro do cliente chega à linha de assinatura: `p_username` serve só ao perfil, como hoje.
+2. Cria a linha `teste` **só** se: `cobranca_ativa = true`, `dia_d` não é nulo e `auth.users.created_at >= dia_d` da própria conta. Valores: `status = 'teste'`, `origem = 'teste'`, `teste_inicio = now()`, `teste_fim = now() + make_interval(days => teste_dias)`, `acesso_ate = teste_fim`.
+3. **Não altera linha que já existe** (`insert ... on conflict (user_id) do nothing`): chamar de novo não dá dias a mais, e quem está em carência continua em carência.
+```sql
+-- Trecho acrescentado ao corpo de valorum_activate (o resto da função, código de produção N/D, não muda).
+insert into public.valorum_subscriptions (user_id, status, origem, teste_inicio, teste_fim, acesso_ate)
+select auth.uid(), 'teste', 'teste', now(), now() + make_interval(days => c.teste_dias), now() + make_interval(days => c.teste_dias)
+from public.valorum_billing_config c, auth.users u
+where c.id = 1 and c.cobranca_ativa and c.dia_d is not null
+  and u.id = auth.uid() and u.created_at >= c.dia_d
+on conflict (user_id) do nothing;
+```
+A função já é `security definer` hoje [conferir no painel]; se não for, precisa ser para escrever em `valorum_subscriptions`, com `search_path` fixo. Caso 38c.
 - Teste (caso 38b): com o JWT de uma pessoa comum, chamar por `/rest/v1/rpc/` cada função da lista → todas recusadas com erro de permissão; e conferir no banco `select has_function_privilege('authenticated', '<função>', 'execute')` = `false` para cada uma.
 
 ---
@@ -564,8 +587,10 @@ A Supabase só envia e-mails de login. Os avisos da assinatura (confirmação, r
 ## 6. Teste de 7 dias e carência de 3 meses
 
 ### 6.1 Teste de 7 dias (cadastros depois do dia D)
-- Quando a pessoa ativa a conta (hoje: RPC `valorum_activate`, que escolhe o nome de usuário), o servidor cria a linha: `status = teste`, `origem = 'teste'`, `teste_inicio = now()`, `teste_fim = now() + 7 days`, `acesso_ate = teste_fim`. Sem cartão e sem checkout. Se já existe linha (por exemplo, quem aguardava aprovação e entrou na carência), não mexe nela (`on conflict do nothing`).
-- Se o dia D ainda não existe (`dia_d` nulo), não cria nada: a pessoa entra no grupo da carência no dia D. Contas criadas **depois** de `dia_d` ganham o teste, mesmo que a chave `cobranca_ativa` esteja desligada naquele momento (o teste só passa a valer quando a chave estiver ligada).
+- Quando a pessoa ativa a conta (RPC `valorum_activate`, que escolhe o nome de usuário), o servidor cria a linha `teste` com as regras da seção 3.5: só `auth.uid()`, valores fixos, só para contas criadas a partir do dia D e sem mexer em linha que já existe. Sem cartão e sem checkout.
+- Se o dia D ainda não existe (`dia_d` nulo), não cria nada: a pessoa entra no grupo da carência no dia D.
+- **O teste não corre com a cobrança desligada** (ajuste G). Com `cobranca_ativa = false`, a ativação não cria a linha (todos têm acesso completo nesse período). Quando a chave for religada, `valorum_billing_ligar` cria, **antes** de ligar a chave, a linha `teste` de cada conta criada depois do dia D que ainda não tenha linha, com `teste_inicio = now()` do momento em que religa (seção 6.2). Assim ninguém perde dias de teste enquanto a chave esteve desligada, e ninguém cai no básico por falta de linha.
+- Quem já estava em teste quando a chave foi desligada: o `teste_fim` não é empurrado [HIPÓTESE: desligar é emergência rara e curta]. Se o humano quiser compensar, o administrador prorroga por ação própria, com log.
 - Uma linha por `user_id` (chave primária): a mesma conta não ganha um segundo teste. Um e-mail novo ganha outro teste; aceitar esse risco no começo [HIPÓTESE: baixo impacto].
 - Assinar durante o teste: cobrança na hora e o resto do teste deixa de valer (D-024).
 - Fim do teste sem plano → `basico` (`fim_teste`): entradas e saídas, ver e exportar, sem prazo. Sem cobrança automática (OF §5.1).
@@ -579,14 +604,27 @@ Procedimento do dia D, rodado depois de aprovado, dentro de `valorum_billing_lig
 ```sql
 -- D = início do dia escolhido, no fuso de Brasília. Exemplo: '2027-02-01 00:00 America/Sao_Paulo'.
 -- Corpo de valorum_billing_ligar(p_dia_d timestamptz). Tudo numa transação.
--- 0. Recusa se dia_d já estiver gravado (o dia D não muda depois; religar é só cobranca_ativa = true).
+-- 0. RELIGAR (dia_d já gravado): o dia D não muda; p_dia_d é ignorado. Antes de religar, cria o teste
+--    de quem se cadastrou depois do dia D enquanto a chave estava desligada (ajuste G).
 if (select dia_d from valorum_billing_config where id = 1) is not null then
-  raise exception 'dia D já gravado';
+  insert into valorum_subscriptions (user_id, status, origem, teste_inicio, teste_fim, acesso_ate)
+  select u.id, 'teste', 'teste', now(), now() + make_interval(days => c.teste_dias), now() + make_interval(days => c.teste_dias)
+  from auth.users u cross join valorum_billing_config c
+  where c.id = 1 and u.created_at >= c.dia_d
+  on conflict (user_id) do nothing;
+  update valorum_billing_config set cobranca_ativa = true where id = 1;
+  -- log 'religar_cobranca' com a contagem de testes criados
+  return ...;
 end if;
 
--- 1. Aprova todos os pedidos de acesso pendentes (D-024), pelo mesmo caminho que o painel usa hoje
---    (valorum_decide_request ou a regra equivalente dentro dela; código de produção N/D, conferir).
---    A pessoa ainda escolhe o nome de usuário no 1º login (valorum_activate), como hoje.
+-- 1. Aprova todos os pedidos de acesso pendentes (D-024) AQUI DENTRO, sem chamar valorum_decide_request
+--    (ajuste F): chamada como service_role, auth.uid() é nulo e a checagem de administrador dela recusaria.
+--    Repete a mesma regra que valorum_decide_request aplica ao aprovar (código de produção N/D: copiar dela,
+--    conferindo no painel). No mínimo:
+update valorum_access_requests set status = 'approved' /* + os mesmos campos que a função de admin grava */
+where status = 'pending';
+--    A pessoa ainda escolhe o nome de usuário no 1º login (valorum_activate), como hoje. Como a conta foi
+--    criada antes do dia D, valorum_activate não cria teste para ela: a linha de carência abaixo prevalece.
 
 -- 2. Uma linha de carência para toda conta criada antes do dia D.
 insert into valorum_subscriptions (user_id, status, origem, carencia_inicio, carencia_fim, acesso_ate)
@@ -604,7 +642,7 @@ values ('admin', 'ligar_cobranca', 'processado', jsonb_build_object(
   'dia_d', p_dia_d,
   'cadastros_em_carencia', (select count(*) from valorum_subscriptions where origem = 'convidado'),
   'contas_antes_do_dia_d', (select count(*) from auth.users where created_at < p_dia_d),
-  'pedidos_aprovados', /* número de pedidos aprovados no passo 1 */ null));
+  'pedidos_aprovados', /* row_count do update do passo 1 */ null));
 ```
 - A ordem importa: aprovação e linhas entram **antes** de ligar a chave. Se a chave fosse ligada primeiro, quem não tivesse linha cairia no básico por alguns instantes.
 - Conferência depois: `contas_antes_do_dia_d` deve ser igual a `cadastros_em_carencia`; nenhum pedido pode continuar `pending`. Diferença → desligar a chave (`cobranca_ativa = false`), o que devolve o acesso completo a todos na hora e **não** muda `dia_d`. Esse comando de reversão tem pedido de aprovação próprio, feito antes, para uso de emergência (seção 10.2).
