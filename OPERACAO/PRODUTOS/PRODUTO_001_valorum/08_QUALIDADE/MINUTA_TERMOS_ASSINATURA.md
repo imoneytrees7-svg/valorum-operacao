@@ -392,11 +392,26 @@ Ainda em aberto:
 | Área "Minha assinatura" (plano, próxima cobrança, histórico) | 7.4 |
 | Botão "Cancelar assinatura" no app, com confirmação imediata por e-mail | 10.1 |
 | Botão "Desistir da assinatura" nos 7 dias, com confirmação e pedido de estorno | 10.4, 10.6 |
-| Controle do teste de 7 dias e dos 3 meses sem cobrança no Supabase | 8.1, 8.4 |
-| E-mails: fim do teste, aviso dos 3 meses (envio com aprovação própria), aviso de renovação do anual, recibo, falha de pagamento, reajuste, eliminação de dados | 8.2, 8.5, 9.2, 11.1, 11.3 |
-| Modo de leitura e exportação para quem não assina ou está suspenso | 8.7, 11.2 |
+| Controle do teste de 7 dias e dos 3 meses sem cobrança no Supabase, incluindo contas que aguardam aprovação | 8.1, 8.4 |
+| Checkout que encerra o período grátis restante e inicia o período pago na contratação, com o aviso no resumo | 8.6, Anexo A |
+| E-mails: fim do teste, aviso dos 3 meses (envio com aprovação própria), aviso antes de cada cobrança (mensal e anual), nova cobrança no Pix ou boleto, recibo, falha de pagamento, reajuste, alteração dos Termos ou da Política | 8.2, 8.5, 9.1, 9.2, 9.3, 11.1, 13.1, Política §9 |
+| Modo básico sem plano: lançar entradas e saídas, consultar e exportar; demais recursos bloqueados | 8.7, 11.2 |
+| Tela de novo aceite e aviso dentro do app | 13.1, Política §9 |
+| Cancelamento automático da assinatura na Asaas (webhook) | 10.2 |
 | Exclusão de conta pelo usuário (hoje N/D) | 6.3 |
 | Integração com a Asaas: checkout hospedado, webhook, estorno, cancelamento | 7.2, 10.5 |
+
+# Alterações da v2 (23/12/2026)
+Correções obrigatórias do parecer da 1ª revisão:
+1. **3.1 (T6):** a opção de desligar a sincronização foi mantida, agora com a fonte: MAPA_DE_AFIRMACOES linha 23 (status OK, evidência em `useOffline.ts:14`). A engenharia confere antes de publicar.
+2. **3.4 versão B (T8):** acrescentada a frase do limite I4 (senha passa pelo serviço de login; acesso técnico de quem opera o serviço).
+3. **10.3 (T16):** acrescentada a ressalva das Cláusulas 5.1 e 6.2 (e da 13.1, entre colchetes, se o advogado entender assim).
+4. **9.1 (T15) e Anexo A:** renovação dividida por meio de pagamento (cartão e Pix Automático cobram sozinhos; Pix comum e boleto dependem de nova cobrança paga).
+5. **Resumo (T2) e Anexo A:** incluídos o destaque do que acontece sem plano e a linha de meios de pagamento. Pela D-023, o destaque agora diz que **a conta e os dados não são apagados por falta de plano** (no lugar da eliminação sugerida no parecer).
+
+Decisões D-023 aplicadas: 8.4 (todos os cadastros, inclusive os que aguardam aprovação); 8.6 (quem assina durante o período grátis paga na hora e perde o restante; também vale para o teste de 7 dias, pela mesma lógica); 8.7, 11.2, 11.3 e Política 6.3 (modo básico sem prazo; nenhuma exclusão por falta de plano; prazos após exclusão da conta [PARA ADVOGADO]); 9.1 e 9.2 (renovação automática no mensal e no anual, com aviso antes de cada cobrança); 10.2, 10.7 e 13.1 levam ao modo da 8.7.
+
+Sugestões aplicadas: 6 (8.3 por conta e e-mail); 7 (marcações [DEPENDE DE IMPLEMENTAÇÃO] no texto de 8.4, 8.6, 8.7, 9.3, 10.2 e 13.1); 8 (Política §8 e §9, P10 e P11); 9 (registro do aceite no §3, P4); 10 (Resolução CD/ANPD nº 15/2024 na 6.2, [conferir no texto oficial]); 11 (efeito da falta de novo aceite na 13.1); 12 (lista do humano separa o que já foi decidido). O Decreto 13.135/2026 continua citado com [conferir no texto oficial].
 
 # Limitações
 - Minuta feita a partir do texto extraído do docx; formatação e destaques do Word não foram conferidos.

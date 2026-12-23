@@ -152,47 +152,55 @@ create table public.valorum_billing_log (
 create index on public.valorum_billing_log (situacao) where situacao in ('erro','alerta');
 ```
 
-### 3.2 Estados e regras de acesso
-"Editar" = gravar na nuvem. **Entrar, ler e exportar valem em todos os estados.**
+### 3.2 Estados e níveis de acesso
+Três níveis. **Entrar, ver tudo o que já foi registrado e exportar valem em todos.**
+- `completo`: todas as funções.
+- `basico` (D-023): só lançar, editar e apagar entradas e saídas; o resto fica bloqueado (lista na seção 3.4).
+- `leitura`: nenhuma gravação; só entrar, ver e exportar. Usado só em contestação de pagamento (chargeback) ou quando a própria pessoa pede para encerrar a conta.
 
-| Estado | Quando entra | Pode editar? | Sai para |
+| Estado | Quando entra | Nível | Sai para |
 |---|---|---|---|
-| `teste` | Cadastro novo depois do dia D (7 dias corridos desde a ativação) | Sim, até `teste_fim` | `ativa` (pagou no fim do teste) · `encerrada` (fim do teste sem plano) · `atrasada` (cartão recusado no fim do teste) |
-| `carencia` | Cadastro existente no dia D (3 meses desde o dia D) | Sim, até `carencia_fim` | `ativa` · `encerrada` · `atrasada` (mesma lógica, no fim da carência) |
-| `ativa` | Cobrança confirmada (`PAYMENT_CONFIRMED` ou `PAYMENT_RECEIVED`) | Sim, até `acesso_ate` (fim do período pago) | `atrasada` · `cancelada_com_acesso` · `encerrada` (arrependimento ou estorno) |
-| `atrasada` | `PAYMENT_OVERDUE` ou `PAYMENT_CREDIT_CARD_CAPTURE_REFUSED`; ou contestação | Sim até `acesso_ate + tolerancia_dias`; **não** se `bloqueio_motivo = 'contestacao'` | `ativa` (pagou) · `cancelada_com_acesso` · `encerrada` |
-| `cancelada_com_acesso` | A pessoa cancelou (no app ou a assinatura foi inativada na Asaas) | Sim, até `acesso_ate` (D-021: anual mantém acesso até o fim, sem devolução) | `encerrada` quando `acesso_ate` passa · `ativa` se assinar de novo |
-| `encerrada` | Fim do teste/carência sem plano, fim do período cancelado, falta de pagamento após a tolerância, arrependimento ou estorno | **Não** (só leitura e exportação) | `ativa` (assina de novo) |
+| `teste` | Cadastro novo depois do dia D (7 dias corridos desde a ativação) | `completo` até `teste_fim` | `ativa` (assinou e pagou: o resto do teste deixa de valer) · `basico` (fim do teste sem plano) |
+| `carencia` | Cadastro existente no dia D, inclusive aguardando aprovação (3 meses desde o dia D) | `completo` até `carencia_fim` | `ativa` (assinou e pagou: cobrança na hora, o resto dos 3 meses deixa de valer, D-023) · `basico` (fim dos 3 meses sem plano) |
+| `ativa` | Cobrança paga (`PAYMENT_CONFIRMED` no cartão, `PAYMENT_RECEIVED` no Pix e no boleto) | `completo` até `acesso_ate` (fim do período pago) | `atrasada` · `cancelada_com_acesso` · `basico` (desistência em 7 dias ou estorno) · `encerrada` (contestação) |
+| `atrasada` | Renovação não paga (`PAYMENT_OVERDUE`, `PAYMENT_CREDIT_CARD_CAPTURE_REFUSED`) | `completo` até `acesso_ate + tolerancia_dias`; depois `basico` | `ativa` (pagou) · `cancelada_com_acesso` · `basico` (tolerância vencida; a rotina cancela a assinatura na Asaas) |
+| `cancelada_com_acesso` | A pessoa cancelou (no app) ou a assinatura foi inativada na Asaas | `completo` até `acesso_ate` (D-021: anual mantém o acesso até o fim, sem devolução) | `basico` quando `acesso_ate` passa · `ativa` se assinar de novo |
+| `basico` | Fim do teste ou dos 3 meses sem plano; fim do período cancelado; atraso além da tolerância; desistência em 7 dias; estorno | `basico`, **sem prazo** (a conta não é apagada, D-023) | `ativa` (assina) |
+| `encerrada` | Contestação de pagamento (`PAYMENT_CHARGEBACK_*`) ou pedido da pessoa para encerrar a conta | `leitura` | `basico` ou `ativa` (decisão do administrador depois da análise; assinar de novo) |
 
 Regras:
-- Datas no fuso `America/Sao_Paulo`. Carência: `carencia_fim = dia D + interval '3 months'` (ex.: D = 01/02/2027 00:00 → fim em 01/05/2027 00:00; edita até 30/04/2027 inclusive).
-- Transições por data (`teste` → `encerrada` etc.) **não precisam** da rotina para valer: a função abaixo olha `acesso_ate` na hora. A rotina diária só atualiza o rótulo `status` e envia avisos.
-- Enquanto `cobranca_ligada_em` for NULL, **todo mundo edita como hoje**. Isso permite subir tabelas e funções antes de ligar a cobrança sem afetar ninguém.
-- Nunca usar `valorum_profiles.enabled = false` por falta de pagamento: `AccessGate.tsx` (`complete()`) recusa o login quando `enabled` é falso, e a pessoa perderia a leitura e a exportação. `enabled` continua sendo só o bloqueio manual do administrador.
+- Datas no fuso `America/Sao_Paulo`. Carência: `carencia_fim = dia D + interval '3 months'` (ex.: D = 01/02/2027 00:00 → fim em 01/05/2027 00:00; acesso completo até 30/04/2027 inclusive).
+- Transições por data **não precisam** da rotina para valer: a função abaixo olha `acesso_ate` na hora. A rotina diária só atualiza o rótulo `status` e envia avisos.
+- Enquanto `cobranca_ligada_em` for NULL, **todo mundo tem acesso completo, como hoje**. Isso permite subir tabelas e funções antes de ligar a cobrança sem afetar ninguém.
+- Sem linha na tabela depois do dia D → nível `basico` (nunca `leitura`), para ninguém perder o básico por uma falha de cadastro.
+- Nunca usar `valorum_profiles.enabled = false` por falta de pagamento: `AccessGate.tsx` (`complete()`) recusa o login quando `enabled` é falso, e a pessoa perderia ver e exportar. `enabled` continua sendo só o bloqueio manual do administrador.
 - Nunca usar `user_metadata` para assinatura: a própria pessoa escreve nele (`keyringFlow.ts` grava o keyring ali com `updateUser`). Se o status ficasse lá, bastaria um `updateUser` para se dar acesso.
 
 ```sql
--- Única fonte da regra "pode editar". STABLE + SECURITY DEFINER: lê as tabelas sem abrir RLS ao cliente.
-create or replace function public.valorum_pode_editar(p_user uuid default auth.uid())
-returns boolean language sql stable security definer set search_path = public as $$
+-- Única fonte da regra. STABLE + SECURITY DEFINER: lê as tabelas sem abrir RLS ao cliente.
+-- Sem parâmetro: só responde pela própria pessoa (auth.uid()).
+create or replace function public.valorum_nivel_acesso()
+returns text language sql stable security definer set search_path = public as $$
   select case
-    when (select cobranca_ligada_em from valorum_billing_config where id = 1) is null then true
-    when p_user is null then false
+    when (select cobranca_ligada_em from valorum_billing_config where id = 1) is null then 'completo'
+    when auth.uid() is null then 'leitura'
     else coalesce((
-      select s.isento or (
-               s.bloqueio_motivo is null
-               and now() < s.acesso_ate
+      select case
+        when s.isento then 'completo'
+        when s.status = 'encerrada' or s.bloqueio_motivo is not null then 'leitura'
+        when now() < s.acesso_ate
                    + case when s.status = 'atrasada'
                           then make_interval(days => coalesce(c.tolerancia_dias, 0))
-                          else interval '0' end)
+                          else interval '0' end then 'completo'
+        else 'basico' end
       from valorum_subscriptions s cross join valorum_billing_config c
-      where s.user_id = p_user and c.id = 1), false)
+      where s.user_id = auth.uid() and c.id = 1), 'basico')
   end;
 $$;
-revoke all on function public.valorum_pode_editar(uuid) from public, anon;
-grant execute on function public.valorum_pode_editar(uuid) to authenticated;
+revoke all on function public.valorum_nivel_acesso() from public, anon;
+grant execute on function public.valorum_nivel_acesso() to authenticated;
+-- As Edge Functions (service_role) usam uma variante interna com p_user, sem grant ao cliente.
 ```
-Observação de segurança: a função aceita `p_user` para uso interno; para o cliente, a RLS sempre chama com `auth.uid()`. Se o Engenheiro de Segurança preferir, separar em duas funções (uma sem parâmetro para o cliente) para que ninguém consulte o estado de outra pessoa. O retorno é só um booleano, mas é melhor não expor.
 
 ### 3.3 RLS
 ```sql
@@ -211,19 +219,57 @@ create policy "pagamentos: dono le" on public.valorum_billing_payments
 revoke all on public.valorum_billing_log, public.valorum_billing_config from anon, authenticated;
 revoke insert, update, delete on public.valorum_subscriptions, public.valorum_billing_payments from anon, authenticated;
 
--- valorum_documents: leitura e exclusão continuam só do dono (como deve estar hoje; conferir).
--- Gravação passa a exigir pode_editar. Substituir as políticas atuais de INSERT e UPDATE (nomes N/D).
-create policy "documentos: dono grava se pode editar" on public.valorum_documents
+-- valorum_documents: leitura continua só do dono (como deve estar hoje; conferir).
+-- Gravação: completo grava tudo; basico grava só o documento do mês ('months'); leitura não grava.
+-- Substituir as políticas atuais de INSERT, UPDATE e DELETE (nomes N/D).
+create policy "documentos: gravar conforme nivel" on public.valorum_documents
   for insert to authenticated
-  with check (user_id = (select auth.uid()) and (select public.valorum_pode_editar()));
-create policy "documentos: dono atualiza se pode editar" on public.valorum_documents
+  with check (user_id = (select auth.uid())
+              and ((select public.valorum_nivel_acesso()) = 'completo'
+                   or ((select public.valorum_nivel_acesso()) = 'basico' and kind = 'months')));
+create policy "documentos: atualizar conforme nivel" on public.valorum_documents
   for update to authenticated
   using (user_id = (select auth.uid()))
-  with check (user_id = (select auth.uid()) and (select public.valorum_pode_editar()));
+  with check (user_id = (select auth.uid())
+              and ((select public.valorum_nivel_acesso()) = 'completo'
+                   or ((select public.valorum_nivel_acesso()) = 'basico' and kind = 'months')));
+create policy "documentos: apagar conforme nivel" on public.valorum_documents
+  for delete to authenticated
+  using (user_id = (select auth.uid())
+         and ((select public.valorum_nivel_acesso()) = 'completo'
+              or ((select public.valorum_nivel_acesso()) = 'basico' and kind = 'months')));
 ```
 - O `(select ...)` faz o Postgres calcular a função uma vez por consulta, e não uma vez por linha.
-- **Exclusão (DELETE) de documentos sem pagamento:** deixei permitida ao dono, porque apagar os próprios dados é direito da pessoa (LGPD art. 18). [DECISÃO HUMANA] se preferir bloquear e tratar exclusão só pelo atendimento.
+- `kind` fica em texto claro na tabela (só o `payload` é cifrado, `sync.ts`), por isso o servidor consegue separar por tipo. Tipos hoje: `months`, `checklist_state`, `biz_months`, `biz_kpis` (`store.ts`, `TABLES`). Se a produção tiver outros tipos (a base está atrás da produção), cada um entra na lista do básico só por decisão explícita.
+- **Apagar a conta inteira** (LGPD art. 18) não passa por esta regra: é pedido à parte, tratado pelo atendimento ou por uma função própria.
 - Painel do administrador: se for preciso ver assinaturas, criar uma RPC `security definer` que confere `role = 'admin'` em `valorum_profiles`, no mesmo padrão de `valorum_decide_request`. Não abrir SELECT geral.
+
+### 3.4 Modo básico: o que fica liberado e como o bloqueio é aplicado (D-023)
+Base: `MonthData` em `src/lib/types.ts` (campos `entradas`, `saidasFixos`, `saidasVariaveis`, `parcelamentos`, `investRF`, `investRV`, `creditCards`) e as telas de `App.tsx`. Os nomes das telas são da branch `integracao`; a produção tem mais telas (Patrimônio, busca, notificações), que seguem a mesma regra.
+
+| Função | No modo básico | Onde o bloqueio é aplicado |
+|---|---|---|
+| Entrar, desbloquear o cofre, trocar senha, código de recuperação, tema, acesso offline | Liberado | — |
+| Lançar, editar e apagar **receitas** (`entradas`) e **despesas fixas e variáveis** (`saidasFixos`, `saidasVariaveis`) à vista, sem cartão e sem parcelas | Liberado | — |
+| Ver o mês com o resumo de entradas, saídas e sobra (`SummaryCards`, gráfico do mês) | Liberado | — |
+| Ver tudo o que já foi registrado, inclusive cartões, parcelas, investimentos e o módulo empresarial, em modo de leitura | Liberado (D-023 e Termos W.2) | — |
+| Exportar backup protegido (`BackupTransfer.tsx`) | Liberado, sem prazo | — |
+| "Minha assinatura" e assinar | Liberado | — |
+| Cadastrar ou editar cartões; compra no cartão; compra parcelada; parar série de parcelas | Bloqueado | App (dentro do documento `months`, ver limite abaixo) |
+| Investimentos e Patrimônio: lançar, editar, proventos, cotações da B3 | Bloqueado | App + **servidor**: a função `valorum-b3` passa a recusar (403) quando o nível não é `completo` |
+| Planejador, simulador, projeção (`FinancialForecast`), saúde financeira (`FinancialHealth`) e consultor (`AdvisorChat`) | Bloqueado | App (cálculo feito no aparelho) |
+| Consolidado dos 12 meses (`DashboardAnual`) | Bloqueado [DECISÃO HUMANA: o humano pode preferir deixar como "ver os próprios dados"] | App |
+| Checklist do mês (`checklist_state`) | Bloqueado | **Servidor** (RLS por `kind`) + app |
+| Módulo empresarial (`biz_months`, `biz_kpis`) | Bloqueado para gravar; ver continua | **Servidor** (RLS por `kind`) + app |
+| Importar backup | Bloqueado (o arquivo traz cartões, investimentos e outros tipos) [DECISÃO HUMANA] | App + servidor (a gravação de outros tipos é recusada) |
+
+Como o app aplica: lê `valorum_nivel_acesso()` (RPC) no login e a cada sincronização, guarda o último valor no cofre local (vale também offline) e, no básico, esconde ou desabilita os botões bloqueados com o aviso "Disponível na assinatura" e um link para "Minha assinatura". A geração automática de parcelas futuras (`projectInstallments`) não roda no básico; as parcelas já gravadas continuam visíveis.
+
+**Limite causado pela criptografia de ponta a ponta:** entradas, saídas, cartões, parcelas e investimentos ficam todos no **mesmo** documento cifrado do mês (`months`). O servidor não consegue ler o conteúdo, então não consegue recusar só a parte "cartões" dentro dele. Quem alterar o próprio app conseguiria gravar cartões ou investimentos no básico. O servidor garante o que consegue ver: tipos de documento (`checklist_state`, `biz_*`) e a função `valorum-b3`. Duas saídas:
+- (a) **Aceitar o limite na v1** [HIPÓTESE: risco baixo; exige conhecimento técnico e o ganho é uma assinatura de R$ 19,90]. Recomendado para começar.
+- (b) Separar o documento do mês em dois tipos (`months` só com entradas e saídas; `months_extra` com cartões, parcelas e investimentos) e liberar no básico só o primeiro. Dá garantia no servidor, mas exige migrar todos os documentos cifrados de todos os aparelhos, com o risco já visto nas T-0012 a T-0018. Só se (a) mostrar abuso.
+
+Nenhuma das duas abre a criptografia: o servidor continua sem ver valores.
 
 ---
 
@@ -256,19 +302,19 @@ O token protege contra quem não o conhece, mas se ele vazar alguém poderia for
 ### 4.5 Evento → estado
 | Evento (W2, W3, W4) | Efeito em `valorum_subscriptions` | Efeito em `valorum_billing_payments` |
 |---|---|---|
-| `CHECKOUT_PAID` | Grava `asaas_subscription_id`/`asaas_customer_id` se vierem; grava `plano` e `valor_centavos` do checkout criado por nós. Estado não muda (teste/carência continuam até a data). | — |
+| `CHECKOUT_PAID` | Grava `asaas_subscription_id`/`asaas_customer_id` se vierem; grava `plano`, `valor_centavos` e `meio_pagamento = cartao` do checkout criado por nós. O estado só muda com o pagamento confirmado (linha abaixo). | — |
 | `SUBSCRIPTION_CREATED` | Grava ids, `plano` (pelo `cycle`: `MONTHLY` → mensal, `YEARLY` → anual [conferir na fonte o nome do ciclo anual]), `proxima_cobranca = nextDueDate`. | — |
 | `SUBSCRIPTION_UPDATED` | Atualiza `proxima_cobranca`, `valor_centavos`, `plano`. Se o valor mudou sem ter sido pedido por nós → `alerta`. | — |
-| `PAYMENT_CREATED` | Atualiza `proxima_cobranca` com o `dueDate`. | Cria a linha (`status = PENDING`). |
-| `PAYMENT_CONFIRMED`, `PAYMENT_RECEIVED` | Depois de confirmar na Asaas (4.3): se a cobrança ainda não foi aplicada → `status = ativa`, `acesso_ate = maior(acesso_ate, periodo_fim)`, `bloqueio_motivo = null`; se `primeiro_pagamento_em` é nulo → grava agora e `pagamento_base_arrependimento = payment.id`. | `periodo_fim = vencimento + 1 mês` (mensal) ou `+ 1 ano` (anual); `aplicado_em = now()`. Se `aplicado_em` já existe (o cartão manda CONFIRMED e, perto de D+32, RECEIVED), **não prorroga de novo**: só atualiza o status. |
-| `PAYMENT_OVERDUE`, `PAYMENT_CREDIT_CARD_CAPTURE_REFUSED` | Se não está `cancelada_com_acesso` nem `encerrada`: `status = atrasada`. `acesso_ate` não muda; a tolerância vem da config. Dispara e-mail de falha (seção 5.5). | Atualiza status. |
-| `PAYMENT_REFUNDED` | Se foi a desistência pedida pelo app: confirma `encerrada`, `encerrado_motivo = arrependimento`. Se o estorno foi feito fora do app (painel da Asaas): `encerrada`, `acesso_ate = now()`, `encerrado_motivo = estorno_externo` e `alerta`. | `estornado_em = now()`. |
+| `PAYMENT_CREATED` | Atualiza `proxima_cobranca` com o `dueDate`. **Pix e boleto:** dispara o aviso "nova cobrança de R$ X vence em DD/MM, pague por este link" (é o aviso antes da cobrança, D-023). | Cria a linha (`status = PENDING`). |
+| `PAYMENT_CONFIRMED`, `PAYMENT_RECEIVED` | Depois de confirmar na Asaas (4.3), se a cobrança ainda não foi aplicada: `status = ativa`, `bloqueio_motivo = null`. **Primeira cobrança** (`primeiro_pagamento_em` nulo): grava `primeiro_pagamento_em = now()` e `pagamento_base_arrependimento = payment.id`; se a pessoa estava em `teste` ou `carencia`, o período grátis termina agora: `acesso_ate = periodo_fim`, `teste_fim`/`carencia_fim = now()`, `carencia_encerrada_por_assinatura = true` (D-023). **Renovação:** `acesso_ate = maior(acesso_ate, periodo_fim)`. | `periodo_fim`: na primeira cobrança, data do pagamento + 1 mês ou + 1 ano; na renovação, vencimento + 1 mês ou + 1 ano. `aplicado_em = now()`. Se `aplicado_em` já existe (o cartão manda CONFIRMED e, perto de D+32, RECEIVED), **não prorroga de novo**. |
+| `PAYMENT_OVERDUE`, `PAYMENT_CREDIT_CARD_CAPTURE_REFUSED` | **Primeira cobrança nunca paga** (Pix ou boleto gerado e não pago; cartão recusado no checkout): o estado não muda (quem estava em teste ou carência continua nele; quem estava no básico continua no básico) e a rotina remove a assinatura pendente. **Renovação:** se não está `cancelada_com_acesso`, `basico` nem `encerrada` → `status = atrasada`; `acesso_ate` não muda; a tolerância vem da config. Dispara e-mail de falha com o link para pagar (seção 5.5). | Atualiza status. |
+| `PAYMENT_REFUNDED` | Se foi a desistência pedida pelo app: confirma `basico`, `encerrado_motivo = arrependimento`. Se o estorno foi feito fora do app (painel da Asaas): `basico`, `acesso_ate = now()`, `encerrado_motivo = estorno_externo` e `alerta`. | `estornado_em = now()`. |
 | `PAYMENT_PARTIALLY_REFUNDED`, `PAYMENT_REFUND_DENIED` | Sem mudança de acesso; `alerta` para o humano. | Atualiza status. |
 | `PAYMENT_REFUND_IN_PROGRESS` | Só log. | Atualiza status. |
-| `PAYMENT_CHARGEBACK_REQUESTED`, `PAYMENT_CHARGEBACK_DISPUTE`, `PAYMENT_AWAITING_CHARGEBACK_REVERSAL` | `status = atrasada`, `bloqueio_motivo = 'contestacao'` (edição bloqueada na hora; leitura e exportação continuam); `alerta`. [DECISÃO HUMANA] se prefere manter a edição durante a análise. | Atualiza status. |
-| `PAYMENT_DELETED` | Se fomos nós que apagamos (cancelamento): só log. Senão `alerta`. | Atualiza status. |
+| `PAYMENT_CHARGEBACK_REQUESTED`, `PAYMENT_CHARGEBACK_DISPUTE`, `PAYMENT_AWAITING_CHARGEBACK_REVERSAL` | `status = encerrada`, `bloqueio_motivo = 'contestacao'`, `encerrado_motivo = contestacao` (nível `leitura` na hora: ver e exportar continuam); `alerta`. Depois da análise o administrador devolve a `basico` ou `ativa`. [DECISÃO HUMANA] se prefere deixar no básico durante a análise. | Atualiza status. |
+| `PAYMENT_DELETED` | Se fomos nós que apagamos (cancelamento ou primeira cobrança não paga): só log. Senão `alerta`. | Atualiza status. |
 | `PAYMENT_RESTORED` | `alerta` (situação rara; o humano decide). | Atualiza status. |
-| `SUBSCRIPTION_INACTIVATED`, `SUBSCRIPTION_DELETED` | Se ainda não estava cancelada: `status = cancelada_com_acesso`, `cancelado_em = now()`; `acesso_ate` não muda. Se `acesso_ate` já passou → `encerrada` (`fim_periodo`). | — |
+| `SUBSCRIPTION_INACTIVATED`, `SUBSCRIPTION_DELETED` | Se ainda não estava cancelada: `status = cancelada_com_acesso`, `cancelado_em = now()`; `acesso_ate` não muda. Se `acesso_ate` já passou → `basico` (`fim_periodo`). | — |
 | Qualquer outro (`PAYMENT_BANK_SLIP_VIEWED`, `PAYMENT_CHECKOUT_VIEWED`, split, risco etc.) | `ignorado`. | — |
 
 ### 4.6 Rascunho da função (Deno, mesmo estilo de `valorum-invitations`)
