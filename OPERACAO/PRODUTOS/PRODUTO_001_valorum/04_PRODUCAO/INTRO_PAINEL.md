@@ -3,7 +3,7 @@
 Pedido do humano (23/12/2026): "MATERIAL 1 — INTRO COM MOTION PARA O SITE (ÁREA LOGADA DO DASHBOARD)", com duração de 2,0 a 2,6 s, `prefers-reduced-motion` respeitado, uma vez por sessão e sem bloquear o uso.
 
 ## Onde está
-- Branch `candidata`, worktree `C:\Users\User\Documents\VALORUM\worktrees\candidata`, commit `532427e`.
+- Branch `candidata`, worktree `C:\Users\User\Documents\VALORUM\worktrees\candidata`, commits `532427e` e `cba993e` (pular no clique, achado 1 da revisão).
 - `src/components/shell/IntroPainel.tsx`: componente e regra `deveMostrarIntro`.
 - `src/components/shell/intro.css`: animação, só CSS.
 - `src/App.tsx`: 1 import, 1 estado e 1 linha antes de `.v-sheet`.
