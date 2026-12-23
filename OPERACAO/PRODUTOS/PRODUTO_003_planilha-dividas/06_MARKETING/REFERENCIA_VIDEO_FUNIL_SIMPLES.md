@@ -44,3 +44,18 @@
 
 ## Conferir antes de anunciar
 As regras da Meta sobre atributos pessoais podem barrar textos que presumam que a pessoa está endividada. Preferir falar da proposta e da conta, não de "você, endividado". Revisor de Conformidade BR deve confirmar na fonte.
+
+## Sobre perder pouco dinheiro (3ª leitura, 23/12/2026)
+A palestra **não ensina controle de perda**. Não fala em limite de gasto, em quando parar um anúncio nem em custo por venda aceitável. Os únicos números são casos escolhidos e não verificados: "investiu R$ 160 por dia" (4:49) e "2.000 de investimento, 75 vendas, 37.000" (12:39). Não servem de meta nem de previsão.
+
+O que dela reduz perda no nosso caso [HIPÓTESE]:
+- **Funil curto:** uma página e uma oferta (8:21) custam pouco para montar e para trocar.
+- **Produto simples:** vender a planilha e não construir app antes (8:43) evita gastar em desenvolvimento antes de existir venda.
+- **Testar o início do criativo** (11:53): o que muda o resultado é o primeiro segundo. Trocar o começo custa menos que trocar o produto.
+- **10 criativos** (19:19): testar primeiro no orgânico, que não tem custo, e só levar ao anúncio os que funcionarem.
+
+Ideias da palestra que não usamos agora:
+- Evento pago de R$ 97 para captar contatos (13:43): é outro modelo de negócio.
+- High ticket por aula e WhatsApp (19:51): a transcrição para no começo, e não se aplica a uma planilha.
+
+Se algum dia houver anúncio, o limite de gasto total, o custo por venda máximo e o prazo de parada são definidos pelo humano antes de começar, com aprovação registrada.
