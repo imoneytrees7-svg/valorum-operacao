@@ -97,3 +97,9 @@
 - **Data:** 2026-12-23 · **Status:** APROVADA · **Decidido por:** humano (no chat: "pode ser R$ 19,90 com cupom, sem cupom R$ 29,90")
 - **Escolha:** R$ 29,90 sem cupom e R$ 19,90 com cupom de cadastro. Substitui o preço único de R$ 19,90 da D-015 e a sugestão de R$ 14,90, não adotada.
 - **Condição:** o preço de R$ 29,90 deve estar realmente à venda para todos.
+
+## D-017 — Planilha de dívidas: venda no CPF e nome mais simples
+- **Data:** 2026-12-23 · **Status:** APROVADA · **Decidido por:** humano (no chat: "O nome do produto precisa ser algo mais simples e fácil de lembrar, e vai ser no CPF")
+- **Escolha:** vender como pessoa física. O nome "Planilha para organizar dívidas e planejar pagamentos" não foi aceito; nome curto a escolher pelo humano.
+- **Consequência:** os textos da T-0039 citam o CNPJ da Valorum e precisam ser ajustados (vendedor e responsável pelos dados), sem misturar o vendedor da planilha com a empresa do Valorum.
+- **Falta:** o humano confirmar ciência dos dados pessoais exibidos na página e conferir impostos com contador.

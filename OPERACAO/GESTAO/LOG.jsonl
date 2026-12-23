@@ -265,3 +265,15 @@
 {"em":"2026-12-23T12:14:25Z","tipo":"tarefa_estado","id":"T-0040","de":"PENDENTE","para":"EM_EXECUCAO","por":"diretoria"}
 {"em":"2026-12-23T12:14:44Z","tipo":"tarefa_estado","id":"T-0039","de":"EM_REVISAO","para":"APROVADO","por":"Verificador de Conformidade Legal"}
 {"em":"2026-12-23T12:16:26Z","tipo":"tarefa_estado","id":"T-0039","de":"APROVADO","para":"CONCLUIDO","por":"diretoria"}
+{"em":"2026-12-23T12:20:39Z","tipo":"tarefa_estado","id":"T-0040","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
+{"em":"2026-12-23T12:23:32Z","tipo":"tarefa_estado","id":"T-0040","de":"EM_REVISAO","para":"REPROVADO","por":"Verificador de Realidade"}
+{"em":"2026-12-23T12:23:32Z","tipo":"tarefa_estado","id":"T-0040","de":"REPROVADO","para":"EM_EXECUCAO","por":"diretoria"}
+{"em":"2026-12-23T12:25:44Z","tipo":"tarefa_estado","id":"T-0040","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
+{"em":"2026-12-23T12:27:33Z","tipo":"tarefa_estado","id":"T-0040","de":"EM_REVISAO","para":"APROVADO","por":"Verificador de Realidade"}
+{"em":"2026-12-23T12:27:34Z","tipo":"tarefa_estado","id":"T-0040","de":"APROVADO","para":"CONCLUIDO","por":"diretoria"}
+{"em":"2026-12-23T12:27:34Z","tipo":"fase_concluida","produto":"PRODUTO_003_planilha-dividas","fase":"F02"}
+{"em":"2026-12-23T12:27:34Z","tipo":"fase_concluida","produto":"PRODUTO_003_planilha-dividas","fase":"F03"}
+{"em":"2026-12-23T12:27:34Z","tipo":"tarefa_criada","id":"T-0041","produto":"PRODUTO_003_planilha-dividas","fase":"F04","responsavel":"Produtor de Produtos Digitais"}
+{"em":"2026-12-23T12:27:34Z","tipo":"tarefa_criada","id":"T-0042","produto":"PRODUTO_003_planilha-dividas","fase":"F06","responsavel":"Engenheiro de Ofertas"}
+{"em":"2026-12-23T12:27:34Z","tipo":"tarefa_estado","id":"T-0041","de":"PENDENTE","para":"EM_EXECUCAO","por":"diretoria"}
+{"em":"2026-12-23T12:27:34Z","tipo":"tarefa_estado","id":"T-0042","de":"PENDENTE","para":"EM_EXECUCAO","por":"diretoria"}
