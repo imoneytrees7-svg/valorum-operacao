@@ -315,3 +315,4 @@
 {"em":"2026-12-23T18:32:57Z","tipo":"tarefa_estado","id":"T-0043","de":"REPROVADO","para":"EM_EXECUCAO","por":"diretoria"}
 {"em":"2026-12-23T18:34:07Z","tipo":"aprovacao_decidida","id":"A-0018","decisao":"APROVADO"}
 {"em":"2026-12-23T18:34:23Z","tipo":"tarefa_estado","id":"T-0044","de":"AGUARDANDO_APROVACAO","para":"CONCLUIDO","por":"diretoria"}
+{"em":"2026-12-23T18:35:38Z","tipo":"tarefa_estado","id":"T-0043","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
