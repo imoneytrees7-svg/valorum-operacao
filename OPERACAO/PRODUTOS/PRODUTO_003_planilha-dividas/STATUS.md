@@ -1,10 +1,10 @@
 ---
 produto: PRODUTO_003_planilha-dividas
 titulo: Planilha para organizar e quitar dívidas
-fase_atual: F01
+fase_atual: F02
 situacao: EM_ANDAMENTO
 criado_em: 2026-12-23T12:07:49Z
-fases_concluidas: []
+fases_concluidas: [F01]
 ---
 
 # Planilha para organizar e quitar dívidas

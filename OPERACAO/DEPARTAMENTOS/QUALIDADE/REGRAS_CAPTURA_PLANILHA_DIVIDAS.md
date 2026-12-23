@@ -1,7 +1,7 @@
 # Planilha de dívidas: regras para captura de e-mail, desconto e divulgação do Valorum
 - Produto: PRODUTO_003_planilha-dividas · Tarefa: T-0039
 - Preço: R$ 29,90 sem cupom; R$ 19,90 com cupom de cadastro (D-016)
-- Autor: Revisor de Conformidade BR · Data: 23/12/2026 · Versão: v1
+- Autor: Revisor de Conformidade BR · Data: 23/12/2026 · Versão: v2 (ver "Alterações da v2" no fim)
 
 > **Não é parecer jurídico.** É um guia de risco. As dúvidas da seção 7 pedem advogado.
 > **[DADO OBSERVADO]** = está na fonte aberta em 23/12/2026. **[HIPÓTESE]** = interpretação ou escolha conservadora nossa. **N/D** = não foi possível conferir. Códigos como [F1] remetem à seção 8.
@@ -14,7 +14,7 @@
 | Pedir e-mail para enviar o cupom | Pode | Avisar com destaque que o e-mail é necessário para isso |
 | Pedir nome | Pode, de preferência opcional | O cupom chega sem o nome |
 | Exigir o aceite de ofertas do Valorum para dar o desconto | **Não fazer** | O aceite fica em caixa separada, desmarcada e opcional |
-| Enviar e-mails do Valorum | Pode, **só para quem marcou a caixa** | Vale também para quem comprou |
+| Enviar e-mails do Valorum | Pode, **só para quem marcou a caixa e confirmou o e-mail** | Vale também para quem comprou |
 | Subir a lista na Meta como público personalizado | **Não fazer** | Os termos da Meta vedam público baseado, mesmo indiretamente, em informação financeira |
 | R$ 29,90 normal e R$ 19,90 com cupom | Pode | R$ 29,90 à venda de verdade, para todos, sem cadastro |
 | Anunciar "R$ 10,00 de desconto" | Pode, com as condições da seção 3.2 | Sempre junto de "com cupom de cadastro" |
@@ -50,13 +50,18 @@ Consequência prática: um texto como "ao receber o cupom, você aceita nossas o
 | Situação | Cupom | Entrega e suporte | E-mails do Valorum |
 |---|---|---|---|
 | Cadastrou, não marcou a caixa | Sim, um e-mail | Não | **Não** |
-| Cadastrou e marcou a caixa | Sim | Não | Sim, até sair |
+| Cadastrou, marcou a caixa, **não confirmou** o e-mail | Sim | Não | **Não**, só o e-mail de confirmação (5.5) |
+| Cadastrou, marcou a caixa e **confirmou** | Sim | Não | Sim, até sair |
 | Comprou por R$ 29,90, sem cadastro | Não | Sim | **Não** |
 | Comprou com cupom, não marcou a caixa | Sim | Sim | **Não** |
-| Comprou e marcou a caixa | Sim | Sim | Sim, até sair |
+| Comprou com cupom, marcou a caixa e confirmou | Sim | Sim | Sim, até sair |
 | Saiu da lista | Continua valendo | Continua | **Não** |
 
-- **Lembrete de cupom ou de carrinho:** é divulgação. Só para quem marcou a caixa.
+**Regra única: caixa marcada + e-mail confirmado.** Sem os dois, nenhum e-mail do Valorum. A LGPD não exige a segunda etapa; é escolha nossa, porque o tema é delicado, qualquer pessoa pode digitar o e-mail de outra, e a confirmação melhora a prova do aceite, que cabe a nós (art. 8º, §2º) [F1]. O cupom nunca depende da confirmação. Enviar um só pedido de confirmação, sem insistir.
+
+No restante deste guia, "quem aceitou" significa quem marcou **e** confirmou.
+
+- **Lembrete de cupom ou de carrinho:** é divulgação. Só para quem aceitou.
 - **Comprador sem aceite:** a ANPD aceita, em exemplo próprio, promoções por legítimo interesse quando há relação prévia, ligação do produto com a atividade da pessoa e descadastro [F3, p. 17 e 18]. Aqui o tema é dívida, o que pesa contra. Usar a regra mais segura (só com aceite) até o advogado opinar.
 - **Vendedor diferente do Valorum:** se a planilha for vendida por CPF ou por outro CNPJ, passar a lista ao Valorum exige consentimento específico para o compartilhamento (art. 7º, §5º) [F1]. Os textos da seção 5 supõem o mesmo CNPJ.
 - **Plataforma de venda:** na Hotmart, o vendedor deve tratar os dados do comprador conforme a lei e o termo próprio da plataforma [F10, item 5.5]. Nos termos e na política de privacidade da Kiwify não encontramos regra expressa sobre usar o e-mail do comprador para divulgação; o contrato de dados (DPA) da Kiwify é N/D [F8, F9].
@@ -71,7 +76,7 @@ Dado financeiro **não** está na lista de dados sensíveis da LGPD (art. 5º, I
 5. Nunca presumir a situação: a pessoa pode ter baixado para um parente ou por curiosidade.
 6. Não vender, alugar, trocar ou emprestar a lista, nem repassá-la a banco, financeira ou empresa de cobrança.
 7. Acesso só do titular da operação, com senha forte e verificação em duas etapas. Nada de lista aberta por link.
-8. Oferta dirigida a maiores de 18 anos.
+8. Oferta dirigida a maiores de 18 anos, com aviso no formulário. Não pedir data de nascimento. A Kiwify aceita comprador a partir de 15 anos (item 2.2) [F8], então o aviso não impede a compra; se isso for um problema, o humano decide.
 
 ### 2.4 Lista na Meta: não fazer
 
@@ -79,8 +84,9 @@ Dado financeiro **não** está na lista de dados sensíveis da LGPD (art. 5º, I
 - **[DADO OBSERVADO]** Desde 02/09/2025 a Meta sinaliza e impede o uso de públicos que sugiram informação de saúde ou financeira não permitida [F5].
 - **O consentimento da pessoa não resolve** a vedação da Meta. Dar um nome neutro ao público também não: a regra alcança o critério, não só o nome.
 - A Meta também exige base legal e a retirada de quem desautorizar o uso [F4]. E a política de privacidade atual do Valorum diz o contrário do que o envio faria (seção 6).
-- **Pixel e público de visitantes da página da planilha:** mesma cautela. Não instalar até haver decisão própria.
-- **Google:** produtos focados em dívidas são interesse sensível, sem suporte a lista de clientes [F7]. A mesma ideia não funciona lá.
+- **Pixel na página da planilha: recomendamos não instalar.** É recomendação, não proibição: não achamos regra que vete instalar o pixel. O que a Meta veda, na seção 1.h dos Termos das Ferramentas para Empresas (em vigor desde 03/11/2025), é enviar dados que "incluam ou sejam baseados, direta ou indiretamente, em informações de saúde ou financeiras" e usar esse critério em eventos, conversões e públicos [F19]. O endereço e o título da página podem revelar o tema dívida **[HIPÓTESE]**, e a política de privacidade atual só prevê cookies necessários. Se o humano quiser o pixel, tratar como decisão própria, com política e consentimento revistos antes.
+- **Google, anunciar a planilha com lista própria:** não é permitido, pois produtos focados em dívidas são interesse sensível e listas do anunciante não podem ser usadas para promovê-los [F7].
+- **Google, anunciar o Valorum com esta lista:** **N/D.** A regra aberta trata do que o anúncio promove; não esclarece este caso. Não usar sem conferir com o Google e rever a política de privacidade.
 
 **Alternativas:** e-mail para quem aceitou, com link para o Valorum; conteúdo orgânico; e, se o humano reativar o tráfego pago (em stand-by), anúncio do Valorum para público amplo, sem usar esta lista.
 
@@ -88,7 +94,7 @@ Dado financeiro **não** está na lista de dados sensíveis da LGPD (art. 5º, I
 
 **Registrar em cada cadastro:** e-mail; data e hora; caixa marcada ou não; texto exato e versão; endereço da página; datas de confirmação e de saída, se houver. O ônus da prova é nosso (art. 8º, §2º) [F1]. IP só se o advogado considerar necessário.
 
-**Confirmação por e-mail (duplo aceite):** recomendada para a lista do Valorum. A LGPD não a exige; ela reduz cadastro feito com e-mail de outra pessoa.
+**Confirmação por e-mail (duplo aceite):** **obrigatória na nossa operação** para a lista do Valorum (motivo na seção 2.2).
 
 **Descadastro:** gratuito e facilitado (art. 8º, §5º) [F1]. Regra nossa: link em todo e-mail de divulgação, sem login, sem pedir motivo, com efeito imediato. Pedido por resposta ao e-mail: até 2 dias úteis. Sair da lista não cancela a compra, o suporte nem o cupom.
 
@@ -96,7 +102,7 @@ Dado financeiro **não** está na lista de dados sensíveis da LGPD (art. 5º, I
 
 | Dado | Prazo proposto |
 |---|---|
-| Cadastro sem aceite de ofertas | Até 30 dias após o fim do cupom |
+| Cadastro sem aceite de ofertas, ou com caixa marcada e sem confirmação | Até 30 dias após o fim do cupom |
 | Cadastro com aceite | Até a saída, ou 12 meses sem abrir nem clicar |
 | E-mail de quem saiu | Só em lista de bloqueio, para não enviar de novo |
 | Prova do aceite | A definir pelo advogado |
@@ -158,8 +164,8 @@ Rede social:
 |---|---|
 | "De R$ 29,90 por R$ 19,90" | "R$ 29,90. Com cupom de cadastro, R$ 19,90." |
 | "Só R$ 19,90!" | "R$ 19,90 com cupom de cadastro (sem cupom, R$ 29,90)" |
-| "Planilha grátis no cadastro" | "Cupom de R$ 10,00 no cadastro" |
-| "33% off só hoje" | "R$ 10,00 de desconto com cupom de cadastro" |
+| "Planilha grátis no cadastro" | "Cupom de R$ 10,00 no cadastro: com ele, R$ 19,90. Sem cupom, R$ 29,90." |
+| "33% off só hoje" | "R$ 10,00 de desconto com cupom de cadastro: R$ 19,90. Sem cupom, R$ 29,90." |
 | "Vale R$ 97" ou "bônus de R$ 50" | Dizer o que vem no arquivo |
 
 Conta apenas para referência, com a taxa da Kiwify anotada em 19/12/2026 em `MEMORIA/APRENDIZADOS.md` (8,99% + R$ 2,49, não reconferida): sobram cerca de R$ 24,72 na venda de R$ 29,90 e R$ 15,62 na de R$ 19,90, antes de impostos.
@@ -186,7 +192,7 @@ O que descreve função da planilha **só vale se a função existir** no arquiv
 **Nome do produto:** preferir **"Planilha para organizar dívidas e planejar pagamentos"**. "Quitar dívidas" no título não aparece como proibido nas fontes abertas, mas se aproxima de promessa **[HIPÓTESE]**. A escolha é do humano.
 
 ### 4.2 Regras de plataforma que afetam o plano
-- **Link do Valorum dentro da entrega na Kiwify: risco alto.** A política de conteúdo (versão de 10/08/2026) lista como proibido conteúdo "que contenha link externo, que direcione o Usuário para fora do site" [F9]. Não colocar link do Valorum na planilha ou na área de membros até a Kiwify confirmar por escrito. O e-mail para quem aceitou evita o problema.
+- **Qualquer link externo dentro da entrega na Kiwify: risco alto.** A política de conteúdo (versão de 10/08/2026) lista como proibido conteúdo "que contenha link externo, que direcione o Usuário para fora do site" [F9]. A regra não trata só do Valorum. Perguntar à Kiwify, por escrito, sobre **todos** os links do arquivo e da área de membros: botão "fazer uma cópia" no Google Planilhas, fontes citadas no guia, canais de ajuda (Procon, Defensoria), atendimento e Valorum. Até a resposta, entregar o arquivo para baixar, sem links, e escrever fontes e canais por extenso. A política prevê exceções educativas a critério da própria Kiwify. Para o Valorum, o e-mail a quem aceitou evita o problema.
 - **Kiwify também veda** conteúdo "sem caráter educacional" [F9]. Incluir um guia curto de uso, com explicação útil.
 - **Hotmart** (versão de 20/03/2026): na busca por termos, não encontramos proibição expressa a planilha de dívidas. São vedados lucro garantido e ostentação (itens 3.7 e 3.8), e produtos com muita devolução podem ser restringidos (item 5.1) [F10].
 - **Meta** exige verificação de quem anuncia produtos e serviços financeiros [F17]. Se uma planilha entra nessa regra: N/D. Conferir antes de qualquer anúncio.
@@ -206,12 +212,12 @@ Quem vende pela internet deve mostrar, em destaque, nome e CPF/CNPJ, **endereço
 
 ### 4.5 Reembolso
 - O CDC dá 7 dias, da contratação ou do recebimento, com devolução "de imediato" e atualizada (art. 49) [F11]. Os meios devem ser claros, com possibilidade de pedir pela mesma ferramenta da compra e confirmação imediata do pedido (Decreto 7.962, art. 5º) [F12].
-- A Kiwify exige devolução em 7 dias **contados do pagamento** (item 7.3) e tem link próprio (item 9.13) [F8]. Se o acesso chegar depois, usar a data mais favorável ao cliente.
+- A Kiwify exige devolução em 7 dias **contados do pagamento** (item 7.3) e orienta o comprador a procurar primeiro o vendedor e usar o link de reembolso se não houver resposta ou acordo (item 9.13) [F8]. Por isso o e-mail vem antes do link no texto, sem impedir o uso direto do link. Se o acesso chegar depois, usar a data mais favorável ao cliente.
 - A aplicação do art. 49 a arquivo digital tem discussão jurídica (guia de afirmações, seção 4-A). Mantemos a prática mais protetiva: 7 dias, sem pedir motivo.
 - Devolver o valor pago: R$ 29,90 ou R$ 19,90, conforme a compra.
 
 Texto pronto:
-> **Você tem 7 dias para desistir.** O prazo conta da compra ou do recebimento do acesso, o que ocorrer por último. Peça em {link de reembolso da plataforma} ou por {e-mail de atendimento}. Não precisa explicar o motivo. Devolvemos todo o valor que você pagou.
+> **Você tem 7 dias para desistir.** O prazo conta da compra ou do recebimento do acesso, o que ocorrer por último. Escreva para {e-mail de atendimento}. Se preferir, ou se não respondermos, use {link de reembolso da plataforma}. Não precisa explicar o motivo. Devolvemos todo o valor que você pagou.
 
 Não escrever "garantia incondicional" nem "produto digital não tem devolução".
 
@@ -230,6 +236,7 @@ Não escrever "garantia incondicional" nem "produto digital não tem devolução
 > `[ ]` **Quero receber por e-mail conteúdos de organização financeira e ofertas do aplicativo Valorum.** É opcional e não muda o seu cupom. Você pode sair quando quiser, pelo link em cada e-mail.
 >
 > **[Enviar meu cupom]**
+> Oferta para maiores de 18 anos.
 > Prefere não se cadastrar? [Comprar por R$ 29,90]
 
 Regras: caixa desmarcada; o botão funciona sem ela; mesmo tamanho de letra do restante; nada de "não, prefiro perder dinheiro".
@@ -237,12 +244,13 @@ Regras: caixa desmarcada; o botão funciona sem ela; mesmo tamanho de letra do r
 **Caixa para a Meta: não incluir.** Pedir autorização para algo que não será feito confunde a pessoa e não afasta a regra da Meta.
 
 ### 5.2 Aviso curto de privacidade (junto do botão)
-> A VALORUM DASH (CNPJ 68.288.824/0001-42) usa seu e-mail para enviar o cupom. Sem ele, o envio não é possível. Só mandamos conteúdos e ofertas do Valorum se você marcar a caixa. Não vendemos seus dados nem os usamos para montar públicos de anúncios. Se você não marcar a caixa, apagamos seu cadastro em até {30 dias após o fim do cupom / prazo contado do envio}. Para ver, corrigir ou apagar seus dados, escreva para valorumdash@gmail.com. Detalhes na [Política de Privacidade].
+> A VALORUM DASH (CNPJ 68.288.824/0001-42) usa seu e-mail para enviar o cupom. Sem ele, o envio não é possível. Só mandamos conteúdos e ofertas do Valorum se você marcar a caixa e confirmar seu e-mail. Não vendemos seus dados nem os usamos para montar públicos de anúncios. Sem essa autorização, apagamos seu cadastro em até {30 dias após o fim do cupom / prazo contado do envio}. Para ver, corrigir ou apagar seus dados, escreva para valorumdash@gmail.com. Detalhes na [Política de Privacidade].
 
 Só publicar se o CNPJ vendedor, o prazo e a promessa de não usar em anúncios forem confirmados e cumpridos.
 
 ### 5.3 Mensagens da página
-- **Depois do envio:** "Pronto. Enviamos o cupom para o e-mail informado. Se não chegar em alguns minutos, veja a caixa de spam."
+- **Depois do envio, sem a caixa marcada:** "Pronto. Enviamos o cupom para o e-mail informado. Se não chegar em alguns minutos, veja a caixa de spam."
+- **Depois do envio, com a caixa marcada:** "Pronto. Enviamos dois e-mails: um com o cupom e outro para você confirmar que quer receber conteúdos e ofertas do Valorum. O cupom vale mesmo sem a confirmação. Se não chegarem em alguns minutos, veja a caixa de spam."
 - **E-mail inválido:** "Confira o e-mail. Exemplo: nome@exemplo.com"
 
 ### 5.4 Primeiro e-mail: cupom (igual para todos os cadastrados)
@@ -253,7 +261,7 @@ Só publicar se o CNPJ vendedor, o prazo e a promessa de não usar em anúncios 
 >
 > Você pediu um cupom em nossa página. Aqui está: **{CÓDIGO}**
 >
-> Com ele, a planilha sai de R$ 29,90 por R$ 19,90. {Validade e limite de uso, se houver.}
+> Com ele, a planilha sai por R$ 19,90 (sem cupom, R$ 29,90). {Validade e limite de uso, se houver.}
 >
 > [Usar meu cupom]
 >
@@ -318,7 +326,7 @@ Arquivo lido: `PRODUTOS/PRODUTO_001_valorum/06_MARKETING/landing/privacidade.htm
 Texto proposto para a seção 3:
 > **Cupom da planilha.** Usamos seu e-mail e, se você informar, seu nome para enviar o cupom que você pediu (art. 7º, V, da LGPD).
 >
-> **Conteúdos e ofertas do Valorum.** Enviamos por e-mail somente se você autorizar em caixa própria (art. 7º, I). A autorização é opcional, não altera o cupom e pode ser retirada a qualquer momento.
+> **Conteúdos e ofertas do Valorum.** Enviamos por e-mail somente se você autorizar em caixa própria e confirmar seu e-mail (art. 7º, I). A autorização é opcional, não altera o cupom e pode ser retirada a qualquer momento.
 >
 > **Anúncios.** Não enviamos esses dados a redes sociais ou plataformas de anúncios para formar públicos.
 >
@@ -359,6 +367,7 @@ O último item só vale se o arquivo final não tiver envio automático nem cóp
 | F16 | Meta, atributos pessoais | https://transparency.meta.com/policies/ad-standards/objectionable-content/privacy-violations-personal-attributes/ | Trechos por ferramenta; página cortada |
 | F17 | Meta, produtos e serviços financeiros | https://transparency.meta.com/policies/ad-standards/restricted-goods-services/financial-services/ | Trechos por ferramenta; página cortada |
 | F18 | Resolução CD/ANPD 2/2022, arts. 3º, 4º e 11 | https://www.gov.br/anpd/pt-br/acesso-a-informacao/institucional/atos-normativos/regulamentacoes_anpd/resolucao-cd-anpd-no-2-de-27-de-janeiro-de-2022 | Texto original aberto |
+| F19 | Meta, Termos das Ferramentas para Empresas, seção 1.h (vigor 03/11/2025) | https://www.facebook.com/legal/terms/businesstools | Trechos por ferramenta; texto integral não lido |
 
 **N/D:**
 - **CONAR:** http://www.conar.org.br/codigo/codigo.php e o PDF do Código devolveram erro 429. Nenhum artigo é citado aqui. Falta conferência humana no navegador.
@@ -368,3 +377,15 @@ O último item só vale se o arquivo final não tiver envio automático nem cóp
 - Jurisprudência não pesquisada.
 
 Reconferir as políticas de plataforma na semana da publicação.
+
+## Alterações da v2 (23/12/2026)
+
+Aplica o parecer do Verificador de Conformidade Legal na T-0039.
+
+| Pendência | O que mudou | Onde |
+|---|---|---|
+| IMPORTANTE 1: pixel | Passou de regra sem fonte a **recomendação**, com a seção 1.h dos Termos das Ferramentas para Empresas. Linha do `OBJETIVO_COMUM.md` corrigida | 2.4, F19 |
+| IMPORTANTE 2: confirmação por e-mail | Regra única: caixa marcada **e** e-mail confirmado, com o motivo | 1, 2.2, 2.5, 5.2, 5.3, 6 |
+| IMPORTANTE 3: link externo | A consulta à Kiwify cobre qualquer link, inclusive cópia no Google Planilhas. Linha do `OBJETIVO_COMUM.md` corrigida | 4.2 |
+| IMPORTANTE 4: Google | Anunciar o Valorum com esta lista = **N/D**. A restrição confirmada é para anunciar a planilha | 2.4 |
+| Sugestões 1 a 5 | Todas aceitas: atendimento antes do link de reembolso; dois preços em cada exemplo; fim do "de/por" no e-mail; aviso de 18 anos; aviso do segundo e-mail | 4.5, 3.4, 5.4, 2.3 e 5.1, 5.3 |
