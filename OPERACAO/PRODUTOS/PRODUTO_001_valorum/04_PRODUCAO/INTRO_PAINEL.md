@@ -35,3 +35,19 @@ Pedido do humano (23/12/2026): "MATERIAL 1 — INTRO COM MOTION PARA O SITE (ÁR
 ## Verificação
 - `npm test`: 175 de 175 (170 anteriores + 5 novos). `tsc --noEmit`: sem erro.
 - Quadros capturados no Edge (Playwright) em 0,25, 0,7, 1,15, 1,5, 2,0 e 2,25 s: grade, revelação da logo, nome, barra, cortina subindo e painel em cascata, como descrito acima.
+
+## Versão 2 (23/12/2026, pedido do humano)
+Pedido: "tire essas linhas quadradas do fundo, quero algo mais cinemático, deixe somente Valorum Controle financeiro".
+- **Saiu:** a grade, a barra de progresso, "Abrindo seu painel…" e "GESTÃO FINANCEIRA E PATRIMONIAL".
+- **Ficou na tela:** o símbolo, "VALORUM" e "CONTROLE FINANCEIRO".
+- **O que deixa mais cinematográfico:**
+  - vinheta escura nas bordas;
+  - brilho dourado que se abre atrás da marca;
+  - feixe de luz horizontal;
+  - símbolo e nome saindo do desfoque;
+  - aproximação lenta da câmera;
+  - saída atravessando a marca (escala 2,4 com desfoque), enquanto o fundo se dissolve sobre o painel.
+- **Mantido:** duração de 2,4 s, uma vez por sessão, pular no clique ou com tecla, sem animação com "reduzir movimento".
+- **Commit:** `candidata` (v2). `npm test` sem falha e `tsc` sem erro.
+- **Prévia:** `C:\Users\User\Documents\VALORUM\videos\previa-intro-painel.mp4`.
+- **Revisão:** a v2 mudou depois da revisão da T-0046. Antes de publicar, ela precisa de nova conferência do Revisor de Código.
