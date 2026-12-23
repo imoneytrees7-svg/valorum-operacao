@@ -115,3 +115,8 @@
 - **Escolha:** parar a produção da planilha. O foco volta a ser só o Valorum.
 - **Preservado:** pesquisa, brief, oferta, arquivos da F04 (planilhas, guia, prévias) e a referência da palestra de funil simples, que podem servir à página e aos criativos do Valorum.
 - **Efeitos:** D-015 a D-018 deixam de valer na prática (eram só da planilha). T-0041 fica em EM_REVISAO, sem revisor convocado. O motor não tem estado "cancelado"; o descarte fica no STATUS, no HISTORICO e aqui. As aprovações A-0016 e as anteriores não são reaproveitadas para outro produto.
+
+## D-020 — Preço e teste da assinatura do Valorum
+- **Data:** 2026-12-23 · **Status:** APROVADA · **Decidido por:** humano (no chat: "Plano B com anual de R$ 99,90 e teste de 7 dias e mensal R$ 19,90")
+- **Escolha:** mensal R$ 19,90 ou anual R$ 99,90 à vista; teste grátis de 7 dias sem cartão. Substitui a recomendação de anual a R$ 119,90 da T-0034.
+- **Em aberto:** regra do anual cancelado e condição para usuários por convite. Publicar preço e criar conta na plataforma exigem aprovação própria.

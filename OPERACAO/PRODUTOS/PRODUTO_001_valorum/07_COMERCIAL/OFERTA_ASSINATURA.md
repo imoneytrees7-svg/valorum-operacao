@@ -5,6 +5,13 @@
 > **O preço final é decisão do humano.** Tudo o que aparece como recomendação é **[HIPÓTESE]**, não decisão. Nada aqui autoriza criar conta, configurar checkout, publicar preço ou avisar usuários. Isso exige aprovação humana registrada (`ops.mjs aprovacao pedir`).
 > Marcas: **[DADO OBSERVADO]** (com fonte e data) · **[HIPÓTESE]** · **[PARA ADVOGADO]** · **[PARA CONTADOR]** · **N/D** quando não há dado. Formato P-001 (R$ 1.234,56 · 9,9% · DD/MM/AAAA).
 
+## Decisão do humano (23/12/2026, D-020)
+- **Escolhido:** cenário B com o anual **dentro da faixa da validação**: **R$ 19,90/mês** ou **R$ 99,90/ano** à vista (equivale a R$ 8,33/mês; 58,2% menos que 12 mensalidades de R$ 238,80). O anual de R$ 119,90 **não** foi adotado.
+- **Teste grátis:** 7 dias, sem pedir cartão (§5.1).
+- **Ponto de equilíbrio do anual escolhido:** 13 assinantes anuais a cada R$ 100,00 de custo fixo (§4, linha "Anual R$ 99,90"). Custos fixos: N/D.
+- **Ainda em aberto:** regra do anual cancelado no meio (§5.4) e condição para quem já usa por convite (§6). Valores de Supabase, Vercel e domínio: N/D.
+- Nada disso autoriza publicar preço, criar conta na plataforma ou avisar usuários.
+
 ## 1. Resumo em 5 linhas
 1. Proponho 3 jeitos de cobrar: **A** só mensal R$ 19,90; **B** mensal R$ 19,90 + anual R$ 119,90; **C** anual R$ 89,90 em destaque + mensal R$ 14,90. Todos dão acesso ao mesmo app, sem cortar função de ninguém.
 2. Recomendação **[HIPÓTESE]**: **cenário B**. O mensal fica abaixo dos apps manuais observados (R$ 24,90 a R$ 39,00/mês). **Atenção:** o anual de R$ 119,90 está **acima da faixa testada na validação** (R$ 79,90 a R$ 99,90): fica 20,0% acima do Mobills Premium à vista (R$ 99,90) e só empata com o Mobills em 12x (R$ 118,80). A alternativa **dentro da faixa** é o anual a **R$ 99,90**. Motivo para sair da faixa [HIPÓTESE]: o Valorum reúne orçamento, cartões e parcelas e investimentos no mesmo app, e um anual mais alto dá mais margem; nada disso foi testado com público.
