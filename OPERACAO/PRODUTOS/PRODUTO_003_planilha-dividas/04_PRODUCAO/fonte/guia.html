@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>{{TITULO}}: guia rápido</title>
+<style>
+@page{size:A4;margin:14mm 17mm}
+body{font:12pt/1.34 Calibri,Carlito,Arial,sans-serif;color:#1E2A32;margin:0}
+h1{font-size:28pt;line-height:1.1;color:#1F4E5F;margin:0 0 2mm}
+.sub{font-size:14pt;margin:0 0 1mm}.leg{margin:0 0 4mm;color:#44525C}
+h2{font-size:16pt;color:#1F4E5F;margin:4.5mm 0 1.5mm;padding-bottom:1mm;border-bottom:1.5pt solid #1F4E5F;break-after:avoid}
+h3{font-size:14pt;margin:3mm 0 1mm;break-after:avoid}
+p{margin:0 0 2mm}ul,ol{margin:0 0 2mm;padding-left:6mm}li{margin-bottom:1mm}
+table{border-collapse:collapse;width:100%;margin:2mm 0 3mm;break-inside:avoid}
+caption{text-align:left;font-weight:bold;margin-bottom:1mm}
+th,td{border:.75pt solid #7A8791;padding:1.2mm 2mm;text-align:right;vertical-align:top}
+th{background:#1F4E5F;color:#fff}th[scope=row],tr>:first-child{text-align:left}th[scope=row]{background:#E6E9EC;color:#1E2A32}
+.q{background:#E3F0F4;border-left:4pt solid #1F4E5F;padding:2.5mm 4mm;margin:2mm 0 3mm;break-inside:avoid}
+.q p:last-child,.q ul:last-child{margin-bottom:0}
+</style></head><body><main>
+<h1>{{TITULO}}</h1>
+<p class="sub">{{SUBTITULO}}</p>
+<p class="leg">Guia rápido, versão {{VERSAO}}, de {{DATA}}</p>
+
+<h2>1. Abra os arquivos</h2>
+<p>Você recebeu a planilha em branco, uma planilha de exemplo com dados fictícios e este guia. Veja o exemplo primeiro. Depois, faça uma cópia da planilha em branco e preencha a cópia.</p>
+<h3>Excel no computador</h3>
+<ol><li>Abra o arquivo <strong>planilha-dividas.xlsx</strong>.</li>
+<li>Se aparecer a faixa "Modo de Exibição Protegido", clique em <strong>Habilitar Edição</strong>.</li>
+<li>Siga as abas da esquerda para a direita. Preencha os campos de fundo claro. Os de fundo cinza são calculados.</li></ol>
+<p>As fórmulas têm proteção contra alteração por engano, sem senha. O arquivo não usa macros.</p>
+<p><strong>O que testamos:</strong> Excel 2013 no Windows 10. Ainda não testamos no Google Planilhas nem no celular. Se for usar o Google Planilhas, confira antes se a localidade do arquivo é <strong>Brasil</strong>. Em outra localidade, 05/01 pode virar 1º de maio e a vírgula pode transformar o número em texto.</p>
+
+<h2>2. Comece pelo básico</h2>
+<ol><li><strong>Meu mês:</strong> digite sua renda. Use o valor que cai na conta. Se varia, use um mês mais baixo.</li>
+<li><strong>Meu mês:</strong> digite os gastos essenciais. Para contas anuais, some o valor do ano e divida por 12.</li>
+<li><strong>Minhas dívidas:</strong> escreva uma dívida com credor, saldo para quitar hoje e situação. Se você paga parcela todo mês, escolha Pagando e informe o valor.</li>
+<li>Volte a <strong>Meu mês</strong> e veja a <strong>sobra livre</strong>: o que resta depois dos gastos, do valor para imprevistos e das parcelas que você já paga.</li></ol>
+<p>Não repita em Meu mês as parcelas que já estão em Minhas dívidas. Senão, o valor é contado duas vezes. Compras do mês no cartão entram em Meu mês; saldo antigo do cartão entra nas dívidas.</p>
+
+<h2>3. Não sabe os juros? Pode deixar vazio</h2>
+<p>Se você está pagando parcelas iguais e informar o saldo, a parcela e quantas faltam, a planilha tenta estimar a taxa. É uma estimativa, não a taxa do contrato. Ela pode incluir tarifas e seguros.</p>
+<p>Se souber a taxa, digite só o número, <strong>sem o sinal de %</strong>: 3,5 para 3,5% ao mês. Se você digitar 12%, aparece 0,12% e o cálculo fica errado. Vazio quer dizer "não sei"; 0 quer dizer "sem juros".</p>
+<div class="q"><p><strong>Peça ao credor, por escrito:</strong></p>
+<ul><li>o saldo para quitar hoje;</li><li>o valor da parcela e quantas faltam;</li><li>os juros por mês;</li><li>a proposta completa: valor no ato, taxas, número e valor das parcelas e datas.</li></ul></div>
+
+<h2>4. Leia a comparação de propostas</h2>
+<p>Em <strong>Comparar propostas</strong>, escolha o número da dívida e preencha até três propostas. Você pode informar também um dinheiro guardado que considera usar.</p>
+<table><caption>Exemplo fictício: dívida de R$ 2.400,00, com R$ 239,90 disponíveis por mês e R$ 800,00 guardados</caption>
+<thead><tr><th scope="col">O que aparece</th><th scope="col">A: à vista</th><th scope="col">B: entrada e 8 parcelas</th><th scope="col">C: taxa e 12 parcelas</th></tr></thead><tbody>
+<tr><th scope="row">Valor no ato</th><td>R$ 1.200,00</td><td>R$ 200,00</td><td>vazio</td></tr>
+<tr><th scope="row">Taxas no ato</th><td>vazio</td><td>vazio</td><td>R$ 15,00</td></tr>
+<tr><th scope="row">Parcelas</th><td>vazio</td><td>8 de R$ 175,00</td><td>12 de R$ 150,00</td></tr>
+<tr><th scope="row">Custo total</th><td>R$ 1.200,00</td><td>R$ 1.600,00</td><td>R$ 1.815,00</td></tr>
+<tr><th scope="row">Diferença para o saldo</th><td>-R$ 1.200,00</td><td>-R$ 800,00</td><td>-R$ 585,00</td></tr>
+<tr><th scope="row">Falta para pagar o ato</th><td>R$ 160,10</td><td>R$ 0,00</td><td>R$ 0,00</td></tr>
+<tr><th scope="row">Cabe no mês?</th><td>Não cabe nas contas informadas</td><td>Cabe nas contas informadas</td><td>Cabe nas contas informadas</td></tr></tbody></table>
+<ul><li><strong>Custo total</strong> é tudo o que você pagaria: valor no ato, taxas e parcelas. Ele não mede o efeito do prazo sobre o valor do dinheiro.</li>
+<li><strong>Diferença</strong> negativa quer dizer pagar menos que o saldo; positiva, pagar mais.</li>
+<li><strong>Cabe</strong> quer dizer que o ato e a parcela cabem no valor disponível, segundo o que você digitou. No exemplo, A tem o menor custo, mas faltam R$ 160,10 para pagar no ato: 1.200,00 - 800,00 - 239,90.</li></ul>
+<p>A conta supõe que a primeira parcela vence no mês seguinte ao ato. Se você já paga parcela dessa dívida, ela volta para o valor disponível, porque o acordo a substituiria. A planilha compara contas. A decisão é sua.</p>
+<p><strong>Fechou um acordo?</strong> Atualize em Minhas dívidas o saldo informado pelo credor, a parcela, a quantidade e a situação.</p>
+
+<h2>5. Entenda a ordem das dívidas</h2>
+<p>A ordem compara para onde iria um dinheiro extra, depois do essencial e das parcelas em dia. Não é orientação para deixar de pagar as outras. Você escolhe o critério:</p>
+<ul><li><strong>Maior juro primeiro:</strong> da maior para a menor taxa. Dívidas sem taxa ficam no fim.</li>
+<li><strong>Menor saldo primeiro:</strong> do menor para o maior saldo.</li></ul>
+<p>Nos dois critérios, vêm antes as dívidas com bem em garantia ou serviço essencial, como casa, veículo, água e luz. Um traço (—) aparece quando a renda informada não cobre os gastos essenciais.</p>
+
+<h2>6. Se não sobra dinheiro</h2>
+<div class="q"><p><strong>As contas não fecham? Você pode buscar ajuda gratuita.</strong></p>
+<ul><li><strong>Procon da sua cidade ou estado:</strong> orientação ao consumidor. Pergunte se há atendimento para superendividamento.</li>
+<li><strong>Defensoria Pública do seu estado:</strong> assistência jurídica gratuita, conforme as regras de atendimento.</li>
+<li><strong>Consumidor.gov.br:</strong> serviço público e gratuito para falar com empresas participantes.</li>
+<li><strong>Relatório de Empréstimos e Financiamentos do Banco Central (SCR):</strong> mostra dívidas com bancos e financeiras. Exige conta gov.br prata ou ouro com verificação em duas etapas.</li></ul>
+<p>Desconfie de quem pede pagamento adiantado para liberar crédito ou acordo.</p></div>
+
+<h2>7. Guarde e continue</h2>
+<ul><li><strong>Cópia de segurança:</strong> use Arquivo, Salvar como, e ponha a data no nome.</li>
+<li><strong>Guardar uma comparação ou analisar outra dívida:</strong> clique com o botão direito no nome da aba Comparar propostas, escolha Mover ou Copiar, marque Criar uma cópia e confirme.</li>
+<li><strong>Registrar pagamento:</strong> em Acompanhamento, digite uma data do mês que quer ver e anote data, número da dívida e valor.</li>
+<li><strong>Atualizar o saldo:</strong> registrar pagamento não reduz o saldo sozinho. Peça o saldo atual ao credor e atualize Minhas dívidas.</li></ul>
+
+<h2>8. Limites, privacidade e atendimento</h2>
+<ul><li>Cabem 5 rendas, 10 gastos essenciais, 6 outros gastos, 20 dívidas, 3 propostas por comparação e 240 pagamentos.</li>
+<li>Os cálculos são estimativas feitas com os números que você digitar. O valor oficial é o do contrato ou do credor.</li>
+<li>Este material é educativo e não substitui orientação jurídica, contábil ou financeira individual. Ele não negocia dívidas nem consulta cadastros.</li>
+<li>Não digite CPF, senha, número de cartão ou de conta. A planilha não envia seus dados. Se você usar um serviço de nuvem, os dados ficam na sua conta e seguem as regras desse serviço.</li></ul>
+<p>{{ATENDIMENTO}}.</p>
+</main></body></html>

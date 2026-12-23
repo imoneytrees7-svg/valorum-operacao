@@ -109,3 +109,9 @@
 - **Escolha:** produto "Cabe no Mês"; vendedor 68.288.824 VALORUM DASH, CNPJ 68.288.824/0001-42. Substitui a venda por CPF da D-017.
 - **Aplicação:** nenhum material mostra nome de pessoa física, CPF ou dado pessoal do humano. A identificação exigida por lei (Decreto 7.962/2013, art. 2º) usa só dados da empresa: nome empresarial, CNPJ, e-mail e endereço.
 - **Aberto, bloqueia a publicação:** endereço a informar; contador confirmar se o CNPJ cobre a venda de planilhas; consulta do nome no INPI.
+
+## D-019 — Descartar o PRODUTO_003 (Cabe no Mês)
+- **Data:** 2026-12-23 · **Status:** APROVADA · **Decidido por:** humano (no chat: "Cancele a produção da planilha, mudei de ideia, pois se já tenho o dashboard a planilha não vai ser necessária")
+- **Escolha:** parar a produção da planilha. O foco volta a ser só o Valorum.
+- **Preservado:** pesquisa, brief, oferta, arquivos da F04 (planilhas, guia, prévias) e a referência da palestra de funil simples, que podem servir à página e aos criativos do Valorum.
+- **Efeitos:** D-015 a D-018 deixam de valer na prática (eram só da planilha). T-0041 fica em EM_REVISAO, sem revisor convocado. O motor não tem estado "cancelado"; o descarte fica no STATUS, no HISTORICO e aqui. As aprovações A-0016 e as anteriores não são reaproveitadas para outro produto.

@@ -21,3 +21,5 @@
 - 2026-12-23T12:35:30Z — Tarefa T-0042: EM_EXECUCAO → EM_REVISAO
 - 2026-12-23T12:37:30Z — Tarefa T-0042: EM_REVISAO → APROVADO
 - 2026-12-23T12:37:30Z — Tarefa T-0042: APROVADO → CONCLUIDO
+- 2026-12-23T12:44:46Z — Tarefa T-0041: EM_EXECUCAO → EM_REVISAO
+- 2026-12-23 — DESCARTADO por decisão do humano no chat ("se já tenho o dashboard a planilha não vai ser necessária"). Arquivos de F01 a F04 preservados; T-0041 parada em revisão e não será concluída. Ver D-019.

@@ -2,7 +2,7 @@
 produto: PRODUTO_003_planilha-dividas
 titulo: Cabe no Mês — planilha para organizar dívidas
 fase_atual: F04
-situacao: EM_ANDAMENTO
+situacao: DESCARTADO
 criado_em: 2026-12-23T12:07:49Z
 fases_concluidas: [F01, F02, F03]
 ---
