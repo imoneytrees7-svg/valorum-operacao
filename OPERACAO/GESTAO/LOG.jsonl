@@ -318,3 +318,9 @@
 {"em":"2026-12-23T18:35:38Z","tipo":"tarefa_estado","id":"T-0043","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
 {"em":"2026-12-23T18:37:06Z","tipo":"tarefa_estado","id":"T-0043","de":"EM_REVISAO","para":"APROVADO","por":"Engenheiro de Seguranca"}
 {"em":"2026-12-23T18:37:26Z","tipo":"tarefa_estado","id":"T-0043","de":"APROVADO","para":"CONCLUIDO","por":"diretoria"}
+{"em":"2026-12-23T19:29:36Z","tipo":"tarefa_criada","id":"T-0046","produto":"PRODUTO_001_valorum","fase":"—","responsavel":"Desenvolvedor Frontend"}
+{"em":"2026-12-23T19:29:36Z","tipo":"tarefa_criada","id":"T-0047","produto":"PRODUTO_001_valorum","fase":"—","responsavel":"Contador de Histórias Visual"}
+{"em":"2026-12-23T19:29:41Z","tipo":"tarefa_estado","id":"T-0046","de":"PENDENTE","para":"EM_EXECUCAO","por":"diretoria"}
+{"em":"2026-12-23T19:29:42Z","tipo":"tarefa_estado","id":"T-0047","de":"PENDENTE","para":"EM_EXECUCAO","por":"diretoria"}
+{"em":"2026-12-23T19:41:45Z","tipo":"tarefa_estado","id":"T-0046","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
+{"em":"2026-12-23T19:41:46Z","tipo":"tarefa_estado","id":"T-0047","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
