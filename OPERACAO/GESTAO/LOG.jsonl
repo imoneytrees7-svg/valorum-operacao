@@ -254,3 +254,7 @@
 {"em":"2026-12-23T12:04:35Z","tipo":"tarefa_estado","id":"T-0039","de":"PENDENTE","para":"EM_EXECUCAO","por":"diretoria"}
 {"em":"2026-12-23T12:06:52Z","tipo":"aprovacao_decidida","id":"A-0016","decisao":"APROVADO"}
 {"em":"2026-12-23T12:07:49Z","tipo":"produto_criado","produto":"PRODUTO_003_planilha-dividas"}
+{"em":"2026-12-23T12:11:39Z","tipo":"tarefa_estado","id":"T-0038","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
+{"em":"2026-12-23T12:11:55Z","tipo":"tarefa_estado","id":"T-0039","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
+{"em":"2026-12-23T12:13:15Z","tipo":"tarefa_estado","id":"T-0035","de":"EM_REVISAO","para":"APROVADO","por":"Verificador de Realidade"}
+{"em":"2026-12-23T12:13:15Z","tipo":"tarefa_estado","id":"T-0035","de":"APROVADO","para":"CONCLUIDO","por":"diretoria"}
