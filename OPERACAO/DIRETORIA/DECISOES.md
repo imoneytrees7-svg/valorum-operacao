@@ -129,5 +129,12 @@
 
 ## D-022 — Plataforma Asaas e regra dos convidados
 - **Data:** 2026-12-23 · **Status:** APROVADA · **Decidido por:** humano (no chat: "Asaas, todos os cadastros atuais, a partir de quando ligar a cobrança")
-- **Escolha:** plataforma de cobrança Asaas. Os 3 meses sem cobrança valem para todos os cadastros que existirem quando a cobrança for ligada e contam a partir desse dia.
+- **Escolha:** plataforma de cobrança Asaas. Substitui o "somente cadastros ativos" da D-021. Os 3 meses sem cobrança valem para todos os cadastros que existirem quando a cobrança for ligada e contam a partir desse dia.
 - **Não autoriza:** criar a conta na Asaas, ligar a cobrança nem enviar e-mails. Cada um tem pedido próprio.
+
+## D-023 — Sem plano, primeira cobrança, lista e renovação
+- **Data:** 2026-12-23 · **Status:** APROVADA · **Decidido por:** humano (no chat: "1: Consegue acessar somente funções basicas de entrada e saída, o restante fica bloqueado 2: Cai na hora 3: Todos os cadastros 4: Sim")
+- **Sem plano depois do teste ou dos 3 meses:** a pessoa só lança entradas e saídas; o restante fica bloqueado. A Diretoria manteve ver e exportar os próprios dados (regra L7 da revisão dos Termos), para ninguém perder acesso ao que já registrou.
+- **Primeira cobrança:** no momento da assinatura, mesmo durante os 3 meses. Quem assina antes deixa de usar o restante do período grátis, e os e-mails e o checkout precisam dizer isso.
+- **Lista dos 3 meses:** todos os cadastros, inclusive os que aguardam aprovação de acesso.
+- **Renovação:** automática no mensal e no anual, com aviso antes de cada cobrança.
