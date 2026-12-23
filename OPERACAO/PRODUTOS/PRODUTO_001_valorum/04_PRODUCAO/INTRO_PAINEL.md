@@ -51,3 +51,9 @@ Pedido: "tire essas linhas quadradas do fundo, quero algo mais cinemático, deix
 - **Commit:** `candidata` (v2). `npm test` sem falha e `tsc` sem erro.
 - **Prévia:** `C:\Users\User\Documents\VALORUM\videos\previa-intro-painel.mp4`.
 - **Revisão:** a v2 mudou depois da revisão da T-0046. Antes de publicar, ela precisa de nova conferência do Revisor de Código.
+
+## Decisão do humano (23/12/2026): não usar
+Pedido do humano: "Não gostei, esperava mais, não insira no site".
+- **Retirada da `candidata`:** commit `0a55b3d`, que reverte `532427e`, `cba993e` e `2229f5d`. A `candidata` ficou idêntica a `ecb8615`. Depois disso: `npm test` sem falha (170 testes) e `tsc` sem erro.
+- **Código guardado:** branch `intro-painel-arquivo` (`2229f5d`), para uma nova versão caso o humano queira.
+- **O que fica fora de qualquer publicação:** a intro (v1 e v2).

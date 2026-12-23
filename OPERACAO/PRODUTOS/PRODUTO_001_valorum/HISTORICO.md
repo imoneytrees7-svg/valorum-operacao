@@ -221,3 +221,4 @@
 - 2026-12-23T19:48:25Z — Tarefa T-0047: APROVADO → CONCLUIDO
 - 2026-12-23T19:51:59Z — Tarefa T-0046: EM_REVISAO → APROVADO
 - 2026-12-23T19:52:00Z — Tarefa T-0046: APROVADO → CONCLUIDO
+- 2026-12-23 — Intro do painel (T-0046) recusada pelo humano ("Não gostei, esperava mais, não insira no site"); retirada da candidata (0a55b3d), código na branch intro-painel-arquivo.
