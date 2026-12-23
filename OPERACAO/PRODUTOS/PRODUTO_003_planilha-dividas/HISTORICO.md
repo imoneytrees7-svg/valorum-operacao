@@ -18,3 +18,6 @@
 - 2026-12-23T12:27:34Z — Tarefa T-0042 criada: Planilha de dividas: oferta, contas por venda e plataforma (Engenheiro de Ofertas)
 - 2026-12-23T12:27:34Z — Tarefa T-0041: PENDENTE → EM_EXECUCAO
 - 2026-12-23T12:27:34Z — Tarefa T-0042: PENDENTE → EM_EXECUCAO
+- 2026-12-23T12:35:30Z — Tarefa T-0042: EM_EXECUCAO → EM_REVISAO
+- 2026-12-23T12:37:30Z — Tarefa T-0042: EM_REVISAO → APROVADO
+- 2026-12-23T12:37:30Z — Tarefa T-0042: APROVADO → CONCLUIDO

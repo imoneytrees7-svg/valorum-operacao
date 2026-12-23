@@ -103,3 +103,9 @@
 - **Escolha:** vender como pessoa física. O nome "Planilha para organizar dívidas e planejar pagamentos" não foi aceito; nome curto a escolher pelo humano.
 - **Consequência:** os textos da T-0039 citam o CNPJ da Valorum e precisam ser ajustados (vendedor e responsável pelos dados), sem misturar o vendedor da planilha com a empresa do Valorum.
 - **Falta:** o humano confirmar ciência dos dados pessoais exibidos na página e conferir impostos com contador.
+
+## D-018 — Nome "Cabe no Mês" e venda pelo CNPJ da Valorum
+- **Data:** 2026-12-23 · **Status:** APROVADA · **Decidido por:** humano (no chat: "Cabe no mês, mas não quero que minhas informações de vendedor apareçam, Coloque o CNPJ mas sem colocar nome")
+- **Escolha:** produto "Cabe no Mês"; vendedor 68.288.824 VALORUM DASH, CNPJ 68.288.824/0001-42. Substitui a venda por CPF da D-017.
+- **Aplicação:** nenhum material mostra nome de pessoa física, CPF ou dado pessoal do humano. A identificação exigida por lei (Decreto 7.962/2013, art. 2º) usa só dados da empresa: nome empresarial, CNPJ, e-mail e endereço.
+- **Aberto, bloqueia a publicação:** endereço a informar; contador confirmar se o CNPJ cobre a venda de planilhas; consulta do nome no INPI.

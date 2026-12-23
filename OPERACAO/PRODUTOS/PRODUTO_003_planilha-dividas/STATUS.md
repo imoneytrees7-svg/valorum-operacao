@@ -1,6 +1,6 @@
 ---
 produto: PRODUTO_003_planilha-dividas
-titulo: Planilha para organizar e quitar dívidas
+titulo: Cabe no Mês — planilha para organizar dívidas
 fase_atual: F04
 situacao: EM_ANDAMENTO
 criado_em: 2026-12-23T12:07:49Z

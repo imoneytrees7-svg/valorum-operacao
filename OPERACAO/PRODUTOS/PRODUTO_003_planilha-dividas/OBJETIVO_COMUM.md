@@ -11,6 +11,8 @@ Conseguir a **primeira venda real** da planilha e formar uma lista de contatos q
 ## Decisões do humano (23/12/2026)
 - Planilha para organizar e quitar dívidas (D-015, `A-0016`).
 - **R$ 29,90 sem cupom; R$ 19,90 com cupom** para quem deixar nome e e-mail (D-016).
+- **Nome: "Cabe no Mês".** Subtítulo: "A planilha para organizar suas dívidas e ver quais acordos cabem no seu bolso." (D-018)
+- **Vendedor: CNPJ da Valorum.** Não mostrar nome de pessoa física, CPF nem dado pessoal do humano em nenhum material (D-018).
 - A lista será usada depois para divulgar o Valorum, só com quem autorizar em caixa separada e opcional.
 
 ## Limites
