@@ -126,3 +126,8 @@
 - **Anual cancelado:** acesso até o fim do período, sem devolução proporcional; arrependimento de 7 dias mantido. Redação para o advogado.
 - **Usuários por convite:** 3 meses sem cobrança, só para cadastros ativos, com e-mail de aviso. O envio exige aprovação própria.
 - **Custos:** Vercel e Supabase gratuitos, domínio pago. Falta confirmar se o uso comercial cabe nos planos gratuitos.
+
+## D-022 — Plataforma Asaas e regra dos convidados
+- **Data:** 2026-12-23 · **Status:** APROVADA · **Decidido por:** humano (no chat: "Asaas, todos os cadastros atuais, a partir de quando ligar a cobrança")
+- **Escolha:** plataforma de cobrança Asaas. Os 3 meses sem cobrança valem para todos os cadastros que existirem quando a cobrança for ligada e contam a partir desse dia.
+- **Não autoriza:** criar a conta na Asaas, ligar a cobrança nem enviar e-mails. Cada um tem pedido próprio.

@@ -288,3 +288,6 @@
 {"em":"2026-12-23T13:13:21Z","tipo":"tarefa_criada","id":"T-0043","produto":"PRODUTO_001_valorum","fase":"—","responsavel":"Arquiteto de Backend"}
 {"em":"2026-12-23T13:13:21Z","tipo":"tarefa_criada","id":"T-0044","produto":"PRODUTO_001_valorum","fase":"—","responsavel":"Criador de Conteudo"}
 {"em":"2026-12-23T13:13:21Z","tipo":"tarefa_criada","id":"T-0045","produto":"PRODUTO_001_valorum","fase":"—","responsavel":"Verificador de Conformidade Legal"}
+{"em":"2026-12-23T13:40:02Z","tipo":"tarefa_estado","id":"T-0043","de":"PENDENTE","para":"EM_EXECUCAO","por":"diretoria"}
+{"em":"2026-12-23T13:40:02Z","tipo":"tarefa_estado","id":"T-0044","de":"PENDENTE","para":"EM_EXECUCAO","por":"diretoria"}
+{"em":"2026-12-23T13:40:02Z","tipo":"tarefa_estado","id":"T-0045","de":"PENDENTE","para":"EM_EXECUCAO","por":"diretoria"}
