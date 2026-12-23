@@ -281,3 +281,5 @@
 {"em":"2026-12-23T12:37:30Z","tipo":"tarefa_estado","id":"T-0042","de":"EM_REVISAO","para":"APROVADO","por":"Analista Financeiro"}
 {"em":"2026-12-23T12:37:30Z","tipo":"tarefa_estado","id":"T-0042","de":"APROVADO","para":"CONCLUIDO","por":"diretoria"}
 {"em":"2026-12-23T12:44:46Z","tipo":"tarefa_estado","id":"T-0041","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
+{"em":"2026-12-23T12:58:50Z","tipo":"aprovacao_pedida","id":"A-0017","tarefa":"T-0034","acao":"Aprovar a oferta da assinatura do Valorum: mensal R$ 19,90 ou anual R$ 99,90 a vista; teste gratis de 7 dias sem cartao; anual cancelado mantem acesso ate o fim sem devolucao (arrependimento de 7 dias com devolucao integral); cadastros ativos por convite ganham 3 meses sem cobranca com aviso por e-mail. Aprova so a oferta como documento. Nao autoriza publicar preco, criar conta em plataforma de cobranca, enviar e-mails nem mudar o app.","escopo":"nenhum"}
+{"em":"2026-12-23T12:58:50Z","tipo":"tarefa_estado","id":"T-0034","de":"APROVADO","para":"AGUARDANDO_APROVACAO","por":"diretoria"}

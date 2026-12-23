@@ -120,3 +120,9 @@
 - **Data:** 2026-12-23 · **Status:** APROVADA · **Decidido por:** humano (no chat: "Plano B com anual de R$ 99,90 e teste de 7 dias e mensal R$ 19,90")
 - **Escolha:** mensal R$ 19,90 ou anual R$ 99,90 à vista; teste grátis de 7 dias sem cartão. Substitui a recomendação de anual a R$ 119,90 da T-0034.
 - **Em aberto:** regra do anual cancelado e condição para usuários por convite. Publicar preço e criar conta na plataforma exigem aprovação própria.
+
+## D-021 — Regras finais da oferta do Valorum
+- **Data:** 2026-12-23 · **Status:** APROVADA · **Decidido por:** humano (no chat: "1. A  2. B (3 meses grátis, deve ser enviado um email falando da carencia e da cobrança posteriormente, somente para cadastros ativos) 3. Vercel e Supabase uso o plano free e o Dominio ja está pago")
+- **Anual cancelado:** acesso até o fim do período, sem devolução proporcional; arrependimento de 7 dias mantido. Redação para o advogado.
+- **Usuários por convite:** 3 meses sem cobrança, só para cadastros ativos, com e-mail de aviso. O envio exige aprovação própria.
+- **Custos:** Vercel e Supabase gratuitos, domínio pago. Falta confirmar se o uso comercial cabe nos planos gratuitos.

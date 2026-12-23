@@ -9,7 +9,9 @@
 - **Escolhido:** cenário B com o anual **dentro da faixa da validação**: **R$ 19,90/mês** ou **R$ 99,90/ano** à vista (equivale a R$ 8,33/mês; 58,2% menos que 12 mensalidades de R$ 238,80). O anual de R$ 119,90 **não** foi adotado.
 - **Teste grátis:** 7 dias, sem pedir cartão (§5.1).
 - **Ponto de equilíbrio do anual escolhido:** 13 assinantes anuais a cada R$ 100,00 de custo fixo (§4, linha "Anual R$ 99,90"). Custos fixos: N/D.
-- **Ainda em aberto:** regra do anual cancelado no meio (§5.4) e condição para quem já usa por convite (§6). Valores de Supabase, Vercel e domínio: N/D.
+- **Anual cancelado no meio (D-021):** opção (a), acesso até o fim do período pago, sem devolução dos meses restantes. O arrependimento em 7 dias (CDC art. 49) continua com devolução integral. **[PARA ADVOGADO]:** a revisão (§5.4) apontou a opção (b) como de menor risco (CDC art. 51 IV); a redação nos Termos precisa ser validada.
+- **Quem já usa por convite (D-021):** 3 meses sem cobrança, só para cadastros ativos. Eles recebem um e-mail explicando o período sem cobrança e como a cobrança começa depois, com o preço, a data e como cancelar. O texto do e-mail e o envio precisam de aprovação própria. A definição de "cadastro ativo" e a data de início dos 3 meses ainda estão N/D.
+- **Custos fixos (D-021):** Vercel e Supabase no plano gratuito, R$ 0,00 por mês; domínio já pago (valor da renovação N/D). Ponto de equilíbrio com custo fixo de R$ 0,00: a primeira assinatura já cobre a taxa da plataforma. **Risco:** confirmar na fonte se os planos gratuitos permitem uso comercial e aguentam o número de usuários. A Vercel descreve o plano Hobby como uso pessoal e não comercial. Se for preciso mudar de plano, o custo deixa de ser zero.
 - Nada disso autoriza publicar preço, criar conta na plataforma ou avisar usuários.
 
 ## 1. Resumo em 5 linhas
