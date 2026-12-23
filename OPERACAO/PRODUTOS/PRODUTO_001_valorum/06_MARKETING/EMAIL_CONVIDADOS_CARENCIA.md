@@ -49,7 +49,7 @@ Você tem um cadastro no Valorum, e queremos avisar com antecedência sobre uma 
 **O que muda**
 A partir de hoje, {data_inicio_cobranca}, o Valorum passa a ter assinatura paga. Como você já tem cadastro, sua conta fica **3 meses sem cobrança**, até **{data_fim_carencia}**. Nesse período, você usa todas as funções do app sem pagar.
 
-Se o seu pedido de acesso estava em análise, ele foi aprovado hoje, {data_inicio_cobranca}. Você não precisa fazer nada além de entrar no app com o e-mail e a senha do seu cadastro. Você tem acesso a todas as funções e os mesmos 3 meses sem cobrança, até {data_fim_carencia}.
+Se o seu pedido de acesso estava em análise, ele foi aprovado hoje, {data_inicio_cobranca}. Para começar, entre no app com o e-mail e a senha do seu cadastro; no primeiro acesso, o app pede para você escolher um nome de usuário. Você tem acesso a todas as funções e os mesmos 3 meses sem cobrança, até {data_fim_carencia}.
 
 **Você não precisa fazer nada agora**
 Não pedimos cartão nem pagamento neste momento. Nenhuma cobrança é feita sem que você escolha um plano e informe a forma de pagamento.
@@ -172,14 +172,14 @@ As linhas marcadas "a criar no MAPA" precisam entrar no `MAPA_DE_AFIRMACOES.md` 
 
 **Não usei:** depoimentos, números de usuários, escassez, contagem regressiva nos assuntos, promessa de resultado, comparação com concorrentes, "ponta a ponta", "nem nós vemos", "100% seguro", "auditado", nem afirmações das linhas PENDENTE do mapa (3 e 4). O teste grátis de 7 dias não aparece porque vale para novos cadastros; quem já tem cadastro recebe os 3 meses.
 
-## Pendências antes do envio (bloqueiam a aprovação)
+## Pendências antes do envio (bloqueiam o envio)
 1. **Área "Minha assinatura" funcionando** (escolher plano, pagar, cancelar, desistir em 7 dias) antes do E-mail 1. Hoje não existe (OFERTA §8, item 4).
 2. **Regras no sistema iguais às dos e-mails:** nenhuma cobrança sem escolher plano e informar pagamento; primeira cobrança na hora da assinatura; aviso por e-mail antes de cada renovação; sem plano, só entradas e saídas, com ver e exportar liberados e dados guardados enquanto a conta existir; quem assina durante os 3 meses e desiste em 7 dias volta ao modo básico, não aos 3 meses (D-024); todos os pedidos de acesso pendentes aprovados no sistema **antes** do E-mail 1 (D-024); o checkout também precisa dizer que quem assina antes perde o restante dos 3 meses (D-023). Conferir qual é exatamente "o restante bloqueado" e se o texto "registrar entradas e saídas" bate com o que o app deixa fazer.
 3. **Termos de Uso publicados** e revisados por advogado, para preencher `{link_termos}`. Três pontos **[PARA ADVOGADO]** precisam de redação final igual nos Termos e nos e-mails: (a) se os 7 dias valem também a cada renovação; (b) a regra do anual cancelado sem devolução (CDC art. 51 IV; OFERTA §5.4; RT L5); (c) a guarda dos dados de quem fica sem plano "enquanto a conta existir" (LGPD arts. 15 e 16; RT L7, L8). A linha do anual só vai depois dessa validação. Pela D-024, essa validação é condição para qualquer envio.
 4. **Política de privacidade atualizada** com a Asaas, os dados de pagamento (RT L9, L10) e a ferramenta de envio de e-mail como operador. Base legal do envio a todos os cadastros: [PARA ADVOGADO].
 5. **MAPA_DE_AFIRMACOES e landing atualizados** antes do E-mail 1: linha 10 sai; linha 6 (acesso por convite, pedido analisado) é revista; entram as linhas "a criar" da tabela acima (OFERTA §8 item 13).
 6. **Formas de pagamento** ligadas na Asaas (`{formas_de_pagamento}`) e conta criada, com aprovação própria (D-022).
-7. **Ferramenta de envio e lista** (todos os cadastros existentes em `{data_inicio_cobranca}`, inclusive pedidos de acesso em análise, sem contas apagadas ou com pedido de exclusão; no E-mail 2, só quem não assinou), com aprovação humana. Custo da ferramenta: N/D.
+7. **Ferramenta de envio e lista** (todos os cadastros existentes em `{data_inicio_cobranca}`, inclusive os pedidos aprovados em `{data_inicio_cobranca}`, sem contas apagadas ou com pedido de exclusão; no E-mail 2, só quem não assinou), com aprovação humana. Custo da ferramenta: N/D.
 8. Preencher `[E-MAIL DE CONTATO]` (e conferir se "responda este e-mail" chega a uma caixa lida) e `{endereco_fornecedor}`, quando existir (D-013; Decreto 7.962/2013 art. 2º II).
 9. Tirar do texto todas as notas de edição em itálico antes do envio. A ferramenta de envio deve receber o texto já limpo, sem nenhuma nota de edição, e conferido por um humano antes de carregar. Não colar este arquivo direto na ferramenta.
 
@@ -212,3 +212,4 @@ Correções de 23/12/2026, a partir do parecer da 1ª revisão (Revisor de Confo
 ## Limitações
 - Não acessei o app nem serviços externos. Nomes de telas e o lugar da opção de backup seguem os documentos, não teste no app.
 - Este texto não é parecer jurídico.
+- Ajustes da Diretoria após a 3ª rodada (pedidos do revisor, sem reabrir): primeiro acesso com escolha do nome de usuário (linha 8 do mapa); pendência 7 e título das pendências.
