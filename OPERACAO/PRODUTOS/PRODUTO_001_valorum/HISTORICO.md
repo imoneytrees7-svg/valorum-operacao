@@ -180,3 +180,14 @@
 - 2026-12-23T13:13:21Z — Tarefa T-0043 criada: Valorum: especificacao tecnica da cobranca (pagamento libera acesso, teste de 7 dias, 3 meses dos convidados, Minha assinatura, cancelar) (Arquiteto de Backend)
 - 2026-12-23T13:13:21Z — Tarefa T-0044 criada: Valorum: e-mail aos convidados sobre os 3 meses sem cobranca e a cobranca depois (Criador de Conteudo)
 - 2026-12-23T13:13:21Z — Tarefa T-0045 criada: Valorum: minuta dos Termos de assinatura conforme a oferta aprovada (para o advogado) (Verificador de Conformidade Legal)
+- 2026-12-23T13:40:02Z — Tarefa T-0043: PENDENTE → EM_EXECUCAO
+- 2026-12-23T13:40:02Z — Tarefa T-0044: PENDENTE → EM_EXECUCAO
+- 2026-12-23T13:40:02Z — Tarefa T-0045: PENDENTE → EM_EXECUCAO
+- 2026-12-23T13:42:27Z — Tarefa T-0044: EM_EXECUCAO → EM_REVISAO
+- 2026-12-23T13:43:53Z — Tarefa T-0045: EM_EXECUCAO → EM_REVISAO
+- 2026-12-23T13:44:20Z — Tarefa T-0044: EM_REVISAO → REPROVADO
+- 2026-12-23T13:47:43Z — Tarefa T-0045: EM_REVISAO → REPROVADO
+- 2026-12-23T13:48:00Z — Tarefa T-0044: REPROVADO → EM_EXECUCAO
+- 2026-12-23T13:48:07Z — Tarefa T-0045: REPROVADO → EM_EXECUCAO
+- 2026-12-23T13:50:15Z — Tarefa T-0044: EM_EXECUCAO → EM_REVISAO
+- 2026-12-23T13:51:23Z — Tarefa T-0044: EM_REVISAO → REPROVADO
