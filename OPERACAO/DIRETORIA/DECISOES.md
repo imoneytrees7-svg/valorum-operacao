@@ -147,3 +147,22 @@
 - **Teste de 7 dias:** quem assina durante o teste paga na hora e perde os dias restantes.
 - **Aprovação condicionada:** o humano aceita que os textos (e-mails e Termos) sejam aprovados com a condição de o advogado validar os pontos jurídicos antes de qualquer envio ou publicação. Não autoriza enviar nem publicar.
 - **Ainda em aberto (T-0043):** tolerância após falha de pagamento, antecedência do aviso do mensal, consolidado e importação no modo básico, isenção da conta de administrador.
+
+## D-025 — Cópia de segurança no GitHub privado
+- **Data:** 2026-12-23 · **Status:** APROVADA · **Decidido por:** humano (no chat: "GitHub privado, deixe em estado atualizado lá")
+- **Motivo:** a auditoria de 23/12 encontrou nenhum repositório com cópia fora do computador.
+- **O que vai:**
+  - o repositório da operação vai para `valorum-operacao`;
+  - o código do app (`C:\Users\User\Documents\VALORUM\valorum-app`, todas as branches) vai para `valorum-app`;
+  - os dois repositórios são privados.
+- **O que não vai:**
+  - o docx dos Termos do humano, fora do git de propósito;
+  - os vídeos;
+  - os pacotes de `publicar\`;
+  - a pasta do Instagram.
+- **Como:** o humano cria os dois repositórios no github.com e roda `OPERACAO\backup-github.ps1 -Usuario <usuário>` no PowerShell dele sempre que quiser atualizar. A Diretoria não faz o envio, porque ele é bloqueado para ela. Ao fim de cada sessão com mudanças, ela lembra o humano de rodar o script.
+- **Conferido antes:**
+  - nenhuma senha ou chave nos arquivos versionados, só menções em documentos;
+  - nenhum arquivo acima de 20 MB.
+  - Os repositórios têm dados da empresa (CNPJ, e-mail), por isso precisam ser privados.
+- **Numeração:** as 4 respostas pendentes da cobrança passam a ser a D-026.

@@ -85,7 +85,7 @@ Infraestrutura implementada e validada (`OPERACAO/RELATORIO_VALIDACAO_FINAL.md`,
   - T-0047: vídeo de campanha (`C:\Users\User\Documents\VALORUM\videos\valorum-campanha-v1.mp4`, não publicado).
 - **T-0046 (intro do painel):** recusada pelo humano ("não insira no site"). Retirada da `candidata` (`0a55b3d`); o código ficou na branch `intro-painel-arquivo`.
 - **Aguardando o humano:**
-  - as 4 respostas da cobrança, que viram D-025;
+  - as 4 respostas da cobrança, que viram D-026;
   - o advogado;
   - o endereço do fornecedor;
   - as contas Asaas e Supabase de teste;
