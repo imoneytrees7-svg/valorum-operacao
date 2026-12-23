@@ -310,3 +310,4 @@
 {"em":"2026-12-23T14:00:38Z","tipo":"tarefa_estado","id":"T-0044","de":"EM_REVISAO","para":"APROVADO","por":"Revisor de Conformidade BR"}
 {"em":"2026-12-23T14:01:07Z","tipo":"aprovacao_pedida","id":"A-0018","tarefa":"T-0044","acao":"Aprovar o TEXTO dos 2 e-mails aos convidados do Valorum (aviso no dia em que a cobranca for ligada e lembrete 30 dias antes do fim dos 3 meses), com a condicao da D-024: o advogado valida os pontos juridicos antes de qualquer envio. Nao autoriza enviar e-mails, montar lista, contratar ferramenta de envio nem ligar a cobranca.","escopo":"nenhum"}
 {"em":"2026-12-23T14:01:07Z","tipo":"tarefa_estado","id":"T-0044","de":"APROVADO","para":"AGUARDANDO_APROVACAO","por":"diretoria"}
+{"em":"2026-12-23T18:30:03Z","tipo":"tarefa_estado","id":"T-0043","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
