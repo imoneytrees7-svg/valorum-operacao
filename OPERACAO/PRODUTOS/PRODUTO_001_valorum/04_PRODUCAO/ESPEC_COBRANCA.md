@@ -14,7 +14,7 @@
 6. Teste de 7 dias sem cartão para quem se cadastrar depois do "dia D". No dia D, **todos** os cadastros existentes, inclusive os que aguardam aprovação de acesso, recebem `carencia` de 3 meses, num único comando SQL.
 7. Quem assina durante os 3 meses é cobrado **na hora** e o restante do período grátis deixa de valer (D-023). Apliquei a mesma regra ao teste de 7 dias [DECISÃO HUMANA: confirmar]. O checkout e os e-mails avisam isso antes do pagamento.
 7b. Renovação automática no mensal e no anual, com aviso antes de **cada** cobrança. Cartão: a Asaas cobra sozinha. Pix comum e boleto: a Asaas gera uma nova cobrança e a pessoa paga pelo link; sem pagamento, a assinatura atrasa e depois cai no modo básico.
-8. Plano de teste com 32 casos no sandbox (seção 9). Planos gratuitos: Supabase Free **não tem backup automático** e pausa o projeto após 1 semana sem uso. O uso comercial no Vercel Hobby está **[conferir na fonte]**.
+8. Plano de teste com 40 casos no sandbox (seção 9). Planos gratuitos: Supabase Free **não tem backup automático** e pausa o projeto após 1 semana sem uso. O uso comercial no Vercel Hobby está **[conferir na fonte]**.
 
 ---
 
@@ -57,7 +57,7 @@ Minha assinatura ──JWT──▶ Edge Function valorum-billing ──access_t
                                   ▼
                  valorum_subscriptions · valorum_billing_payments · valorum_billing_log
                                   │
-            valorum_pode_editar() ─┴─▶ RLS de valorum_documents (INSERT/UPDATE)
+            valorum_nivel_acesso() ─┴─▶ RLS de valorum_documents + função valorum-b3
 Rotina diária (cron) ─▶ transições por data, aviso de renovação, reprocessar erros, conferência com a Asaas
 ```
 
@@ -307,7 +307,7 @@ O token protege contra quem não o conhece, mas se ele vazar alguém poderia for
 | `SUBSCRIPTION_UPDATED` | Atualiza `proxima_cobranca`, `valor_centavos`, `plano`. Se o valor mudou sem ter sido pedido por nós → `alerta`. | — |
 | `PAYMENT_CREATED` | Atualiza `proxima_cobranca` com o `dueDate`. **Pix e boleto:** dispara o aviso "nova cobrança de R$ X vence em DD/MM, pague por este link" (é o aviso antes da cobrança, D-023). | Cria a linha (`status = PENDING`). |
 | `PAYMENT_CONFIRMED`, `PAYMENT_RECEIVED` | Depois de confirmar na Asaas (4.3), se a cobrança ainda não foi aplicada: `status = ativa`, `bloqueio_motivo = null`. **Primeira cobrança** (`primeiro_pagamento_em` nulo): grava `primeiro_pagamento_em = now()` e `pagamento_base_arrependimento = payment.id`; se a pessoa estava em `teste` ou `carencia`, o período grátis termina agora: `acesso_ate = periodo_fim`, `teste_fim`/`carencia_fim = now()`, `carencia_encerrada_por_assinatura = true` (D-023). **Renovação:** `acesso_ate = maior(acesso_ate, periodo_fim)`. | `periodo_fim`: na primeira cobrança, data do pagamento + 1 mês ou + 1 ano; na renovação, vencimento + 1 mês ou + 1 ano. `aplicado_em = now()`. Se `aplicado_em` já existe (o cartão manda CONFIRMED e, perto de D+32, RECEIVED), **não prorroga de novo**. |
-| `PAYMENT_OVERDUE`, `PAYMENT_CREDIT_CARD_CAPTURE_REFUSED` | **Primeira cobrança nunca paga** (Pix ou boleto gerado e não pago; cartão recusado no checkout): o estado não muda (quem estava em teste ou carência continua nele; quem estava no básico continua no básico) e a rotina remove a assinatura pendente. **Renovação:** se não está `cancelada_com_acesso`, `basico` nem `encerrada` → `status = atrasada`; `acesso_ate` não muda; a tolerância vem da config. Dispara e-mail de falha com o link para pagar (seção 5.5). | Atualiza status. |
+| `PAYMENT_OVERDUE`, `PAYMENT_CREDIT_CARD_CAPTURE_REFUSED` | **Primeira cobrança nunca paga** (Pix ou boleto gerado e não pago; cartão recusado no checkout): o estado não muda (quem estava em teste ou carência continua nele; quem estava no básico continua no básico) e a rotina remove a assinatura pendente. **Renovação:** se não está `cancelada_com_acesso`, `basico` nem `encerrada` → `status = atrasada`; `acesso_ate` não muda; a tolerância vem da config. Dispara e-mail de falha com o link para pagar (seção 5.6). | Atualiza status. |
 | `PAYMENT_REFUNDED` | Se foi a desistência pedida pelo app: confirma `basico`, `encerrado_motivo = arrependimento`. Se o estorno foi feito fora do app (painel da Asaas): `basico`, `acesso_ate = now()`, `encerrado_motivo = estorno_externo` e `alerta`. | `estornado_em = now()`. |
 | `PAYMENT_PARTIALLY_REFUNDED`, `PAYMENT_REFUND_DENIED` | Sem mudança de acesso; `alerta` para o humano. | Atualiza status. |
 | `PAYMENT_REFUND_IN_PROGRESS` | Só log. | Atualiza status. |
@@ -356,64 +356,82 @@ Deno.serve(async req => {
 
 ---
 
-## 5. Checkout hospedado e ações da pessoa: Edge Function `valorum-billing`
+## 5. Checkout hospedado, meios de pagamento e ações da pessoa: Edge Function `valorum-billing`
 
 ### 5.1 O que fica onde
 | No servidor (secrets da Supabase / tabelas) | No navegador | Nunca em lugar nenhum nosso |
 |---|---|---|
-| `ASAAS_API_KEY` (`$aact_prod_...`), `ASAAS_WEBHOOK_TOKEN`, preços dos planos, cálculo de datas, ids da Asaas, decisão de liberar acesso | Só o JWT da própria sessão; o nome do plano escolhido (`mensal`/`anual`); a URL do checkout recebida do servidor | Número do cartão, CVV, validade (digitados só na página da Asaas); token de cartão; CPF (coletado pela Asaas no checkout [conferir na fonte]) |
+| `ASAAS_API_KEY` (`$aact_prod_...`), `ASAAS_WEBHOOK_TOKEN`, preços dos planos, cálculo de datas, ids da Asaas, decisão de liberar acesso | Só o JWT da própria sessão; plano (`mensal`/`anual`) e meio (`cartao`/`pix`/`boleto`) escolhidos; a URL de pagamento recebida do servidor; o CPF, se a Asaas exigir para Pix e boleto, só durante o envio (seção 5.3) | Número do cartão, CVV, validade (digitados só na página da Asaas); token de cartão; CPF guardado na Supabase |
 
 - A chave da Asaas **não vai para a Vercel nem para o `.env` do app**. O `supabaseClient.ts` do app já tem a chave pública (`sb_publishable_...`), o que é normal; nada novo entra ali.
 - O preço **nunca** vem do navegador: o app manda só `"mensal"` ou `"anual"` e o servidor escolhe R$ 19,90 (`MONTHLY`) ou R$ 99,90 (`YEARLY`).
 - Toda chamada à Asaas manda `access_token`, `Content-Type: application/json` e `User-Agent: Valorum-Billing/1.0` (W5).
 
-### 5.2 Ação `assinar` (cria o checkout)
-Entrada: `{acao: 'assinar', plano: 'mensal'|'anual', termos_versao: string, aceitou: true}`.
+### 5.2 Ação `assinar` com cartão (Checkout hospedado)
+Entrada: `{acao: 'assinar', plano: 'mensal'|'anual', meio: 'cartao', termos_versao: string, aceitou: true}`.
 1. Confere o JWT com `auth.getUser(token)` (como `valorum-invitations`). Sem sessão → 401.
 2. Recusa se `aceitou !== true` ou se `termos_versao` não é a vigente (`valorum_billing_config.termos_versao_vigente`). A caixa de aceite começa **desmarcada** (RT L14).
-3. Recusa se já existe assinatura `ativa` ou `atrasada` com `asaas_subscription_id` (evita duas assinaturas). Limite de 5 checkouts por hora por pessoa [HIPÓTESE] para evitar abuso.
-4. Calcula a **primeira cobrança** (`nextDueDate`):
-   - em `teste` → data de `teste_fim`; em `carencia` → data de `carencia_fim` (ninguém paga antes do fim do período grátis);
-   - em `encerrada` ou `cancelada_com_acesso` com `acesso_ate` vencido → hoje;
-   - em `cancelada_com_acesso` ainda com acesso → data de `acesso_ate`.
-5. Chama `POST /v3/checkouts` (W4) com `billingTypes: ["CREDIT_CARD"]`, `chargeTypes: ["RECURRENT"]`, `items: [{name: "Valorum mensal"|"Valorum anual", quantity: 1, value: 19.90|99.90}]`, `subscription: {cycle, nextDueDate}`, `minutesToExpire: 60`, `callback: {successUrl, cancelUrl, expiredUrl}` apontando para `https://www.valorumdash.com.br/login#assinatura`. Mandar `externalReference = user_id` se o Checkout aceitar [conferir na fonte]; se não aceitar, a ligação é pelo `asaas_checkout_id` gravado no passo 6 e confirmada no `CHECKOUT_PAID` (caso de teste 4).
-6. Grava em `valorum_subscriptions`: `asaas_checkout_id`, `termos_versao_aceita`, `termos_aceitos_em = now()`; e no log (`origem = 'app'`, `evento = 'assinar'`).
-7. Devolve só a URL do checkout. O app abre a URL (no celular, com `openExternal`, que já existe em `mobile/platform.ts`).
-8. A volta pelo `successUrl` **não libera nada**: o app mostra "Pagamento em processamento" e relê a assinatura. Quem libera é o webhook (W4 orienta usar webhook, não o callback).
+3. Recusa se já existe assinatura `ativa` ou `atrasada` com `asaas_subscription_id` (evita duas assinaturas). Limite de 5 tentativas por hora por pessoa [HIPÓTESE] para evitar abuso.
+4. **Primeira cobrança = hoje** (D-023: "cai na hora"), em qualquer estado, inclusive `teste` e `carencia`. Única exceção: `cancelada_com_acesso` ainda dentro do período pago → primeira cobrança em `acesso_ate` (a pessoa já pagou até lá).
+5. Antes do botão de pagar, o app mostra (e o servidor só aceita com `aceitou`): "A cobrança é feita agora. Se você está no período sem cobrança, ele termina ao assinar." (D-023 pede que o checkout diga isso.)
+6. Chama `POST /v3/checkouts` (W4) com `billingTypes: ["CREDIT_CARD"]`, `chargeTypes: ["RECURRENT"]`, `items: [{name: "Valorum mensal"|"Valorum anual", quantity: 1, value: 19.90|99.90}]`, `subscription: {cycle, nextDueDate}`, `minutesToExpire: 60`, `callback: {successUrl, cancelUrl, expiredUrl}` apontando para `https://www.valorumdash.com.br/login#assinatura`. Mandar `externalReference = user_id` se o Checkout aceitar [conferir na fonte]; se não aceitar, a ligação é pelo `asaas_checkout_id` gravado no passo 7 e confirmada no `CHECKOUT_PAID` (caso de teste 7).
+7. Grava em `valorum_subscriptions`: `asaas_checkout_id`, `meio_pagamento = cartao`, `termos_versao_aceita`, `termos_aceitos_em = now()`; e no log (`origem = 'app'`, `evento = 'assinar'`).
+8. Devolve só a URL do checkout. O app abre a URL (no celular, com `openExternal`, que já existe em `mobile/platform.ts`).
+9. A volta pelo `successUrl` **não libera nada**: o app mostra "Pagamento em processamento" e relê a assinatura. Quem libera é o webhook (W4 orienta usar webhook, não o callback). O período grátis só termina quando o pagamento é confirmado; se o cartão for recusado, a pessoa continua no teste ou na carência.
 
-Pontos a confirmar no sandbox [conferir na fonte]: (a) se um checkout recorrente com `nextDueDate` futura cobra algo na hora ou só valida o cartão; (b) se o cliente criado pelo Checkout traz o e-mail que a pessoa digitou (pode ser diferente do login: a ligação não pode depender do e-mail); (c) o conteúdo do `CHECKOUT_PAID`.
+Pontos a confirmar no sandbox [conferir na fonte]: (a) se o checkout recorrente com `nextDueDate` = hoje cobra na hora; (b) se o cliente criado pelo Checkout traz o e-mail que a pessoa digitou (pode ser diferente do login: a ligação não pode depender do e-mail); (c) o conteúdo do `CHECKOUT_PAID`.
 
-**Pix e boleto:** os exemplos de checkout recorrente da W4 usam só cartão. Versão 1: **só cartão**. Anual por Pix (as contas da OF mostram que no anual o Pix pesa pouco) fica para uma segunda etapa, por cobrança avulsa com página hospedada da Asaas e renovação manual a cada ano. [DECISÃO HUMANA]
+### 5.3 Ação `assinar` com Pix comum ou boleto
+Os exemplos de checkout recorrente da W4 usam só cartão, por isso Pix e boleto vão pela API de assinaturas (PC "O que a integração exige"; W7), também com página de pagamento hospedada pela Asaas.
+1. Passos 1 a 5 da seção 5.2.
+2. Cliente na Asaas: `POST /v3/customers` com nome, e-mail e `externalReference = user_id`. Se a Asaas exigir CPF para emitir Pix ou boleto [conferir na fonte], o app pede o CPF na própria tela "Minha assinatura", manda ao servidor por HTTPS, e o servidor repassa à Asaas **sem gravar** na Supabase (fica só `asaas_customer_id`). A Política de Privacidade precisa citar isso.
+3. Assinatura: `POST /v3/subscriptions` com `customer`, `billingType: PIX` ou `BOLETO`, `value`, `cycle`, `nextDueDate = hoje`, `externalReference = user_id` [conferir na fonte os nomes dos campos].
+4. Busca a primeira cobrança da assinatura [conferir na fonte o endpoint] e devolve ao app o link da página de pagamento da Asaas (`invoiceUrl` [conferir na fonte]). O app abre o link. Nada de QR Code ou boleto montado por nós.
+5. Grava `asaas_customer_id`, `asaas_subscription_id`, `meio_pagamento`, aceite dos Termos e log.
+6. O acesso só muda com `PAYMENT_RECEIVED` (o Pix costuma cair logo; o boleto demora a compensar, prazo N/D). Até lá a pessoa fica no estado em que estava.
+7. Se a primeira cobrança não for paga até o vencimento, a rotina remove a assinatura pendente (seção 4.5, `PAYMENT_OVERDUE` da primeira cobrança) e a pessoa pode tentar de novo.
 
-### 5.3 Ação `cancelar`
+**Renovação por meio de pagamento (D-023: automática nos dois planos, com aviso antes de cada cobrança):**
+| Meio | Como renova | Aviso antes da cobrança | Se não pagar |
+|---|---|---|---|
+| Cartão | A Asaas cobra sozinha no vencimento (W7) | E-mail e faixa no app `aviso_dias_mensal` ou `aviso_dias_anual` dias antes, com data, valor e como cancelar | `atrasada` → depois da tolerância, `basico` |
+| Pix comum | A Asaas gera uma nova cobrança antes do vencimento (padrão 40 dias; pode ser 14 ou 7, W7). Configurar **7 dias** no mensal [HIPÓTESE; conferir na fonte o campo], senão a cobrança de um mês nasceria antes de a anterior vencer | No `PAYMENT_CREATED`: e-mail com valor, vencimento e link de pagamento; lembrete no dia do vencimento [HIPÓTESE] | `atrasada` no `PAYMENT_OVERDUE` → depois da tolerância, `basico` |
+| Boleto | Igual ao Pix | Igual ao Pix | Igual ao Pix; a tolerância precisa cobrir o prazo de compensação do boleto (N/D) |
+
+Pix Automático: fora da v1 (tarifa da Asaas N/D na PC). Trocar de meio de pagamento: na v1, cancelar e assinar de novo pelo outro meio; a primeira cobrança da nova assinatura fica para o fim do período já pago (exceção do passo 4 da 5.2).
+
+Custos por meio (OF, Asaas, 22/12/2026): cartão 2,99% + R$ 0,49; Pix R$ 2,15 por cobrança (10,8% do mensal); boleto: N/D na OF [conferir na fonte].
+
+### 5.4 Ação `cancelar`
 1. Confere o JWT. Só cancela a assinatura da própria pessoa.
 2. Chama o cancelamento da assinatura na Asaas (PC/A8: `DELETE /v3/subscriptions/{id}` ou status `INACTIVE` [conferir na fonte qual usar e se remove as cobranças pendentes]).
-3. Como a Asaas cria a cobrança **40 dias antes** do vencimento (W7), pode já existir uma cobrança pendente da próxima renovação. Depois de cancelar, listar as cobranças pendentes da assinatura e removê-las [conferir na fonte o endpoint]. Sem isso, a pessoa cancelaria e ainda seria cobrada.
-4. Grava `status = cancelada_com_acesso`, `cancelado_em = now()`, `acesso_ate` sem mudança (D-021). Se a pessoa estava em `teste`/`carencia` com primeira cobrança marcada, volta a `teste`/`carencia` sem plano: nada foi cobrado.
+3. Como a Asaas cria a cobrança antes do vencimento (40 dias no padrão, W7), pode já existir uma cobrança pendente da próxima renovação, inclusive um Pix ou boleto já enviado. Depois de cancelar, listar as cobranças pendentes da assinatura e removê-las [conferir na fonte o endpoint]. Sem isso, a pessoa cancelaria e ainda seria cobrada.
+4. Grava `status = cancelada_com_acesso`, `cancelado_em = now()`, `acesso_ate` sem mudança (D-021). Se a primeira cobrança ainda não tinha sido paga (Pix ou boleto pendente), a pessoa volta ao estado anterior (teste, carência ou básico): nada foi cobrado.
 5. Log (`origem = 'app'`) e e-mail de confirmação imediata (Decreto 7.962 art. 5º; Termos Y.1).
 6. Idempotente: cancelar duas vezes devolve o mesmo resultado sem erro.
 Sem perguntas obrigatórias e sem exigir pagar cobrança atrasada antes (OF §5.4).
 
-### 5.4 Ação `desistir` (arrependimento em 7 dias)
+### 5.5 Ação `desistir` (arrependimento em 7 dias)
 Ver seção 7.
 
-### 5.5 E-mails
-A Supabase só envia e-mails de login. Os avisos da assinatura (confirmação, recibo, falha de pagamento, aviso de renovação do anual, confirmação de cancelamento e de desistência) precisam de um serviço de e-mail transacional: **N/D**, ainda não escolhido; criar conta e ligar exigem aprovação. A própria Asaas pode mandar notificações ao cliente [conferir na fonte quais e se dá para escolher]; se usadas, o texto delas também precisa de revisão (Termos X.5 promete o aviso). Até existir o serviço, os trechos [DEPENDE DE IMPLEMENTAÇÃO] dos Termos não podem ser publicados.
+### 5.6 E-mails
+A Supabase só envia e-mails de login. Os avisos da assinatura (confirmação, recibo, **aviso antes de cada cobrança** no mensal e no anual, cobrança de Pix ou boleto com link, falha de pagamento, entrada no modo básico, confirmação de cancelamento e de desistência) precisam de um serviço de e-mail transacional: **N/D**, ainda não escolhido; criar conta e ligar exigem aprovação. A própria Asaas pode mandar notificações ao cliente, inclusive o link do Pix e do boleto [conferir na fonte quais e se dá para escolher]; se usadas, o texto delas também precisa de revisão (Termos X.5 promete o aviso). Até existir o serviço, os trechos [DEPENDE DE IMPLEMENTAÇÃO] dos Termos não podem ser publicados.
 
 ---
 
 ## 6. Teste de 7 dias e carência de 3 meses
 
 ### 6.1 Teste de 7 dias (cadastros depois do dia D)
-- Quando a pessoa ativa a conta (hoje: RPC `valorum_activate`, que escolhe o nome de usuário), o servidor cria a linha: `status = teste`, `origem = 'teste'`, `teste_inicio = now()`, `teste_fim = now() + 7 days`, `acesso_ate = teste_fim`. Sem cartão e sem checkout.
+- Quando a pessoa ativa a conta (hoje: RPC `valorum_activate`, que escolhe o nome de usuário), o servidor cria a linha: `status = teste`, `origem = 'teste'`, `teste_inicio = now()`, `teste_fim = now() + 7 days`, `acesso_ate = teste_fim`. Sem cartão e sem checkout. Se já existe linha (por exemplo, quem aguardava aprovação e entrou na carência), não mexe nela (`on conflict do nothing`).
 - Se a cobrança ainda não foi ligada (`cobranca_ligada_em` nulo), não cria nada: a pessoa entra no grupo da carência no dia D.
 - Uma linha por `user_id` (chave primária): a mesma conta não ganha um segundo teste. Um e-mail novo ganha outro teste; aceitar esse risco no começo [HIPÓTESE: baixo impacto].
-- Fim do teste sem plano → `encerrada` (`fim_teste`): entra, lê e exporta; para editar, assina. Sem cobrança automática (OF §5.1).
-- Aviso no app nos 2 últimos dias do teste [HIPÓTESE] e e-mail 1 dia antes (depende do serviço de e-mail).
+- Assinar durante o teste: cobrança na hora e o resto do teste deixa de valer, pela mesma regra da D-023 para os 3 meses [DECISÃO HUMANA: confirmar que vale também para o teste].
+- Fim do teste sem plano → `basico` (`fim_teste`): entradas e saídas, ver e exportar, sem prazo. Sem cobrança automática (OF §5.1).
+- Aviso no app nos 2 últimos dias do teste [HIPÓTESE] e e-mail 1 dia antes, dizendo o que continua no básico e o que fica bloqueado.
 - **[DECISÃO HUMANA]:** hoje o cadastro passa por convite ou aprovação do administrador (`valorum_access_requests`). Com o teste, decidir se o cadastro fica aberto a qualquer pessoa ou continua aprovado à mão. Mudar isso altera `valorum_activate` em produção.
 
 ### 6.2 Carência de 3 meses (cadastros existentes no dia D)
-Pela D-022, valem **todos os cadastros que existirem quando a cobrança for ligada**, contando a partir desse dia. "Cadastro" aqui = linha em `valorum_profiles`. Quantos são hoje: N/D.
+Pela D-022 e pela D-023, valem **todos os cadastros que existirem quando a cobrança for ligada, inclusive os que aguardam aprovação de acesso**, contando a partir desse dia. Para não deixar ninguém de fora, "cadastro" aqui = **toda conta em `auth.users` criada antes do dia D**. Isso inclui: quem tem perfil em `valorum_profiles` (ativo ou bloqueado), quem pediu acesso em `valorum_access_requests` e aguarda (ou foi aprovado e ainda não escolheu o nome de usuário) e quem se cadastrou e ainda não pediu acesso. Quantos são hoje: N/D.
 
 Comando único, numa transação, rodado no dia D, depois de aprovado:
 ```sql
@@ -422,31 +440,37 @@ begin;
 with d as (select timestamptz :'dia_d' as inicio)
 insert into public.valorum_subscriptions
   (user_id, status, origem, isento, carencia_inicio, carencia_fim, acesso_ate)
-select p.user_id, 'carencia', 'convidado', (p.role = 'admin'),
+select u.id, 'carencia', 'convidado', coalesce(p.role = 'admin', false),
        d.inicio, d.inicio + interval '3 months', d.inicio + interval '3 months'
-from public.valorum_profiles p cross join d
+from auth.users u
+cross join d
+left join public.valorum_profiles p on p.user_id = u.id
+where u.created_at < d.inicio
 on conflict (user_id) do nothing;
 
 update public.valorum_billing_config set cobranca_ligada_em = timestamptz :'dia_d' where id = 1;
 
 insert into public.valorum_billing_log (origem, evento, situacao, detalhe)
 select 'admin', 'ligar_cobranca', 'processado',
-       jsonb_build_object('dia_d', :'dia_d', 'cadastros_em_carencia',
-         (select count(*) from public.valorum_subscriptions where origem = 'convidado'));
+       jsonb_build_object('dia_d', :'dia_d',
+         'cadastros_em_carencia', (select count(*) from public.valorum_subscriptions where origem = 'convidado'),
+         'com_perfil', (select count(*) from public.valorum_profiles),
+         'aguardando_aprovacao', (select count(*) from public.valorum_access_requests where status = 'pending'));
 commit;
 ```
-- A ordem importa: as linhas entram **antes** de ligar a chave. Se a chave fosse ligada primeiro, quem não tivesse linha perderia a edição por alguns instantes.
-- Conferência depois: `select count(*) from valorum_profiles` deve ser igual ao número de linhas `origem = 'convidado'`. Diferença → reverter (`update ... set cobranca_ligada_em = null`), o que devolve a edição a todos na hora.
-- **[DECISÃO HUMANA]:** (a) contas com `enabled = false` (bloqueadas pelo administrador) entram na carência? O SQL acima inclui; (b) conta de administrador fica isenta (`isento = true`, como no SQL) ou também em carência; (c) convites enviados e ainda não aceitos no dia D **não** são cadastros (não há linha em `valorum_profiles`): quem aceitar depois ganha só os 7 dias. Confirmar se é isso mesmo.
-- A lista de e-mails do aviso (T-0044) sai da mesma consulta, só no dia D e só depois da aprovação do envio. A D-021 pede e-mail explicando o período sem cobrança, o preço, a data de início da cobrança e como cancelar.
-- Quem está em carência pode assinar a qualquer momento; a primeira cobrança fica para `carencia_fim` (5.2, passo 4). Quem não assinar até lá → `encerrada` (`fim_carencia`), com leitura e exportação.
+- A ordem importa: as linhas entram **antes** de ligar a chave. Se a chave fosse ligada primeiro, quem não tivesse linha cairia no básico por alguns instantes.
+- Conferência depois: `select count(*) from auth.users where created_at < D` deve ser igual ao número de linhas `origem = 'convidado'`. Diferença → reverter (`update ... set cobranca_ligada_em = null`), o que devolve o acesso completo a todos na hora.
+- Quem aguarda aprovação ganha a linha, mas **continua sem entrar no app** até o administrador aprovar (o login exige perfil, `AccessGate.tsx`). Os 3 meses correm desde o dia D mesmo assim. **[DECISÃO HUMANA]:** aprovar todos os pedidos pendentes no dia D, para que usem os 3 meses, ou deixar como está.
+- **[DECISÃO HUMANA]:** (a) conta de administrador fica isenta (`isento = true`, como no SQL) ou também em carência; (b) contas com e-mail nunca confirmado recebem o e-mail da T-0044?; (c) convites enviados e ainda não aceitos no dia D: se o convite já criou a conta em `auth.users` [conferir no painel], a pessoa entra na carência; se não criou, ganha só os 7 dias ao aceitar.
+- A lista de e-mails do aviso (T-0044) sai da mesma consulta, só no dia D e só depois da aprovação do envio. A D-021 e a D-023 pedem que o e-mail explique o período sem cobrança, o preço, que a cobrança cai na hora se a pessoa assinar antes do fim e que o resto do período deixa de valer, a data em que os 3 meses terminam, o que continua no básico e como cancelar.
+- Assinar durante a carência: cobrança na hora, `carencia_fim = now()`, `carencia_encerrada_por_assinatura = true` (seção 4.5). Quem não assinar até `carencia_fim` → `basico` (`fim_carencia`).
 
 ---
 
 ## 7. Cancelamento do anual, desistência em 7 dias e reembolso
 
 ### 7.1 Cancelamento (mensal ou anual)
-- Seção 5.3. O acesso continua até `acesso_ate`, sem devolução proporcional (D-021, opção a). **[PARA ADVOGADO]:** a revisão apontou a devolução proporcional (opção b) como de menor risco (CDC art. 51 IV). Se o advogado mudar a regra, basta uma nova ação `cancelar_com_devolucao` que estorna parte da última cobrança (`POST /v3/payments/{id}/refund` com `value`, W6); a tabela já guarda o que é preciso.
+- Seção 5.4. O acesso completo continua até `acesso_ate`, sem devolução proporcional (D-021, opção a); depois, modo básico. **[PARA ADVOGADO]:** a revisão apontou a devolução proporcional (opção b) como de menor risco (CDC art. 51 IV). Se o advogado mudar a regra, basta uma nova ação `cancelar_com_devolucao` que estorna parte da última cobrança (`POST /v3/payments/{id}/refund` com `value`, W6); a tabela já guarda o que é preciso.
 
 ### 7.2 Desistência em 7 dias (CDC art. 49)
 Termo inicial [PARA ADVOGADO]; o desenho usa a posição conservadora da OF: **7 dias (168 horas) desde `primeiro_pagamento_em`**. Se o advogado disser que cada renovação reabre o prazo, ligar `arrependimento_reabre_na_renovacao` e o servidor passa a usar a última cobrança paga.
@@ -454,14 +478,17 @@ Termo inicial [PARA ADVOGADO]; o desenho usa a posição conservadora da OF: **7
 Ação `desistir`:
 1. Confere o JWT e o prazo **no servidor** (não confiar no relógio do aparelho). Fora do prazo → mensagem explicando e oferecendo o cancelamento comum.
 2. Busca `pagamento_base_arrependimento` e chama `POST /v3/payments/{id}/refund` **sem `value`** (estorno total, W6), com `description: "Direito de arrependimento (CDC art. 49)"`.
-3. Cancela a assinatura e remove cobranças pendentes (como 5.3).
-4. Grava `status = encerrada`, `encerrado_motivo = arrependimento`, `acesso_ate = now()`; log; e-mail de confirmação do pedido (Termos Z.3).
+3. Cancela a assinatura e remove cobranças pendentes (como 5.4).
+4. Grava `status = basico`, `encerrado_motivo = arrependimento`, `acesso_ate = now()`; log; e-mail de confirmação do pedido (Termos Z.3).
 5. O `PAYMENT_REFUNDED` do webhook fecha o ciclo (`estornado_em`).
-6. Falhas:
+6. Quem assinou durante os 3 meses e desistiu: o período grátis já tinha terminado ao assinar (D-023), então vai para o básico, não volta à carência. **[DECISÃO HUMANA] e [PARA ADVOGADO]:** devolver o resto dos 3 meses a quem desiste pode ser mais seguro diante do CDC art. 49 (a desistência deveria deixar a pessoa como estava). A tabela guarda `carencia_inicio` para isso, se for decidido.
+7. Falhas e meios:
    - Cartão: a W6 só permite estorno de cobrança confirmada ou recebida; o crédito pode levar até 10 dias úteis para aparecer na fatura. Avisar isso na tela e no e-mail.
-   - Resposta 400 (no Pix a W6 cita falta de saldo, porque as taxas não voltam): **não** encerrar em silêncio. Gravar `alerta` "reembolso pendente", mostrar à pessoa que o pedido foi registrado e avisar o humano para resolver em até [__] dias úteis (Termos Z.2, prazo N/D).
+   - Pix: estorno pela mesma chamada; pode falhar com 400 por falta de saldo, porque as taxas não voltam (W6).
+   - Boleto: as regras de estorno não estão na W6 (há página própria "Estornar boleto" [conferir na fonte]); se pedir dados bancários, o caso vira `alerta` e o humano resolve.
+   - Qualquer falha: **não** encerrar em silêncio. Gravar `alerta` "reembolso pendente", mostrar à pessoa que o pedido foi registrado e avisar o humano para resolver em até [__] dias úteis (Termos Z.2, prazo N/D).
    - Timeout na chamada: não repetir às cegas. Antes de tentar de novo, consultar a cobrança e ver se já existe estorno (`refunds`), para não estornar duas vezes.
-7. Botão "Desistir e receber o valor de volta" aparece em "Minha assinatura" só dentro do prazo. Também pode ser pedido pelo canal de atendimento; nesse caso o administrador usa a mesma função (RPC de admin), para tudo ficar no log.
+8. Botão "Desistir e receber o valor de volta" aparece em "Minha assinatura" só dentro do prazo. Também pode ser pedido pelo canal de atendimento; nesse caso o administrador usa a mesma função (RPC de admin), para tudo ficar no log.
 
 ---
 
@@ -471,80 +498,90 @@ Ação `desistir`:
 Lê `valorum_subscriptions` e `valorum_billing_payments` da própria pessoa (RLS da seção 3.3). Mostra:
 | Situação | O que aparece |
 |---|---|
-| `teste` / `carencia` sem plano | "Período sem cobrança até DD/MM/AAAA." Botões "Assinar mensal R$ 19,90" e "Assinar anual R$ 99,90", com o resumo (preço, periodicidade, renova sozinho, como cancelar, 7 dias de arrependimento) e a caixa de aceite desmarcada logo acima (RT L14). |
-| `teste` / `carencia` com plano | "Plano anual escolhido. Primeira cobrança: R$ 99,90 em DD/MM/AAAA." Botão "Cancelar assinatura". |
-| `ativa` | Plano, valor, próxima cobrança (`proxima_cobranca`), acesso até, histórico de pagamentos (Termos X.3). Botões "Cancelar assinatura" e, se dentro dos 7 dias, "Desistir e receber o valor de volta". |
-| `atrasada` | "Não conseguimos cobrar em DD/MM. Você pode editar até DD/MM." Link para pagar a cobrança na página da Asaas (`invoiceUrl` da cobrança [conferir na fonte]). Botão de cancelar continua visível. |
-| `cancelada_com_acesso` | "Assinatura cancelada. Você usa normalmente até DD/MM/AAAA. Nenhuma nova cobrança será feita." Botão "Assinar de novo". |
-| `encerrada` | "Seu acesso está em modo de leitura. Seus dados continuam aqui: você pode ver e exportar." Botões de assinar e "Exportar backup protegido". |
+| `teste` / `carencia` | "Período sem cobrança até DD/MM/AAAA." Escolha do plano (mensal R$ 19,90 ou anual R$ 99,90) e do meio (cartão, Pix ou boleto), com o resumo (preço, periodicidade, renova sozinho, aviso antes de cada cobrança, como cancelar, 7 dias de arrependimento), a frase "A cobrança é feita agora e o período sem cobrança termina ao assinar" e a caixa de aceite desmarcada logo acima do botão (RT L14). |
+| Pix ou boleto aguardando pagamento | "Cobrança de R$ X gerada. Pague até DD/MM pelo link." Botões "Abrir pagamento" e "Cancelar". |
+| `ativa` | Plano, meio, valor, próxima cobrança (`proxima_cobranca`), acesso até, histórico de pagamentos (Termos X.3). Botões "Cancelar assinatura" e, se dentro dos 7 dias, "Desistir e receber o valor de volta". |
+| `atrasada` | "Não recebemos o pagamento de DD/MM. Você tem acesso completo até DD/MM; depois, fica no modo básico." Link para pagar na página da Asaas (`invoiceUrl` [conferir na fonte]). Botão de cancelar continua visível. |
+| `cancelada_com_acesso` | "Assinatura cancelada. Você usa tudo até DD/MM/AAAA; depois, fica no modo básico. Nenhuma nova cobrança será feita." Botão "Assinar de novo". |
+| `basico` | "Você está no modo básico: pode lançar entradas e saídas, ver e exportar tudo o que já registrou. As outras funções voltam quando você assinar." Lista curta do que está bloqueado (seção 3.4), botões de assinar e "Exportar backup protegido". |
+| `encerrada` | "Seu acesso está em modo de leitura. Seus dados continuam aqui: você pode ver e exportar." Contato do atendimento e "Exportar backup protegido". |
 
-- **Botão de cancelar:** um clique + uma confirmação ("Cancelar a assinatura? Você continua usando até DD/MM."), sem perguntas obrigatórias. Chama `valorum-billing` `cancelar`. Funciona dentro do app; não manda a pessoa para outro site.
-- **Aviso de renovação:** no anual, faixa no topo do app quando faltam 30 dias ou menos [HIPÓTESE], e e-mail pelo menos 7 dias antes (`aviso_renovacao_dias`; Termos X.5), com data, valor e link para cancelar. A rotina diária marca `aviso_renovacao_para` para não repetir. No mensal, recibo por e-mail a cada cobrança (OF §5.3).
+- **Botão de cancelar:** um clique + uma confirmação ("Cancelar a assinatura? Você continua usando tudo até DD/MM."), sem perguntas obrigatórias. Chama `valorum-billing` `cancelar`. Funciona dentro do app; não manda a pessoa para outro site.
+- **Aviso antes de cada cobrança (D-023):** no cartão, e-mail `aviso_dias_mensal` ou `aviso_dias_anual` dias antes (anual: pelo menos 7, Termos X.5), com data, valor e link para cancelar; no Pix e no boleto, o e-mail sai quando a cobrança é gerada, com o link. Faixa no topo do app nos mesmos dias. A rotina diária marca `aviso_cobranca_para` para não repetir. Recibo por e-mail a cada pagamento (OF §5.3).
 - **Troca de cartão:** a Asaas troca o cartão por API (`PUT /v3/subscriptions/{id}/creditCard`, PC/A8), mas essa chamada recebe os dados do cartão, que passariam pelo nosso servidor e aumentariam o escopo PCI. **Fora da v1.** Alternativas: pagar a cobrança atrasada na página hospedada da Asaas com outro cartão [conferir na fonte se a página permite] ou cancelar e assinar de novo. Os Termos não podem prometer troca de cartão no app até isso existir.
-- O app nunca decide sozinho que a pessoa pagou: depois do checkout, mostra "em processamento" e relê a tabela a cada 5 s por até 2 min [HIPÓTESE].
+- O app nunca decide sozinho que a pessoa pagou: depois do pagamento, mostra "em processamento" e relê a tabela a cada 5 s por até 2 min [HIPÓTESE].
 
-### 8.2 Sem pagamento: entrar, consultar e exportar, com a criptografia de ponta a ponta
+### 8.2 Sem pagamento: modo básico, ver e exportar, com a criptografia de ponta a ponta
 Como o app funciona hoje [DADO OBSERVADO no código]: os documentos vão cifrados para `valorum_documents` (`sync.ts`, `sealPayload`); a chave de dados (DEK) fica em `user_metadata.valorum_keyring`, cifrada pela senha e pelo código de recuperação (`keyringFlow.ts`); o servidor nunca vê a DEK aberta. O login exige `valorum_profiles.enabled` (`AccessGate.tsx`).
 
 Regras para conviver com a cobrança:
-1. **O pagamento nunca mexe na chave.** Sem pagamento, o keyring em `user_metadata` continua legível e gravável pela pessoa (troca de senha e novo código de recuperação precisam disso). Nada na cobrança apaga, troca ou bloqueia o keyring.
-2. **Leitura continua:** a RLS de SELECT de `valorum_documents` não muda. O app baixa os documentos cifrados e decifra no aparelho, como hoje. O servidor não precisa saber o conteúdo para bloquear a edição: ele só recusa gravações.
-3. **Bloqueio só de gravação, no servidor:** a RLS de INSERT/UPDATE (3.3) é a trava real. O app também esconde os botões de editar (modo leitura), mas isso é conforto, não segurança.
-4. **Exportar:** o "Exportar backup protegido" (`BackupTransfer.tsx`) gera o arquivo no aparelho, a partir da cópia local decifrada, com uma senha de 12 a 128 caracteres. Não grava nada na nuvem, então funciona sem pagamento. Exigência para a implementação: no modo leitura, o botão de exportar fica visível e habilitado; se a cópia local estiver incompleta, baixar antes da nuvem (só leitura) e depois exportar.
-5. **Sincronização no modo leitura:** hoje uma gravação recusada vira erro de sincronização. A implementação precisa tratar a recusa por falta de assinatura (resposta 401/403 da RLS [conferir no sandbox o código exato]) como estado conhecido: parar de reenviar, manter as alterações locais, mostrar "Assinatura inativa: alterações feitas offline ficam só neste aparelho até você assinar" e **não** abrir a tela de reconciliação (T-0018) nem apagar nada local.
-6. **Edição offline:** o cofre local fica no aparelho; não há como impedir de verdade alguém de mexer na própria cópia offline. O que importa é que nada chega à nuvem sem assinatura. Aceitável. O app deve deixar o modo leitura também offline, usando a última assinatura lida (guardada no cofre local).
-7. **Metadados não cifrados:** plano, datas e status ficam em texto claro no servidor (precisam ficar, para a RLS funcionar). A Política de Privacidade precisa citar isso e a Asaas como operadora de pagamento (RT §6).
-8. **Guarda dos dados depois de encerrada:** Termos W.3 fala em [90] dias e aviso de [15] dias antes de apagar. Valores N/D, [DECISÃO HUMANA] e [PARA ADVOGADO]. Esta especificação **não** apaga nada automaticamente; apagar exige uma rotina própria, aprovada à parte.
+1. **O pagamento nunca mexe na chave.** No básico e na leitura, o keyring em `user_metadata` continua legível e gravável pela pessoa (troca de senha e novo código de recuperação precisam disso). Nada na cobrança apaga, troca ou bloqueia o keyring.
+2. **Ver continua sem prazo:** a RLS de SELECT de `valorum_documents` não muda. O app baixa os documentos cifrados e decifra no aparelho, como hoje. O servidor não precisa saber o conteúdo para limitar a gravação.
+3. **Bloqueio no servidor:** a RLS de INSERT/UPDATE/DELETE por nível e por `kind` (3.3) e a checagem na função `valorum-b3` são as travas reais. A tela esconde o que está bloqueado, mas isso é conforto. O limite do documento do mês está na seção 3.4.
+4. **Exportar sem prazo:** o "Exportar backup protegido" (`BackupTransfer.tsx`) gera o arquivo no aparelho, a partir da cópia local decifrada, com uma senha de 12 a 128 caracteres. Não grava nada na nuvem, então funciona em qualquer nível. Exigência para a implementação: no básico e na leitura, o botão de exportar fica visível e habilitado; se a cópia local estiver incompleta, baixar antes da nuvem (só leitura) e depois exportar.
+5. **Sincronização recusada:** hoje uma gravação recusada vira erro de sincronização. A implementação precisa tratar a recusa por nível (resposta 401/403 da RLS [conferir no sandbox o código exato]) como estado conhecido: não gravar localmente o que o nível não permite (a tela já bloqueia), parar de reenviar o que foi recusado, mostrar "Esta função faz parte da assinatura" e **não** abrir a tela de reconciliação (T-0018) nem apagar nada local.
+6. **Offline:** o cofre local fica no aparelho; não há como impedir de verdade alguém de mexer na própria cópia offline. O app aplica o último nível lido (guardado no cofre local) também offline, e o servidor recusa o que não for permitido quando a sincronização voltar.
+7. **Metadados não cifrados:** plano, meio, datas e status ficam em texto claro no servidor (precisam ficar, para a RLS funcionar). A Política de Privacidade precisa citar isso e a Asaas como operadora de pagamento (RT §6).
+8. **A conta não é apagada** no básico (D-023). Apagar dados só a pedido da pessoa, por um fluxo próprio, aprovado à parte. A regra antiga dos Termos W.3 (encerrar após [90] dias) precisa ser trocada pela regra do básico sem prazo [PARA ADVOGADO na redação].
 
 ### 8.3 Rotina diária `valorum-billing-rotina`
 Agendada uma vez por dia (pg_cron ou agendamento de Edge Function na Supabase [conferir na fonte se o plano Free permite]). Ações, todas idempotentes:
-1. Atualiza rótulos: `teste`/`carencia` vencidos sem plano → `encerrada`; `cancelada_com_acesso` vencida → `encerrada`; `atrasada` além da tolerância → `encerrada` (`falta_pagamento`) e cancela a assinatura na Asaas.
-2. Envia avisos: fim do teste, fim da carência (com preço e data), renovação do anual.
-3. Reprocessa eventos com `erro` (até 10 tentativas; depois vira `alerta`).
-4. Conferência: para cada assinatura `ativa`/`atrasada`, compara com a Asaas (`GET` da assinatura) e grava `alerta` se divergir. Cobre webhook perdido.
-5. Gera um resumo para o administrador: quantos em cada estado, alertas abertos, reembolsos pendentes.
+1. Atualiza rótulos: `teste`/`carencia` vencidos sem plano → `basico`; `cancelada_com_acesso` vencida → `basico`; `atrasada` além da tolerância → `basico` (`falta_pagamento`) e cancela a assinatura na Asaas (remove cobranças pendentes). Grava `basico_desde`.
+2. Remove assinaturas cuja primeira cobrança (Pix ou boleto) venceu sem pagamento.
+3. Envia avisos: fim do teste, fim da carência (com preço, data e o que continua no básico), **aviso antes de cada cobrança no cartão**, lembrete de Pix ou boleto no vencimento, entrada no modo básico.
+4. Reprocessa eventos com `erro` (até 10 tentativas; depois vira `alerta`).
+5. Conferência: para cada assinatura `ativa`/`atrasada`, compara com a Asaas (`GET` da assinatura) e grava `alerta` se divergir. Cobre webhook perdido.
+6. Gera um resumo para o administrador: quantos em cada estado, alertas abertos, reembolsos pendentes.
 
 ---
 
 ## 9. Plano de teste no sandbox da Asaas
-Ambiente: sandbox da Asaas (`https://api-sandbox.asaas.com/v3`, chave `$aact_hmlg_`, W5) + **projeto Supabase de testes** separado (o pedido R3 da criptografia já sugeria staging; o Free permite 2 projetos ativos, SB1). Nunca testar com a Supabase de produção. Cartões de teste e como simular pagamento e atraso no sandbox: [conferir na fonte] (https://docs.asaas.com/docs/sandbox).
+Ambiente: sandbox da Asaas (`https://api-sandbox.asaas.com/v3`, chave `$aact_hmlg_`, W5) + **projeto Supabase de testes** separado (o pedido R3 da criptografia já sugeria staging; o Free permite 2 projetos ativos, SB1). Nunca testar com a Supabase de produção. Cartões de teste e como simular pagamento de Pix e boleto e atraso no sandbox: [conferir na fonte] (https://docs.asaas.com/docs/sandbox).
 
 | # | Caso | Como provocar | Resultado esperado |
 |---|---|---|---|
 | 1 | Webhook sem token | POST sem `asaas-access-token` | 401; nada gravado no log de eventos |
 | 2 | Webhook com token errado | Header com outro valor | 401 |
 | 3 | Mesmo evento duas vezes | Reenviar o mesmo `id` (botão de reenvio nos logs da Asaas ou repetir o POST) | 2ª resposta 200 "duplicado"; `acesso_ate` não muda; 1 linha no log |
-| 4 | Assinar mensal durante o teste | Conta nova em `teste`, checkout com cartão aprovado | `CHECKOUT_PAID` e `SUBSCRIPTION_CREATED` ligam à conta certa; primeira cobrança = fim do teste; nada cobrado antes; confirmar o que o checkout faz na hora (5.2 a) |
-| 5 | Primeira cobrança aprovada | Avançar até o vencimento / confirmar no sandbox | `ativa`; `acesso_ate` = vencimento + 1 mês; `primeiro_pagamento_em` gravado |
-| 6 | CONFIRMED e depois RECEIVED da mesma cobrança | Deixar os dois eventos chegarem | `acesso_ate` prorrogado **uma** vez |
-| 7 | Assinar anual | Checkout anual R$ 99,90 | `plano = anual`, `valor_centavos = 9990`; `acesso_ate` = vencimento + 1 ano; conferir o nome do ciclo anual |
-| 8 | Preço adulterado | Chamar `valorum-billing` com `valor: 1` no corpo | Campo ignorado; checkout sai com R$ 19,90 ou R$ 99,90 |
-| 9 | Cartão recusado | Cartão de teste de recusa | `atrasada`; edição até `acesso_ate + tolerância`; e-mail de falha registrado |
-| 10 | Atraso além da tolerância | Avançar a data | `encerrada` (`falta_pagamento`); login, leitura e exportação funcionam; gravação recusada |
-| 11 | Pagar depois do atraso | Pagar a cobrança atrasada | volta a `ativa`; edição liberada |
-| 12 | Renovação mensal | Avançar 1 mês | nova cobrança aplicada; `acesso_ate` + 1 mês |
-| 13 | Cancelar mensal | Botão "Cancelar" | `cancelada_com_acesso`; `acesso_ate` igual; nenhuma cobrança pendente na Asaas |
-| 14 | Cancelar anual no meio | Anual pago, cancelar no 3º mês | acesso até o fim do ano; sem estorno; cobrança da renovação (criada 40 dias antes, W7) removida |
-| 15 | Cancelar duas vezes | Dois cliques / duas chamadas | mesmo resultado, sem erro, sem log duplicado de efeito |
-| 16 | Desistir em 7 dias (cartão) | Pagar e pedir desistência no dia 3 | estorno total; `encerrada` (`arrependimento`); `PAYMENT_REFUNDED` fecha o ciclo |
-| 17 | Desistir no dia 8 | Pedir com 169 h | recusado no servidor; oferece cancelamento comum |
-| 18 | Desistência com falha de estorno | Simular resposta 400 | `alerta` "reembolso pendente"; pessoa vê pedido registrado; nada some |
-| 19 | Desistência com timeout | Cortar a resposta da Asaas | 2ª tentativa consulta `refunds` antes; não estorna duas vezes |
-| 20 | Estorno feito no painel da Asaas | Estornar à mão | `encerrada` (`estorno_externo`) + `alerta` |
-| 21 | Contestação | Simular chargeback, se o sandbox permitir [conferir na fonte] | edição bloqueada na hora; leitura e exportação ok; `alerta` |
-| 22 | Evento desconhecido | POST com `event: "XYZ"` | 200; `ignorado` |
-| 23 | Evento sem pessoa ligada | Assinatura criada no painel, sem referência | 200; `alerta` |
-| 24 | `externalReference` de outra pessoa | Evento forjado com UUID de outra conta (token válido, ambiente de teste) | não liga a conta errada: a confirmação na Asaas (4.3) e a regra de 4.4 barram |
-| 25 | Erro interno no processamento | Forçar exceção na função SQL | resposta 200; `erro` no log; a rotina reprocessa e conclui |
-| 26 | Carência no dia D | Base de teste com 3 perfis (um admin, um `enabled = false`); rodar o SQL 6.2 | 3 linhas `carencia`; contagem confere; edição sem interrupção; reverter (`null`) devolve tudo |
-| 27 | Assinar durante a carência | Anual no 2º mês da carência | primeira cobrança em `carencia_fim`; nada antes |
-| 28 | Fim da carência sem plano | Avançar a data | `encerrada` (`fim_carencia`); leitura e exportação ok |
-| 29 | Cobrança desligada | `cobranca_ligada_em = null` | todos editam, com ou sem linha na tabela |
-| 30 | Cliente tenta se dar acesso | Com o JWT da pessoa: `update valorum_subscriptions`, `insert valorum_billing_payments`, `updateUser({data:{status:'ativa'}})` | todos recusados ou sem efeito no acesso |
-| 31 | Modo leitura com criptografia | Conta `encerrada` com dados cifrados: entrar em outro aparelho, abrir com senha, exportar backup, trocar senha | tudo funciona; gravação de documento recusada; o app não abre a reconciliação nem perde alterações locais |
-| 32 | Aviso de renovação do anual | Anual com renovação em 7 dias; rodar a rotina 2 vezes | um único aviso; faixa no app |
+| 4 | Evento desconhecido | POST com `event: "XYZ"` | 200; `ignorado` |
+| 5 | Evento sem pessoa ligada | Assinatura criada no painel, sem referência | 200; `alerta` |
+| 6 | Erro interno no processamento | Forçar exceção na função SQL | resposta 200; `erro` no log; a rotina reprocessa e conclui |
+| 7 | Assinar mensal no cartão durante o teste | Conta em `teste` (dia 2), checkout aprovado | cobrança na hora; `CHECKOUT_PAID`/`SUBSCRIPTION_CREATED` ligam à conta certa; `ativa`; `teste_fim = now()`; `acesso_ate` = hoje + 1 mês |
+| 8 | Assinar anual no cartão durante a carência | Conta em `carencia` (mês 2) | cobrança de R$ 99,90 na hora; `carencia_encerrada_por_assinatura = true`; `acesso_ate` = hoje + 1 ano; o checkout mostrou a frase sobre o fim do período grátis |
+| 9 | Cartão recusado no checkout durante a carência | Cartão de teste de recusa | continua `carencia`, com o mesmo `carencia_fim` |
+| 10 | CONFIRMED e depois RECEIVED da mesma cobrança | Deixar os dois eventos chegarem | `acesso_ate` prorrogado **uma** vez |
+| 11 | Preço adulterado | Chamar `valorum-billing` com `valor: 1` no corpo | campo ignorado; cobrança sai com R$ 19,90 ou R$ 99,90 |
+| 12 | Assinar mensal por Pix | Meio `pix`; pagar a cobrança no sandbox | link hospedado devolvido; acesso só muda no `PAYMENT_RECEIVED`; CPF não aparece em nenhuma tabela nem log |
+| 13 | Pix gerado e não pago | Deixar vencer | estado anterior mantido; assinatura pendente removida pela rotina |
+| 14 | Assinar anual por boleto | Meio `boleto`; pagar no sandbox | igual ao 12, com `PAYMENT_RECEIVED` |
+| 15 | Renovação mensal no cartão | Avançar 1 mês | aviso enviado `aviso_dias_mensal` dias antes (uma vez); cobrança automática; `acesso_ate` + 1 mês |
+| 16 | Renovação anual no cartão | Avançar 1 ano | aviso pelo menos 7 dias antes (uma vez); cobrança automática |
+| 17 | Renovação mensal por Pix | Avançar até a nova cobrança | `PAYMENT_CREATED` 7 dias antes [conferir configuração]; e-mail com link; pago → `acesso_ate` + 1 mês |
+| 18 | Renovação por Pix não paga | Deixar vencer | `atrasada`; acesso completo até `acesso_ate + tolerância`; depois `basico` |
+| 19 | Cartão recusado na renovação | Cartão de teste de recusa | `atrasada`; e-mail com link; depois da tolerância, `basico` e assinatura cancelada na Asaas |
+| 20 | Pagar depois do atraso | Pagar a cobrança atrasada | volta a `ativa`; acesso completo |
+| 21 | Cancelar mensal | Botão "Cancelar" | `cancelada_com_acesso`; `acesso_ate` igual; nenhuma cobrança pendente na Asaas |
+| 22 | Cancelar anual no meio | Anual pago, cancelar no 3º mês | acesso completo até o fim do ano; sem estorno; cobrança da renovação removida; depois `basico` |
+| 23 | Cancelar duas vezes | Dois cliques / duas chamadas | mesmo resultado, sem erro |
+| 24 | Desistir em 7 dias (cartão) | Pagar e desistir no dia 3 | estorno total; `basico` (`arrependimento`); `PAYMENT_REFUNDED` fecha o ciclo |
+| 25 | Desistir em 7 dias (Pix) | Pagar por Pix e desistir | estorno pedido; se 400 por saldo, `alerta` "reembolso pendente" e aviso à pessoa |
+| 26 | Desistir no dia 8 | Pedir com 169 h | recusado no servidor; oferece cancelamento comum |
+| 27 | Desistência com timeout | Cortar a resposta da Asaas | a 2ª tentativa consulta `refunds` antes; não estorna duas vezes |
+| 28 | Estorno feito no painel da Asaas | Estornar à mão | `basico` (`estorno_externo`) + `alerta` |
+| 29 | Contestação | Simular chargeback, se o sandbox permitir [conferir na fonte] | `encerrada`, nível `leitura` na hora; ver e exportar ok; `alerta` |
+| 30 | `externalReference` de outra pessoa | Evento forjado com UUID de outra conta (token válido, ambiente de teste) | não liga a conta errada: a confirmação na Asaas (4.3) e a regra de 4.4 barram |
+| 31 | Carência no dia D | Base de teste com: perfil ativo, perfil bloqueado, admin, pedido pendente, pedido aprovado sem nome de usuário, cadastro sem pedido; rodar o SQL 6.2 | 6 linhas (admin isento); contagem confere com `auth.users`; ninguém perde acesso durante o comando; reverter (`null`) devolve tudo |
+| 32 | Pedido pendente aprovado depois do dia D | Aprovar no mês 2 | a ativação não sobrescreve a linha; a pessoa usa o restante dos 3 meses |
+| 33 | Fim da carência sem plano | Avançar a data | `basico` (`fim_carencia`) |
+| 34 | Modo básico: o que grava | Conta `basico`: lançar receita e despesa à vista, editar, apagar | gravação de `months` aceita |
+| 35 | Modo básico: o que o servidor recusa | Com o JWT da conta `basico`: gravar `checklist_state`, `biz_months`, `biz_kpis`; chamar `valorum-b3` | recusado (RLS / 403) |
+| 36 | Modo básico: o que a tela bloqueia | Abrir cartões, parcelas, investimentos, planejador, projeção, saúde, consolidado, importar backup | botões desabilitados com "Disponível na assinatura"; dados antigos visíveis em leitura |
+| 37 | Modo básico com criptografia | Conta `basico` com dados cifrados: entrar em outro aparelho, abrir com senha, exportar backup, trocar senha, gerar novo código | tudo funciona; nenhuma tela de reconciliação; nada local apagado |
+| 38 | Cliente tenta se dar acesso | Com o JWT da pessoa: `update valorum_subscriptions`, `insert valorum_billing_payments`, `updateUser({data:{status:'ativa'}})` | todos recusados ou sem efeito no nível |
+| 39 | Cobrança desligada | `cobranca_ligada_em = null` | todos com acesso completo, com ou sem linha |
+| 40 | Sem linha depois do dia D | Apagar a linha de uma conta de teste | nível `basico`, nunca `leitura` |
 
-Critério de saída: 32 de 32 sem falha, com o relatório no `08_QUALIDADE/`. Depois, revisão do Engenheiro de Segurança antes de qualquer pedido para produção.
+Critério de saída: 40 de 40 sem falha, com o relatório no `08_QUALIDADE/`. Depois, revisão do Engenheiro de Segurança antes de qualquer pedido para produção.
 
 ---
 
@@ -555,17 +592,20 @@ Critério de saída: 32 de 32 sem falha, com o relatório no `08_QUALIDADE/`. De
 |---|---|---|---|
 | S1 | Vazamento da chave da Asaas | Terceiro cria cobranças, estorna, lê clientes | Só nos secrets da Supabase; nunca no app, na Vercel, no git ou no log (W5); restringir IPs na Asaas se possível (W5); trocar a chave em caso de suspeita |
 | S2 | Vazamento do token do webhook | Eventos forjados | Confirmação na Asaas antes de liberar (4.3); token longo e só em secret; tokens diferentes em sandbox e produção |
-| S3 | Pessoa se dar acesso pelo cliente | Uso sem pagar | Sem políticas de escrita nas tabelas de cobrança; status fora de `user_metadata`; RLS de gravação em `valorum_documents` (caso 30) |
+| S3 | Pessoa se dar acesso pelo cliente | Uso sem pagar | Sem políticas de escrita nas tabelas de cobrança; status fora de `user_metadata`; RLS de gravação em `valorum_documents` (caso 38) |
 | S4 | Evento repetido ou fora de ordem | Acesso prorrogado duas vezes ou estado errado | `event_id` único; `valorum_billing_payments.aplicado_em`; trava da linha; consulta à Asaas |
 | S5 | Fila do webhook parada | Pagamentos não liberam acesso | Responder 200 após gravar (W1: 15 falhas podem parar a fila); rotina de conferência diária; alerta |
 | S6 | Liberar a conta errada | Uma pessoa paga, outra recebe | Ligação por ids gravados por nós; `externalReference` só como reserva, com checagem (4.4) |
 | S7 | Dados de cartão passando por nós | Escopo PCI, vazamento | Checkout hospedado; sem troca de cartão por API na v1; log sem `creditCard` |
-| S8 | Bloquear a leitura por engano | Pessoa sem acesso aos próprios dados (Termos W.2) | Nunca usar `enabled`; SELECT não muda; caso 31; chave liga/desliga (`cobranca_ligada_em`) |
+| S8 | Bloquear a leitura ou o básico por engano | Pessoa sem acesso aos próprios dados (Termos W.2, D-023) | Nunca usar `enabled`; SELECT não muda; sem linha = básico; casos 37 e 40; chave liga/desliga (`cobranca_ligada_em`) |
 | S9 | Mudança de RLS em produção quebrar a sincronização de todos | App para de gravar | Subir com `cobranca_ligada_em = null` (efeito zero), testar, só depois ligar; SQL de reversão pronto |
-| S10 | `valorum_pode_editar` consultando outra pessoa | Exposição de estado alheio | Revogar de `anon`; versão sem parâmetro para o cliente (3.2) |
+| S10 | `valorum_nivel_acesso` consultando outra pessoa | Exposição de estado alheio | Função do cliente sem parâmetro (só `auth.uid()`); revogada de `anon` (3.2) |
+| S10b | Funções bloqueadas gravadas dentro do documento do mês por um app alterado | Uso de cartões e investimentos no básico | Limite da criptografia de ponta a ponta, aceito na v1, com a opção (b) da seção 3.4 pronta se houver abuso |
+| S10c | CPF passando pelo servidor (Pix e boleto) | Dado pessoal exposto | Só repassado à Asaas por HTTPS, nunca gravado nem registrado no log; citar na Política (5.3) |
 | S11 | Estorno duplicado ou não feito | Perda de dinheiro ou reclamação | Consultar `refunds` antes de repetir; `alerta` em falha (7.2) |
 | S12 | Supabase Free sem backup automático (SB1) | Perder assinaturas e log | Backup manual periódico pelo humano ou mudar de plano (seção 11) |
 | S13 | Pendências antigas: senha de 6 a 8 caracteres (SEC-02) e checklist do Supabase | Conta paga invadida com facilidade | Continuam pré-requisitos da OF §8 (itens 11) |
+| S14 | Cobrança em dobro por Pix ou boleto pendente depois de cancelar | Reclamação | Remover cobranças pendentes ao cancelar (5.4); caso 21 |
 
 ### 10.2 O que precisa de aprovação humana (cada item com pedido próprio, `ops.mjs aprovacao pedir`)
 | Ação | Por quê |
@@ -574,15 +614,15 @@ Critério de saída: 32 de 32 sem falha, com o relatório no `08_QUALIDADE/`. De
 | Criar o projeto Supabase de testes | Nova conta/projeto |
 | Colocar `ASAAS_API_KEY`, `ASAAS_WEBHOOK_TOKEN`, `ASAAS_BASE_URL` (e a chave do serviço de e-mail) nos secrets da Supabase | Chaves de produção; quem coloca é o humano |
 | Contratar/criar conta no serviço de e-mail transacional | Conta nova; custo N/D |
-| Aplicar o SQL em produção (tabelas, função, **mudança da RLS de `valorum_documents`**, mudança de `valorum_activate`) | Mudança no banco de produção |
+| Aplicar o SQL em produção (tabelas, função, **mudança da RLS de `valorum_documents`**, mudança de `valorum_activate`, checagem de nível na função `valorum-b3`) | Mudança no banco de produção |
 | Publicar as Edge Functions `valorum-asaas-webhook`, `valorum-billing`, `valorum-billing-rotina` | Deploy |
 | Configurar o webhook no painel da Asaas de produção | Liga produção à nossa função |
-| Publicar o app com "Minha assinatura" e o modo leitura | Deploy na Vercel |
+| Publicar o app com "Minha assinatura" e o modo básico | Deploy na Vercel |
 | Rodar o SQL do dia D (ligar a cobrança) | Começa a contar a carência de todos |
 | Enviar o e-mail aos convidados (T-0044) | Envio de e-mail |
 | Publicar preço e Termos com as cláusulas de assinatura | Publicação; depende do advogado |
 
-Decisões humanas abertas nesta especificação: tolerância após falha de pagamento (dias); prazo da devolução no Pix; guarda dos dados depois de encerrada; contas bloqueadas e administrador no dia D; cadastro aberto ou por convite com o teste; Pix no anual; edição durante contestação; data do dia D.
+Decisões humanas abertas nesta especificação: tolerância após falha de pagamento (dias); dias de aviso antes da cobrança do mensal; prazo da devolução no Pix; se a cobrança na hora também vale para o teste de 7 dias; se o consolidado dos 12 meses e a importação de backup ficam no básico; administrador isento no dia D; aprovar ou não os pedidos pendentes no dia D; e-mail a contas com e-mail não confirmado; cadastro aberto ou por convite com o teste; devolver o resto dos 3 meses a quem desiste; nível durante contestação; data do dia D. Já decididas e aplicadas aqui: D-020 a D-023.
 
 ---
 
@@ -608,5 +648,14 @@ Decisões humanas abertas nesta especificação: tolerância após falha de paga
 ## Limitações
 - O SQL, as políticas RLS e o código das Edge Functions de produção não estão no repositório (N/D, BASE_TECNICA). Os nomes das políticas atuais e o comportamento de `valorum_activate` precisam ser conferidos antes de aplicar.
 - O código consultado é a branch `integracao` (9793d8a), que está atrás da produção; a tela de conta, o tema e o painel de convites mudaram depois. A implementação deve partir da branch `candidata` ou da que estiver no ar.
-- Pontos da Asaas marcados [conferir na fonte] só serão fechados no sandbox (casos 4, 7, 13, 14, 21).
+- A regra do modo básico depende do formato atual do documento do mês (`MonthData`); se a produção guardar cartões ou investimentos em outro tipo de documento, a RLS por `kind` passa a cobrir também esses casos, o que é melhor. Conferir antes de implementar.
+- Pontos da Asaas marcados [conferir na fonte] só serão fechados no sandbox (casos 7, 8, 12, 14, 17, 21, 22, 29).
 - Não é parecer jurídico. Os itens [PARA ADVOGADO] continuam abertos.
+
+## Alterações da v2 (D-023, 23/12/2026)
+1. Novo estado `basico` e três níveis (`completo`, `basico`, `leitura`); a função `valorum_pode_editar` virou `valorum_nivel_acesso`, sem parâmetro para o cliente. `encerrada` ficou só para contestação e pedido de encerramento.
+2. RLS de `valorum_documents` por nível e por tipo de documento; checagem de nível na função `valorum-b3`; nova seção 3.4 com o que fica liberado e bloqueado e o limite causado pela criptografia.
+3. Primeira cobrança na hora da assinatura, também durante os 3 meses (e, a confirmar, no teste); o período grátis termina ao pagar; o checkout e os e-mails avisam isso.
+4. Lista dos 3 meses: todas as contas de `auth.users` criadas antes do dia D, inclusive quem aguarda aprovação.
+5. Pix comum e boleto pela API de assinaturas, com página de pagamento da Asaas; renovação e aviso antes de cada cobrança por meio de pagamento; aviso também no mensal.
+6. Plano de teste ampliado de 32 para 40 casos.
