@@ -1,6 +1,6 @@
 # Estado atual
 
-**Atualizado em:** 2026-12-23 · **Por:** Diretoria (auditoria: `DIRETORIA/AUDITORIA_2026-12-23.md`)
+**Atualizado em:** 2026-12-24 · **Por:** Diretoria (publicação da página de vendas v4, A-0019)
 
 ## Situação
 Infraestrutura implementada e validada (`OPERACAO/RELATORIO_VALIDACAO_FINAL.md`, motor `ops.mjs` com **57/57 testes passando**). Tarefas de base concluídas (`T-0001` a `T-0005`).
@@ -59,6 +59,7 @@ Infraestrutura implementada e validada (`OPERACAO/RELATORIO_VALIDACAO_FINAL.md`,
 - Rodada 1 (texto "ponta a ponta"): REPROVADO pelo Revisor de Conformidade BR — lacuna I4 (senha da chave = senha do login, passa pelo serviço de login), §6.1 do E2EE_SINCRONIZACAO exige SEC-02 corrigida antes de divulgar cifra na nuvem.
 - Rodada 2 (correção mínima: tirar as frases "nuvem sem criptografia", manter "acesso técnico", acrescentar aviso do código de recuperação): APROVADO; ajustes I1/S1/S2 aplicados. MAPA_DE_AFIRMACOES linhas 27 e 27b.
 - Pacote site-ecb8615-v2 (só index.html da página de vendas muda), teste-site 12 de 12. Pedido A-0009 APROVADO e publicado em 22/12 18:47 UTC pelo humano; conferido no ar: /, /login e /privacidade 200; o aviso de recuperação aparece 2 vezes; "ponta a ponta", "nem a Valorum" e "não para a cópia na nuvem" não aparecem; app sem mudança (index-By06BG74.js).
+- Página de vendas v4 (movimentação Lenis + GSAP, seções alternando azul e branco; T-0049/T-0050): pacote site-ecb8615-v4, teste-site 13 de 13. Pedido A-0019 APROVADO e publicado em 24/12 15:30 UTC pelo humano; conferido no ar: /, /login, /privacidade, /lenis.min.js e /landing.js 200; rolagem suave ativa; sem erros no console em 1440 px e 390 px; sem rolagem lateral; 7 botões levam a /login; app sem mudança (index-By06BG74.js). Para voltar ao v2 é preciso pedido novo.
 - Futuro: divulgar a criptografia na nuvem exige SEC-02 (política de senha) e, idealmente, R1 (separar senha de login e chave), com nova revisão.
 
 ## Instagram orgânico da Valorum (22/12/2026)

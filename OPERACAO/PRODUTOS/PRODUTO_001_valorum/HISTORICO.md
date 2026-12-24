@@ -237,3 +237,4 @@
 - 2026-12-24T15:19:25Z — Tarefa T-0050: EM_EXECUCAO → EM_REVISAO
 - 2026-12-24T15:23:10Z — Tarefa T-0050: EM_REVISAO → APROVADO
 - 2026-12-24T15:23:11Z — Tarefa T-0050: APROVADO → CONCLUIDO
+- 2026-12-24T15:30:26Z — Página de vendas v4 publicada pelo humano (A-0019, pacote site-ecb8615-v4); conferida no ar pela Diretoria
