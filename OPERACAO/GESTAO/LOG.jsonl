@@ -341,3 +341,9 @@
 {"em":"2026-12-24T15:07:03Z","tipo":"tarefa_estado","id":"T-0049","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
 {"em":"2026-12-24T15:08:41Z","tipo":"tarefa_estado","id":"T-0049","de":"EM_REVISAO","para":"APROVADO","por":"Revisor de Conformidade BR"}
 {"em":"2026-12-24T15:08:41Z","tipo":"tarefa_estado","id":"T-0049","de":"APROVADO","para":"CONCLUIDO","por":"diretoria"}
+{"em":"2026-12-24T15:19:25Z","tipo":"tarefa_criada","id":"T-0050","produto":"PRODUTO_001_valorum","fase":"—","responsavel":"Diretoria"}
+{"em":"2026-12-24T15:19:25Z","tipo":"tarefa_estado","id":"T-0050","de":"PENDENTE","para":"EM_EXECUCAO","por":"diretoria"}
+{"em":"2026-12-24T15:19:25Z","tipo":"tarefa_estado","id":"T-0050","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
+{"em":"2026-12-24T15:21:35Z","tipo":"aprovacao_pedida","id":"A-0019","tarefa":"T-0050","acao":"Valorum: publicar na Vercel o pacote C:\\Users\\User\\Documents\\VALORUM\\publicar\\site-ecb8615-v4: só a página de vendas muda (movimentação v4 e seções alternando azul e branco, T-0049/T-0050, aprovadas pelo Revisor de Conformidade BR) e entra o arquivo /lenis.min.js do próprio site; textos, app, política e regras de segurança idênticos ao que está no ar.","escopo":"nenhum"}
+{"em":"2026-12-24T15:23:10Z","tipo":"tarefa_estado","id":"T-0050","de":"EM_REVISAO","para":"APROVADO","por":"Revisor de Conformidade BR"}
+{"em":"2026-12-24T15:23:11Z","tipo":"tarefa_estado","id":"T-0050","de":"APROVADO","para":"CONCLUIDO","por":"diretoria"}
