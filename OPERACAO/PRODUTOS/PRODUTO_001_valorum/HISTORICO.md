@@ -222,3 +222,8 @@
 - 2026-12-23T19:51:59Z — Tarefa T-0046: EM_REVISAO → APROVADO
 - 2026-12-23T19:52:00Z — Tarefa T-0046: APROVADO → CONCLUIDO
 - 2026-12-23 — Intro do painel (T-0046) recusada pelo humano ("Não gostei, esperava mais, não insira no site"); retirada da candidata (0a55b3d), código na branch intro-painel-arquivo.
+- 2026-12-24T14:20:17Z — Tarefa T-0048 criada: Protótipo de movimento da página de vendas (Framer Motion + GSAP + Lenis) e vídeo de simulação (Diretoria)
+- 2026-12-24T14:20:17Z — Tarefa T-0048: PENDENTE → EM_EXECUCAO
+- 2026-12-24T14:35:53Z — Tarefa T-0048: EM_EXECUCAO → EM_REVISAO
+- 2026-12-24T14:37:51Z — Tarefa T-0048: EM_REVISAO → APROVADO
+- 2026-12-24T14:37:51Z — Tarefa T-0048: APROVADO → CONCLUIDO

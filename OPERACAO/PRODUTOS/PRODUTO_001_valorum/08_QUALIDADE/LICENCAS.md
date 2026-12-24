@@ -17,6 +17,7 @@ Se as fontes forem hospedadas junto com o site, o arquivo `OFL.txt` de cada uma 
 |---|---|---|---|---|
 | GSAP | 3.13.0 (era 3.12.5) | GSAP Standard License, em vigor desde 30/04/2025 | `cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js`, com SRI sha512 | Confirmada: o cabeçalho do arquivo aponta para https://gsap.com/standard-license. A página da licença (https://gsap.com/community/standard-license/) permite uso em qualquer site e diz que o uso comercial está coberto |
 | ScrollTrigger | 3.13.0 (era 3.12.5) | Idem | `cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js`, com SRI sha512 | Confirmada, igual ao GSAP |
+| Protótipo de movimento (T-0048, só local): framer-motion 15.0.3, lenis 1.3.32, gsap 3.15.1, react 18.3.1 | Ver item | framer-motion, lenis e react: MIT; gsap: GSAP Standard License | npm, instalados só em `06_MARKETING/landing-movimento/node_modules` | Licenças lidas no package.json de cada pacote. Não estão no site no ar |
 
 - Uso proibido por essa licença: ferramentas visuais de criar animação sem código que concorram com a Webflow. Não é o caso da página.
 - A página da licença não diz se a 3.12.5 está coberta. Por isso troquei para a 3.13.0.
@@ -31,6 +32,8 @@ Se as fontes forem hospedadas junto com o site, o arquivo `OFL.txt` de cada uma 
 | Fontes Cinzel e Manrope (vídeo de campanha, T-0047) | `06_MARKETING/video-campanha/assets/`, copiadas do app | SIL Open Font License 1.1 (`assets/OFL.txt`) | Uso comercial permitido. A licença acompanha os arquivos |
 | Símbolo Valorum no vídeo e na intro do painel (T-0046/T-0047) | `public/brand/symbol.svg` do app, sem alteração | Marca do humano | Mesma pendência do emblema acima (autoria/INPI) |
 | Vídeo `valorum-campanha-v1.mp4` | Gerado pela operação a partir de `cena.html`, sem música nem imagens de terceiros | Criação da operação | Sem material de terceiros |
+| Fontes Plus Jakarta Sans, Inter e Cinzel do protótipo de movimento (T-0048) | Pacotes npm (Cinzel: `landing-movimento/public/fonts/`, cópia do app, com OFL.txt) `@fontsource-variable/plus-jakarta-sans` e `@fontsource-variable/inter` | SIL Open Font License 1.1 | Uso comercial permitido |
+| Vídeo `valorum-landing-movimento-simulacao.mp4` (T-0048) | Gravação do protótipo local pela operação, sem música nem imagens de terceiros | Criação da operação | Sem material de terceiros. O símbolo tem a mesma pendência do emblema |
 
 ## Limitações
 - Li as páginas de licença com uma ferramenta que resume o conteúdo. O humano ou o advogado deve abrir os links antes da publicação.
