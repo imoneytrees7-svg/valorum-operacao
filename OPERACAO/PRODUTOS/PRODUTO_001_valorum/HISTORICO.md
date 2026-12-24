@@ -227,3 +227,8 @@
 - 2026-12-24T14:35:53Z — Tarefa T-0048: EM_EXECUCAO → EM_REVISAO
 - 2026-12-24T14:37:51Z — Tarefa T-0048: EM_REVISAO → APROVADO
 - 2026-12-24T14:37:51Z — Tarefa T-0048: APROVADO → CONCLUIDO
+- 2026-12-24T14:53:52Z — Tarefa T-0049 criada: Página de vendas atual com a movimentação do protótipo e seções alternando azul e branco (cópia local + vídeo) (Diretoria)
+- 2026-12-24T14:53:52Z — Tarefa T-0049: PENDENTE → EM_EXECUCAO
+- 2026-12-24T15:07:03Z — Tarefa T-0049: EM_EXECUCAO → EM_REVISAO
+- 2026-12-24T15:08:41Z — Tarefa T-0049: EM_REVISAO → APROVADO
+- 2026-12-24T15:08:41Z — Tarefa T-0049: APROVADO → CONCLUIDO
