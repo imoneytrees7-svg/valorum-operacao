@@ -15,3 +15,4 @@
 - 2026-12-24T15:30:14.490Z · prévia gerada: https://valorum-dash-kbkism2tq-imoneytrees7-svg.vercel.app (projeto prj_NOMPQhAjjwlqFMUiQowOtNG9OgnS)
 - 2026-12-24T15:30:26.214Z · publicado em produção: https://valorum-dash-c0thye8r2-imoneytrees7-svg.vercel.app
 - 2026-12-24T15:30:26.973Z · conferência: site serve assets/index-By06BG74.js: sim; cabeçalho CSP: sim
+- 2026-12-24T15:53:53Z · conferência no ar pela Diretoria (pedido do humano): 18 de 18 OK — vendas, rolagem suave, azul/branco, Funcionalidades, Benefícios, Perguntas, menu, 7 links /login, Entrar abre o app, cabeçalhos de segurança e HSTS, privacidade, 404, convite e confirmação vão ao app, /login offline (23 arquivos), celular 390 px e tablet 768 px sem rolagem lateral, nenhum erro no console; acessos externos só Google Fonts e cdnjs
