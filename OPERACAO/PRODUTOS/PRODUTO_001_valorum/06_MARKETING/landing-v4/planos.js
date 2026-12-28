@@ -95,7 +95,10 @@ var PLANOS_CONFIG = {
 
   var estado = { seg: 'pessoal', ciclo: 'mensal' };
   var q = new URLSearchParams(location.search);
-  if (q.get('tab') === 'empresarial') estado.seg = 'empresarial';
+  // Cada tipo de plano tem o seu endereço: /planos/pessoal e /planos/empresarial.
+  // O antigo ?tab=empresarial continua aceito (link do app).
+  var rota = location.pathname.match(/^\/planos(?:\/(pessoal|empresarial))?\/?$/);
+  if ((rota && rota[1] === 'empresarial') || q.get('tab') === 'empresarial') estado.seg = 'empresarial';
   if (MESES[q.get('ciclo')]) estado.ciclo = q.get('ciclo');
 
   /* ---------- Menu no celular ---------- */
@@ -252,7 +255,9 @@ var PLANOS_CONFIG = {
     });
     document.getElementById('economia').textContent = textoEconomia();
     var url = new URL(location.href);
-    if (estado.seg === 'empresarial') url.searchParams.set('tab', 'empresarial'); else url.searchParams.delete('tab');
+    url.searchParams.delete('tab');
+    if (rota) url.pathname = '/planos/' + estado.seg;
+    else if (estado.seg === 'empresarial') url.searchParams.set('tab', 'empresarial');
     if (estado.ciclo !== 'mensal') url.searchParams.set('ciclo', estado.ciclo); else url.searchParams.delete('ciclo');
     history.replaceState(null, '', url.pathname + url.search + url.hash);
   }

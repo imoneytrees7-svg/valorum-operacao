@@ -170,6 +170,9 @@ ul, ol { padding: 0; list-style: none; }
 /* Selo "Em breve" do item Planos (T-0057) */
 .nav a .soon { margin-left: 8px; display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 999px; font: 600 10px/1 var(--font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--gold); background: rgba(199,170,112,.14); border: 1px solid rgba(199,170,112,.35); }
 .nav a .soon { white-space: nowrap; flex: none; min-width: max-content; }
+/* Planos ainda fechado: item visível, sem link (as páginas /planos/pessoal e /planos/empresarial já existem) */
+.nav a.nav-off { cursor: default; opacity: .7; }
+.nav a.nav-off:hover { color: #cbd5e1; background: none; }
 @media (min-width: 901px) and (max-width: 1180px) { .nav a { padding: 0 9px; } .brand-sub { display: none; } }
 .top-act { display: flex; align-items: center; gap: 8px; }
 .enter {
@@ -736,7 +739,7 @@ html.lenis, html.lenis body { height: auto; }
       <a href="#beneficios">Benefícios</a>
       <a href="#privacidade">Privacidade</a>
       <a href="#perguntas">Perguntas</a>
-      <a href="/planos">Planos <span class="soon">Em breve</span></a>
+      <a class="nav-off" aria-disabled="true" title="Planos em breve">Planos <span class="soon">Em breve</span></a>
     </nav>
     <div class="top-act">
       <a class="enter" href="https://www.valorumdash.com.br" aria-label="Entrar no app Valorum (abre valorumdash.com.br)">

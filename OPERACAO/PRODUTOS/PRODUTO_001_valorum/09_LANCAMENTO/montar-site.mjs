@@ -75,13 +75,13 @@ const cspApp="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-in
 const cspLanding="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
 const config={version:3,routes:[
   {src:'/(.*)',continue:true,headers:common},
-  {src:'^/(?!((index|planos)\\.html|planos/?)?$).*',continue:true,headers:{'Content-Security-Policy':cspApp}},
-  {src:'^/((index|planos)\\.html|planos/?)?$',continue:true,headers:{'Content-Security-Policy':cspLanding}},
+  {src:'^/(?!((index|planos)\\.html|planos(/(pessoal|empresarial))?/?)?$).*',continue:true,headers:{'Content-Security-Policy':cspApp}},
+  {src:'^/((index|planos)\\.html|planos(/(pessoal|empresarial))?/?)?$',continue:true,headers:{'Content-Security-Policy':cspLanding}},
   {src:'^/sw\\.js$',continue:true,headers:{'Cache-Control':'no-cache'}},
   {handle:'filesystem'},
   {src:'^/login/?$',dest:'/login.html'},
   {src:'^/privacidade/?$',dest:'/privacidade.html'},
-  ...(temPlanos?[{src:'^/planos/?$',dest:'/planos.html'}]:[]),
+  ...(temPlanos?[{src:'^/planos(/(pessoal|empresarial))?/?$',dest:'/planos.html'}]:[]),
 ]};
 fs.writeFileSync(path.join(OUT,'.vercel','output','config.json'),JSON.stringify(config,null,1));
-console.log(`\nSite montado em ${OUT}\n- página de vendas: / (${links} links para /login)\n- app: /login\n${temPlanos?'- planos: /planos\n':''}- service worker e manifesto do app em /login`);
+console.log(`\nSite montado em ${OUT}\n- página de vendas: / (${links} links para /login)\n- app: /login\n${temPlanos?'- planos: /planos, /planos/pessoal e /planos/empresarial\n':''}- service worker e manifesto do app em /login`);
