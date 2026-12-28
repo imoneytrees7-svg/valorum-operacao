@@ -369,3 +369,4 @@
 {"em":"2026-12-28T14:42:13Z","tipo":"tarefa_estado","id":"T-0054","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
 {"em":"2026-12-28T14:45:20Z","tipo":"tarefa_estado","id":"T-0054","de":"EM_REVISAO","para":"APROVADO","por":"Verificador de Realidade"}
 {"em":"2026-12-28T14:45:20Z","tipo":"tarefa_estado","id":"T-0054","de":"APROVADO","para":"CONCLUIDO","por":"diretoria"}
+{"em":"2026-12-28T14:47:46Z","tipo":"aprovacao_decidida","id":"A-0020","decisao":"APROVADO"}
