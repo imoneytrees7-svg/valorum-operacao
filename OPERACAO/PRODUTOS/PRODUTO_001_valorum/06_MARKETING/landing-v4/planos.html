@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/valorum-symbol-v2.svg">
+<title>Planos — Valorum (em breve)</title>
+<meta name="description" content="Planos da Valorum: Pessoal e Empresarial, com cobrança mensal, semestral ou anual. As assinaturas ainda não estão abertas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Baskerville:wght@400;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Planos (T-0057). Mesmos tokens da página de vendas (Midnight Navy & Champagne Gold, cores do app). */
+:root {
+  color-scheme: dark;
+  --navy: #08172b; --navy-2: #0c1d35; --surface: #12233d; --surface-2: #182c48;
+  --line-d: rgba(255, 255, 255, 0.09); --line-gold: rgba(199, 170, 112, 0.5);
+  --gold: #c7aa70; --gold-hi: #dcc28c; --gold-lo: #a88b52;
+  --text-d: #f8fafc; --muted-d: #94a3b8; --soft-d: #cbd5e1;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-brand: "Libre Baskerville", Baskerville, "Baskerville Old Face", Georgia, serif;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--navy); color: var(--text-d); font: 16px/1.6 var(--font-body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; border-radius: 8px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip { position: absolute; left: 16px; top: -60px; z-index: 100; background: var(--gold); color: var(--navy); padding: 12px 18px; border-radius: 10px; font-weight: 600; text-decoration: none; }
+.skip:focus { top: 12px; }
+.wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
+.ico { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* ---------- Cabeçalho (igual ao da página de vendas) ---------- */
+.top { position: sticky; top: 0; z-index: 50; background: rgba(8, 23, 43, .86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line-d); }
+.top-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; }
+.brand { display: flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; color: var(--gold); }
+.emblem { display: block; width: 44px; aspect-ratio: 1324 / 862; flex: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='10 12 1324 862'%3E%3Cpath fill='%23c7aa70' fill-rule='evenodd' d='M671.5 18 866.5 352.5 671.5 690 477.5 352.5ZM671.5 216 594 352.5 671.5 494 751 352.5ZM16 352.5H125.5L291 641Q296 649 304 653.5L498 764 263 352.5H375L671.5 861 944 397Q972 349 1120 348.5L1328 352.5Q1194 615 1035 864L560 868.5H500Q474 868.5 462 861L229 724ZM1023.5 453H1155L978 767H846.5Z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.brand-txt { display: flex; flex-direction: column; line-height: 1; }
+.wordmark { font: 400 21px/1 var(--font-brand); letter-spacing: .16em; color: var(--gold); }
+.brand-sub { margin-top: 6px; font: 600 8px/1 var(--font-body); letter-spacing: .2em; color: #cbb889; }
+.nav { display: flex; gap: 4px; }
+.nav a { text-decoration: none; font-size: 14px; font-weight: 500; color: var(--soft-d); padding: 0 14px; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; transition: color .2s, background .2s; }
+.nav a:hover { color: #fff; background: rgba(255,255,255,.06); }
+.nav a[aria-current="page"] { color: #fff; }
+.soon { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 999px; font: 600 10px/1 var(--font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--gold); background: rgba(199,170,112,.14); border: 1px solid rgba(199,170,112,.35); }
+.top-act { display: flex; align-items: center; gap: 8px; }
+.enter { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1px solid var(--line-gold); border-radius: 999px; color: var(--gold-hi); text-decoration: none; font: 600 14px/1 var(--font-display); letter-spacing: .04em; transition: background .25s, color .25s; }
+.enter .ico { width: 16px; height: 16px; transition: transform .3s var(--ease); }
+.enter:hover { background: var(--gold); color: var(--navy); }
+.enter:hover .ico { transform: rotate(45deg); }
+.menu-btn { display: none; min-height: 44px; min-width: 44px; padding: 0 14px; background: transparent; border: 1px solid var(--line-d); border-radius: 999px; cursor: pointer; font-size: 14px; font-weight: 500; }
+
+/* ---------- Abertura ---------- */
+.hero { position: relative; padding: clamp(56px, 9vh, 96px) 0 40px; text-align: center; overflow: hidden; background: linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%); }
+.hero::before { content: ""; position: absolute; inset: -20% -10% 0; pointer-events: none;
+  background: radial-gradient(45% 55% at 82% 8%, rgba(199,170,112,.16), transparent 70%), radial-gradient(50% 60% at 12% 90%, rgba(32,72,128,.4), transparent 70%); }
+.hero > .wrap { position: relative; }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 600 12px/1 var(--font-display); letter-spacing: .22em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
+.eyebrow::before, .eyebrow::after { content: ""; width: 22px; height: 1px; background: currentColor; }
+h1 { font: 700 clamp(30px, 5vw, 54px)/1.05 var(--font-display); text-transform: uppercase; letter-spacing: -.02em; text-wrap: balance; max-width: 20ch; margin: 0 auto; }
+.lede { margin: 18px auto 0; max-width: 54ch; color: var(--muted-d); font-size: 17px; }
+
+/* ---------- Abas em pílula ---------- */
+.seg { position: relative; display: inline-flex; padding: 5px; margin-top: 34px; border-radius: 999px; background: rgba(255,255,255,.04); border: 1px solid var(--line-d); }
+.seg [role="tab"] { position: relative; z-index: 1; min-height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: none; cursor: pointer; font: 600 14px/1 var(--font-display); letter-spacing: .04em; color: var(--soft-d); transition: color .3s; }
+.seg [role="tab"][aria-selected="true"] { color: var(--navy); }
+.seg-pill { position: absolute; z-index: 0; top: 5px; bottom: 5px; left: 0; width: 0; border-radius: 999px; background: linear-gradient(135deg, var(--gold-hi), var(--gold)); transition: transform .45s var(--ease), width .45s var(--ease); }
+.no-js .seg-pill { display: none; }
+.seg-note { margin-top: 14px; font-size: 14px; color: var(--muted-d); }
+.seg-note b { color: var(--gold-hi); font-weight: 600; }
+
+/* ---------- Barra de ciclo e selos ---------- */
+.bar { border-top: 1px solid var(--line-d); border-bottom: 1px solid var(--line-d); background: rgba(8,23,43,.6); }
+.bar-in { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 72px; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; }
+.cycle { position: relative; display: inline-flex; gap: 2px; }
+.cycle [role="tab"] { min-height: 44px; padding: 0 14px; border: 0; background: none; cursor: pointer; font: 600 13px/1 var(--font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--muted-d); border-radius: 10px; transition: color .25s; }
+.cycle [role="tab"]:hover { color: #fff; }
+.cycle [role="tab"][aria-selected="true"] { color: var(--text-d); }
+.cycle-line { position: absolute; left: 0; bottom: 4px; height: 2px; width: 0; border-radius: 2px; background: var(--gold); transition: transform .45s var(--ease), width .45s var(--ease); }
+.no-js .cycle-line { display: none; }
+.seals { display: flex; gap: 22px; flex-wrap: wrap; }
+.seal { display: inline-flex; align-items: center; gap: 9px; font-size: 14px; color: var(--soft-d); }
+.seal i { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: var(--navy); }
+.seal i .ico { width: 13px; height: 13px; stroke-width: 2.4; }
+.bar-right { font: 600 13px/1.3 var(--font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--gold-hi); }
+
+/* ---------- Cartões ---------- */
+.plans { padding: 56px 0 88px; }
+.js .panel[hidden] { display: none; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
+.panel.in .card { animation: subir .6s var(--ease) both; }
+.panel.in .card:nth-child(2) { animation-delay: .07s; }
+.panel.in .card:nth-child(3) { animation-delay: .14s; }
+@keyframes subir { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.card { position: relative; display: flex; flex-direction: column; padding: clamp(24px, 3vw, 32px); border-radius: 20px; background: var(--surface); border: 1px solid var(--line-d); transition: transform .35s var(--ease), border-color .35s; }
+.card:hover { transform: translateY(-4px); border-color: rgba(199,170,112,.45); }
+.card--gold { border-color: rgba(199,170,112,.5); background: radial-gradient(90% 45% at 70% 0%, rgba(199,170,112,.18), transparent 70%), var(--surface); }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.card h2 { font: 700 24px/1.1 var(--font-display); }
+.tag { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 8px; border: 1px solid rgba(199,170,112,.55); color: var(--gold-hi); font: 600 12px/1 var(--font-display); letter-spacing: .04em; white-space: nowrap; }
+.card-desc { margin-top: 10px; color: var(--muted-d); font-size: 14px; min-height: 44px; }
+.price { margin-top: 22px; }
+.price-val { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; font: 700 clamp(34px, 3.4vw, 44px)/1.05 var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.price-val small { font-size: 15px; font-weight: 500; color: var(--muted-d); }
+.cheio { font: 600 14px/1 var(--font-display); color: var(--gold); }
+.cheio:empty { display: none; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; min-height: 28px; }
+.pill { display: inline-flex; align-items: center; min-height: 28px; padding: 3px 10px; border-radius: 6px; font-size: 13px; color: var(--gold-hi); background: rgba(199,170,112,.12); }
+.cta { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; margin-top: 24px; border-radius: 12px; text-decoration: none; font: 700 14px/1 var(--font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--navy); background: linear-gradient(135deg, var(--gold-hi) 0%, var(--gold) 55%, #b9995e 100%); box-shadow: 0 10px 30px -12px rgba(199,170,112,.55); transition: filter .25s, background .25s; }
+.cta:hover { filter: brightness(1.06); }
+.cta--ghost { color: var(--text-d); background: rgba(255,255,255,.06); box-shadow: none; border: 1px solid var(--line-d); }
+.cta--ghost:hover { background: rgba(255,255,255,.1); }
+.cta-note { margin-top: 10px; font-size: 12px; color: var(--muted-d); text-align: center; }
+.card h3 { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line-d); font: 600 15px/1.2 var(--font-display); margin-bottom: 14px; }
+.inc { display: grid; gap: 10px; }
+.inc li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; font-size: 14px; color: var(--soft-d); }
+.inc li .ico { width: 17px; height: 17px; margin-top: 3px; stroke-width: 2.2; }
+.inc .sim .ico { color: #6ee7b7; }
+.inc .breve .ico { color: var(--gold); }
+.inc .nao { color: #7c8aa0; }
+.inc .nao .ico { color: #f87171; }
+.soon--item { margin-left: 8px; vertical-align: 1px; height: 18px; font-size: 9px; }
+.notes { max-width: 980px; margin: 36px auto 0; display: grid; gap: 8px; font-size: 13px; color: var(--muted-d); text-align: center; }
+.noscript { text-align: center; color: var(--muted-d); }
+
+
+.foot { border-top: 1px solid var(--line-d); padding: 28px 0 36px; font-size: 13px; color: var(--muted-d); }
+.foot-in { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+.foot a { color: var(--soft-d); }
+
+@media (max-width: 1080px) and (min-width: 901px) { .grid { gap: 14px; } .card { padding: 22px; } }
+@media (max-width: 900px) {
+  .nav { display: none; position: absolute; left: 16px; right: 16px; top: 72px; flex-direction: column; padding: 10px; border-radius: 18px; background: rgba(12,29,53,.98); border: 1px solid var(--line-d); box-shadow: 0 30px 60px -20px rgba(0,0,0,.6); }
+  .nav.open { display: flex; }
+  .nav a { min-height: 48px; }
+  .menu-btn { display: inline-flex; align-items: center; }
+  .no-js .nav { display: flex; position: static; flex-direction: row; flex-wrap: wrap; background: none; border: 0; box-shadow: none; padding: 0; }
+  .grid { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
+  .card--gold { order: -1; }
+  .bar-in { justify-content: center; text-align: center; }
+  .seals { justify-content: center; }
+}
+@media (max-width: 680px) {
+  .brand-sub { display: none; }
+  .wordmark { font-size: 18px; }
+  .emblem { width: 38px; }
+  .enter span { display: none; }
+  .enter { padding: 0 12px; min-width: 44px; justify-content: center; }
+  .seg [role="tab"] { padding: 0 16px; }
+  .seals { gap: 10px 16px; }
+  .seal { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .card:hover { transform: none; }
+}
+</style>
+</head>
+<body class="no-js">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/" aria-label="Valorum, voltar à página inicial">
+      <span class="emblem" aria-hidden="true"></span>
+      <span class="brand-txt" aria-hidden="true">
+        <span class="wordmark">VALORUM</span>
+        <span class="brand-sub">GESTÃO FINANCEIRA E PATRIMONIAL</span>
+      </span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Páginas do site">
+      <a href="/#funcionalidades">Funcionalidades</a>
+      <a href="/#beneficios">Benefícios</a>
+      <a href="/#privacidade">Privacidade</a>
+      <a href="/#perguntas">Perguntas</a>
+      <a href="/planos" aria-current="page">Planos <span class="soon">Em breve</span></a>
+    </nav>
+    <div class="top-act">
+      <a class="enter" href="/login" aria-label="Entrar no app Valorum">
+        <span>Entrar</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="hero" aria-labelledby="titulo">
+    <div class="wrap">
+      <p class="eyebrow">Planos Valorum</p>
+      <h1 id="titulo">Escolha o plano para o seu momento</h1>
+      <p class="lede">As assinaturas ainda não estão abertas. Os valores abaixo são os previstos para a abertura. Hoje o acesso à Valorum é por convite.</p>
+
+      <div class="seg" role="tablist" aria-label="Tipo de plano">
+        <span class="seg-pill" aria-hidden="true"></span>
+        <button role="tab" id="tab-pessoal" aria-controls="painel-pessoal" aria-selected="true" data-seg="pessoal">Pessoal</button>
+        <button role="tab" id="tab-empresarial" aria-controls="painel-empresarial" aria-selected="false" tabindex="-1" data-seg="empresarial">Empresarial</button>
+      </div>
+      <p class="seg-note">Planos <b>Empresariais</b> incluem acesso integral ao ambiente Pessoal.</p>
+    </div>
+  </section>
+
+  <div class="bar">
+    <div class="wrap bar-in">
+      <div class="cycle" role="tablist" aria-label="Ciclo de cobrança">
+        <button role="tab" aria-selected="true" data-ciclo="mensal">Mensal</button>
+        <button role="tab" aria-selected="false" tabindex="-1" data-ciclo="semestral">Semestral</button>
+        <button role="tab" aria-selected="false" tabindex="-1" data-ciclo="anual">Anual</button>
+        <span class="cycle-line" aria-hidden="true"></span>
+      </div>
+      <ul class="seals" aria-label="Como a Valorum funciona">
+        <li class="seal"><i aria-hidden="true"><svg class="ico"><use href="#i-ok"/></svg></i>Cópia local criptografada</li>
+        <li class="seal"><i aria-hidden="true"><svg class="ico"><use href="#i-ok"/></svg></i>Online e offline</li>
+        <li class="seal"><i aria-hidden="true"><svg class="ico"><use href="#i-ok"/></svg></i>Cancele quando quiser</li>
+      </ul>
+      <p class="bar-right" id="economia" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <section class="plans" aria-label="Planos">
+    <div class="wrap">
+      <div class="panel" id="painel-pessoal" role="tabpanel" aria-labelledby="tab-pessoal"><div class="grid"></div></div>
+      <div class="panel" id="painel-empresarial" role="tabpanel" aria-labelledby="tab-empresarial" hidden><div class="grid"></div></div>
+      <noscript><p class="noscript">Para ver os planos e os preços, ative o JavaScript do navegador.</p></noscript>
+      <div class="notes">
+        <p>Valores por mês. No semestral e no anual, a cobrança é do período inteiro. Nada muda agora para quem já usa a Valorum por convite.</p>
+        <p>Itens marcados "Em breve" ainda não estão no app.</p>
+        <p>A Valorum não é banco nem instituição financeira, não administra recursos e não faz recomendação de investimento.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>© 2026 Valorum · 68.288.824 VALORUM DASH · CNPJ 68.288.824/0001-42 · <a href="mailto:valorumdash@gmail.com">valorumdash@gmail.com</a></span>
+    <span><a href="/privacidade">Política de privacidade</a> · <a href="/">Página inicial</a></span>
+  </div>
+</footer>
+
+<script src="planos.js"></script>
+</body>
+</html>

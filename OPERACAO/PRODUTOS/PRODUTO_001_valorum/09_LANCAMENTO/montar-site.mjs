@@ -46,6 +46,19 @@ for(const m of [...html.matchAll(/<script src="([^"/:]+\.js)"><\/script>/g)]){
 if(!html.includes('<meta charset="utf-8">'))fail('página de vendas sem <meta charset="utf-8">.');
 html=html.replace('<meta charset="utf-8">','<meta charset="utf-8">\n<script src="/entrada.js"></script>');
 fs.writeFileSync(path.join(STATIC,'index.html'),html);
+// Página de Planos em /planos (T-0057), quando existir na pasta da página de vendas: mesmo CSP da página de vendas.
+const PLANOS=path.join(LANDING_DIR,'planos.html');
+const temPlanos=fs.existsSync(PLANOS);
+if(temPlanos){
+  const ph=fs.readFileSync(PLANOS,'utf8');
+  if(/<script>/.test(ph))fail('a página de planos não pode ter script embutido.');
+  for(const m of [...ph.matchAll(/<script src="([^"/:]+\.js)"><\/script>/g)]){
+    const f=path.join(LANDING_DIR,m[1]);
+    if(!fs.existsSync(f))fail('script local não encontrado: '+f);
+    fs.copyFileSync(f,path.join(STATIC,m[1]));
+  }
+  fs.writeFileSync(path.join(STATIC,'planos.html'),ph.replace(/<script src="([^"/:]+\.js)"><\/script>/g,'<script src="/$1"></script>'));
+}
 // Política de privacidade em /privacidade (sem script e sem arquivo externo: vale a regra estrita do app).
 const priv=fs.readFileSync(PRIVACIDADE,'utf8');
 if(/<script/i.test(priv)||/https?:\/\/[^"']*\.(css|js)/i.test(priv))fail('a política de privacidade não pode ter script nem arquivo externo.');
@@ -62,12 +75,13 @@ const cspApp="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-in
 const cspLanding="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
 const config={version:3,routes:[
   {src:'/(.*)',continue:true,headers:common},
-  {src:'^/(?!(index\\.html)?$).*',continue:true,headers:{'Content-Security-Policy':cspApp}},
-  {src:'^/(index\\.html)?$',continue:true,headers:{'Content-Security-Policy':cspLanding}},
+  {src:'^/(?!((index|planos)\\.html|planos/?)?$).*',continue:true,headers:{'Content-Security-Policy':cspApp}},
+  {src:'^/((index|planos)\\.html|planos/?)?$',continue:true,headers:{'Content-Security-Policy':cspLanding}},
   {src:'^/sw\\.js$',continue:true,headers:{'Cache-Control':'no-cache'}},
   {handle:'filesystem'},
   {src:'^/login/?$',dest:'/login.html'},
   {src:'^/privacidade/?$',dest:'/privacidade.html'},
+  ...(temPlanos?[{src:'^/planos/?$',dest:'/planos.html'}]:[]),
 ]};
 fs.writeFileSync(path.join(OUT,'.vercel','output','config.json'),JSON.stringify(config,null,1));
-console.log(`\nSite montado em ${OUT}\n- página de vendas: / (${links} links para /login)\n- app: /login\n- service worker e manifesto do app em /login`);
+console.log(`\nSite montado em ${OUT}\n- página de vendas: / (${links} links para /login)\n- app: /login\n${temPlanos?'- planos: /planos\n':''}- service worker e manifesto do app em /login`);

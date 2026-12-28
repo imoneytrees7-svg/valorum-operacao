@@ -382,3 +382,12 @@
 {"em":"2026-12-28T15:16:42Z","tipo":"aprovacao_decidida","id":"A-0021","decisao":"APROVADO"}
 {"em":"2026-12-28T15:17:58Z","tipo":"tarefa_estado","id":"T-0056","de":"EM_REVISAO","para":"APROVADO","por":"Verificador de Realidade"}
 {"em":"2026-12-28T15:17:58Z","tipo":"tarefa_estado","id":"T-0056","de":"APROVADO","para":"CONCLUIDO","por":"diretoria"}
+{"em":"2026-12-28T15:59:05Z","tipo":"tarefa_criada","id":"T-0057","produto":"PRODUTO_001_valorum","fase":"—","responsavel":"Diretoria"}
+{"em":"2026-12-28T15:59:05Z","tipo":"tarefa_criada","id":"T-0058","produto":"PRODUTO_001_valorum","fase":"—","responsavel":"Diretoria"}
+{"em":"2026-12-28T15:59:08Z","tipo":"tarefa_estado","id":"T-0057","de":"PENDENTE","para":"EM_EXECUCAO","por":"diretoria"}
+{"em":"2026-12-28T15:59:08Z","tipo":"tarefa_estado","id":"T-0058","de":"PENDENTE","para":"EM_EXECUCAO","por":"diretoria"}
+{"em":"2026-12-28T16:21:23Z","tipo":"tarefa_criada","id":"T-0059","produto":"PRODUTO_001_valorum","fase":"—","responsavel":"Diretoria"}
+{"em":"2026-12-28T16:21:23Z","tipo":"tarefa_estado","id":"T-0059","de":"PENDENTE","para":"EM_EXECUCAO","por":"diretoria"}
+{"em":"2026-12-28T16:22:53Z","tipo":"tarefa_estado","id":"T-0057","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
+{"em":"2026-12-28T16:22:53Z","tipo":"tarefa_estado","id":"T-0058","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
+{"em":"2026-12-28T16:22:53Z","tipo":"tarefa_estado","id":"T-0059","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}

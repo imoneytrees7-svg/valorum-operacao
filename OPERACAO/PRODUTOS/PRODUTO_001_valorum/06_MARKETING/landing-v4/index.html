@@ -167,6 +167,10 @@ ul, ol { padding: 0; list-style: none; }
   transition: color .2s, background .2s;
 }
 .nav a:hover { color: var(--white); background: rgba(255,255,255,.06); }
+/* Selo "Em breve" do item Planos (T-0057) */
+.nav a .soon { margin-left: 8px; display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 999px; font: 600 10px/1 var(--font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--gold); background: rgba(199,170,112,.14); border: 1px solid rgba(199,170,112,.35); }
+.nav a .soon { white-space: nowrap; flex: none; min-width: max-content; }
+@media (min-width: 901px) and (max-width: 1180px) { .nav a { padding: 0 9px; } .brand-sub { display: none; } }
 .top-act { display: flex; align-items: center; gap: 8px; }
 .enter {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px;
@@ -732,6 +736,7 @@ html.lenis, html.lenis body { height: auto; }
       <a href="#beneficios">Benefícios</a>
       <a href="#privacidade">Privacidade</a>
       <a href="#perguntas">Perguntas</a>
+      <a href="/planos">Planos <span class="soon">Em breve</span></a>
     </nav>
     <div class="top-act">
       <a class="enter" href="https://www.valorumdash.com.br" aria-label="Entrar no app Valorum (abre valorumdash.com.br)">

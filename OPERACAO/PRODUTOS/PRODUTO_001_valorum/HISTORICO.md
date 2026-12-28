@@ -269,3 +269,12 @@
 - 2026-12-28T15:11:50Z — Tarefa T-0056: EM_EXECUCAO → EM_REVISAO
 - 2026-12-28T15:17:58Z — Tarefa T-0056: EM_REVISAO → APROVADO
 - 2026-12-28T15:17:58Z — Tarefa T-0056: APROVADO → CONCLUIDO
+- 2026-12-28T15:59:05Z — Tarefa T-0057 criada: Página de Planos (Em breve) na página de vendas, sem preços (Diretoria)
+- 2026-12-28T15:59:05Z — Tarefa T-0058 criada: Regra de acesso por plano no app (pronta, desligada até a cobrança) (Diretoria)
+- 2026-12-28T15:59:08Z — Tarefa T-0057: PENDENTE → EM_EXECUCAO
+- 2026-12-28T15:59:08Z — Tarefa T-0058: PENDENTE → EM_EXECUCAO
+- 2026-12-28T16:21:23Z — Tarefa T-0059 criada: Melhorias do app para os planos: dados de exemplo, importação CSV/OFX, exportação CSV/PDF, anúncios opcionais no modo simples (Diretoria)
+- 2026-12-28T16:21:23Z — Tarefa T-0059: PENDENTE → EM_EXECUCAO
+- 2026-12-28T16:22:53Z — Tarefa T-0057: EM_EXECUCAO → EM_REVISAO
+- 2026-12-28T16:22:53Z — Tarefa T-0058: EM_EXECUCAO → EM_REVISAO
+- 2026-12-28T16:22:53Z — Tarefa T-0059: EM_EXECUCAO → EM_REVISAO

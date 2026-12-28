@@ -171,3 +171,14 @@
 - **Decisão do humano:** "Ao cadastrar abrir no modo simples, se a pessoa escolher o modo avançado fica salvo, mas podendo alternar nos modos a qualquer momento".
 - **Efeito:** a aba Empresarial abre no modo simples. A escolha do modo avançado fica gravada no aparelho, e o botão de alternar continua disponível. É o comportamento atual do branch `empresarial-simples` (T-0051/T-0052), então o código não muda.
 - (O número D-026 está reservado para as 4 respostas pendentes da cobrança.)
+
+## D-028 — Planos Pessoal e Empresarial, preços e regra de acesso (28/12/2026)
+- **Data:** 2026-12-28 · **Status:** APROVADA para construir (não para publicar) · **Decidido por:** humano (no chat, prompt "Planos, Entitlements & Polimento de Produto" e respostas às perguntas da Diretoria)
+- **Planos e preços por mês (mensal | semestral | anual):**
+  - Pessoal: Essencial R$ 29 | 26 | 23; Patrimônio Pro R$ 49 | 43 | 39; Private R$ 89 | 79 | 69.
+  - Empresarial (inclui o Pessoal): Business R$ 97 | 87 | 77; Corporate R$ 167 | 147 | 129; Enterprise R$ 297 | 267 | 237.
+- **Substitui** os preços da D-020 (R$ 19,90 mensal e R$ 99,90 anual) e acrescenta o ciclo semestral. As outras regras da oferta (D-020 a D-024: teste, 3 meses dos convidados, anual cancelado, sem plano) continuam valendo até nova decisão.
+- **Recursos que o app ainda não tem** aparecem na página com a etiqueta "Em breve", separados do que já funciona (resposta do humano). Nesta rodada a Diretoria constrói a importação CSV/OFX e a exportação.
+- **Regra de acesso:** plano Pessoal libera só o Pessoal; plano Empresarial libera os dois. O código fica pronto e desligado até a cobrança ser ligada (resposta do humano: "Só quando a cobrança ligar").
+- **Ajustes da Diretoria:** "Mais escolhido" virou "Recomendado", porque ainda não há clientes que provem a frase. As contagens da imagem de referência (11K+, 78K+) não entram.
+- **Não autoriza:** publicar a página, os preços ou o app novo, nem ligar a cobrança. Cada um tem pedido próprio. "Cancele quando quiser" e os preços passam pelo Revisor de Conformidade antes do pedido.
