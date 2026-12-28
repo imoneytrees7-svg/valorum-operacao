@@ -238,3 +238,9 @@
 - 2026-12-24T15:23:10Z — Tarefa T-0050: EM_REVISAO → APROVADO
 - 2026-12-24T15:23:11Z — Tarefa T-0050: APROVADO → CONCLUIDO
 - 2026-12-24T15:30:26Z — Página de vendas v4 publicada pelo humano (A-0019, pacote site-ecb8615-v4); conferida no ar pela Diretoria
+- 2026-12-28T13:26:08Z — Tarefa T-0051 criada: Auditoria da aba Empresarial e modo simplificado com botão para o modo avançado (Diretoria)
+- 2026-12-28T13:35:52Z — Tarefa T-0051: PENDENTE → EM_EXECUCAO
+- 2026-12-28T13:35:52Z — Tarefa T-0051: EM_EXECUCAO → EM_REVISAO
+- 2026-12-28T13:42:14Z — Tarefa T-0051: EM_REVISAO → APROVADO
+- 2026-12-28T13:42:14Z — Tarefa T-0051: APROVADO → CONCLUIDO
+- 2026-12-28T13:42:14Z — T-0051: auditoria da aba Empresarial e modo simples com botão para o avançado na branch empresarial-simples (3a854a8); nada publicado

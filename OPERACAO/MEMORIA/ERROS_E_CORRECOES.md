@@ -17,3 +17,8 @@
 - Erro: o prazo de 10 s da consulta à B3 (T-0021) foi escolhido sem medir o servidor real. No teste real, a função passou disso e a consulta foi cancelada.
 - Correção: prazo de 30 s (ba97dd5) e o roteiro do teste real passou a medir o tempo.
 - Lição: prazos de rede devem ser conferidos contra o servidor real antes de virar regra.
+
+## 28/12/2026 — Quebra de linha trocada por script (T-0051)
+- Erro: um script Python gravou dois arquivos do app em modo texto no Windows, trocando LF por CRLF; o diff mostrava 587 linhas mudadas em vez de ~50.
+- Correção: arquivos voltaram a LF antes do commit (diff só com a mudança real).
+- Lição: ao editar código por script no Windows, gravar com `newline=''` (ou em binário) e conferir `git diff --stat` antes de entregar.
