@@ -259,3 +259,11 @@
 - 2026-12-28T14:42:13Z — Tarefa T-0054: EM_EXECUCAO → EM_REVISAO
 - 2026-12-28T14:45:20Z — Tarefa T-0054: EM_REVISAO → APROVADO
 - 2026-12-28T14:45:20Z — Tarefa T-0054: APROVADO → CONCLUIDO
+- 2026-12-28T15:06:57Z — Tarefa T-0055 criada: Análise do ano em linguagem simples e direta (sem a metáfora no texto) (Diretoria)
+- 2026-12-28T15:07:02Z — Tarefa T-0055: PENDENTE → EM_EXECUCAO
+- 2026-12-28T15:07:02Z — Tarefa T-0055: EM_EXECUCAO → EM_REVISAO
+- 2026-12-28T15:10:30Z — Tarefa T-0055: EM_REVISAO → APROVADO
+- 2026-12-28T15:10:30Z — Tarefa T-0055: APROVADO → CONCLUIDO
+- 2026-12-28T15:11:17Z — Tarefa T-0056 criada: Pacote de publicação com a Análise do ano em linguagem simples (Diretoria)
+- 2026-12-28T15:11:18Z — Tarefa T-0056: PENDENTE → EM_EXECUCAO
+- 2026-12-28T15:11:50Z — Tarefa T-0056: EM_EXECUCAO → EM_REVISAO

@@ -370,3 +370,12 @@
 {"em":"2026-12-28T14:45:20Z","tipo":"tarefa_estado","id":"T-0054","de":"EM_REVISAO","para":"APROVADO","por":"Verificador de Realidade"}
 {"em":"2026-12-28T14:45:20Z","tipo":"tarefa_estado","id":"T-0054","de":"APROVADO","para":"CONCLUIDO","por":"diretoria"}
 {"em":"2026-12-28T14:47:46Z","tipo":"aprovacao_decidida","id":"A-0020","decisao":"APROVADO"}
+{"em":"2026-12-28T15:06:57Z","tipo":"tarefa_criada","id":"T-0055","produto":"PRODUTO_001_valorum","fase":"—","responsavel":"Diretoria"}
+{"em":"2026-12-28T15:07:02Z","tipo":"tarefa_estado","id":"T-0055","de":"PENDENTE","para":"EM_EXECUCAO","por":"diretoria"}
+{"em":"2026-12-28T15:07:02Z","tipo":"tarefa_estado","id":"T-0055","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
+{"em":"2026-12-28T15:10:30Z","tipo":"tarefa_estado","id":"T-0055","de":"EM_REVISAO","para":"APROVADO","por":"Revisor de Conformidade BR"}
+{"em":"2026-12-28T15:10:30Z","tipo":"tarefa_estado","id":"T-0055","de":"APROVADO","para":"CONCLUIDO","por":"diretoria"}
+{"em":"2026-12-28T15:11:17Z","tipo":"tarefa_criada","id":"T-0056","produto":"PRODUTO_001_valorum","fase":"—","responsavel":"Diretoria"}
+{"em":"2026-12-28T15:11:18Z","tipo":"tarefa_estado","id":"T-0056","de":"PENDENTE","para":"EM_EXECUCAO","por":"diretoria"}
+{"em":"2026-12-28T15:11:18Z","tipo":"aprovacao_pedida","id":"A-0021","tarefa":"T-0056","acao":"Valorum: publicar na Vercel o pacote C:\\Users\\User\\Documents\\VALORUM\\publicar\\site-aac01bc: só o app (/login) muda, e só nos textos da Análise do ano (T-0055), agora em linguagem simples e direta, sem a metáfora do balde, revisados pelo Revisor de Conformidade BR. As contas não mudam. Código do branch empresarial-simples, 2 commits sobre a versão no ar (2a2e7e0). Página de vendas, política, regras de segurança e banco de dados idênticos ao que está no ar.","escopo":"nenhum"}
+{"em":"2026-12-28T15:11:50Z","tipo":"tarefa_estado","id":"T-0056","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
