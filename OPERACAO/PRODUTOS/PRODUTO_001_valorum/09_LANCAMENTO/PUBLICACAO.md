@@ -20,3 +20,5 @@
 - 2026-12-28T14:48:28.606Z · publicado em produção: https://valorum-dash-i81hfjb4y-imoneytrees7-svg.vercel.app
 - 2026-12-28T14:48:39.451Z · conferência: site serve assets/index-CIk28tdc.js: sim; cabeçalho CSP: sim
 - 2026-12-28T14:50:08Z · conferência no ar pela Diretoria após A-0020 (pedido do humano): 17 de 17 OK — página de vendas, landing.js, entrada.js, lenis.min.js, sw.js, manifesto, /login, /privacidade e os 15 arquivos do app iguais byte a byte ao pacote site-2a2e7e0; app contém Análise do ano e Modo simples; CSP e HSTS; 404; 7 links /login; Entrar abre o login em 1440 e 390 px sem erros nem rolagem lateral; /login abre sem internet
+- 2026-12-28T15:17:01.159Z · prévia gerada: https://valorum-dash-5bfig16ox-imoneytrees7-svg.vercel.app (projeto prj_NOMPQhAjjwlqFMUiQowOtNG9OgnS)
+- 2026-12-28T15:19:12.824Z · parado antes de publicar
