@@ -55,3 +55,26 @@
 
 ## O que não foi visto em tela
 O cadeado do Empresarial e a janela "Ambiente Empresarial" só aparecem com a cobrança ligada. A regra foi testada pela função (`entitlements.test.ts`), e a tela correspondente não foi desenhada no navegador.
+
+## Ajustes depois do parecer (28/12/2026)
+Parecer do Revisor de Código em `GESTAO/TAREFAS/T-0059.md` (PRECISA DE AJUSTES). Commit b844e1d, 222/222 testes, tsc e build OK.
+- **Bloqueante 1:** a planilha neutraliza fórmulas, com apóstrofo antes de `= + - @`, tab e CR. Teste: `=HYPERLINK`, `+1`, `-2`, `@SUM`. Números negativos continuam números.
+- **Bloqueante 2:** uma guarda única (`noExemplo`) cobre checklist, Empresarial e "Criar calendário", que fica desativado. Com o exemplo ligado, "Dados e sincronização" mostra só o aviso, sem Restaurar nem backup. "Sair do exemplo" limpa o aviso de erro.
+- **Recomendados 3 a 7:**
+  - linhas de saldo ficam de fora;
+  - a coluna D/C define o sinal;
+  - a descrição não pega mais "Data Lançamento";
+  - o OFX lê milhar com vírgula decimal;
+  - o arquivo é lido em UTF-8 estrito ou em Windows-1252;
+  - a prévia permite desmarcar itens.
+- **Recomendado 8:** no app instalado, o CSV sai pelo compartilhar (`exportarTexto`) e o botão de imprimir não aparece.
+- **Opcionais feitos:**
+  - data impossível é recusada;
+  - "1.234" é lido como 1234;
+  - o mesmo arquivo pode ser escolhido de novo.
+- **Opcionais não feitos:** repetido movido ou renomeado; aviso flutuante e tema escuro na impressão; escolha de anúncios por conta.
+- **Conferido no navegador** (harness, Edge):
+  - com o exemplo, "Criar calendário" fica desativado e a janela de dados mostra só o aviso;
+  - um extrato em Windows-1252 com saldo, D/C e uma fórmula mostrou 3 itens. Um foi desmarcado e 2 foram importados: Farmácia como saída, com o acento certo, e "Pix =HYPERLINK" exportado como texto;
+  - nenhum erro de página.
+- Captura: `capturas-planos/9-previa-desmarcar.png`.

@@ -65,3 +65,13 @@ Respostas do titular às perguntas da Diretoria:
 3. **"Recomendado"** no plano do meio.
 4. **Itens "Em breve"** numa página com preços.
 5. **"Solicitar convite"** como botão de uma página de preços com a assinatura ainda fechada.
+
+## Ajustes depois do parecer (28/12/2026)
+Parecer do Revisor de Conformidade BR em `GESTAO/TAREFAS/T-0057.md`. Decisões do titular na D-029.
+- **Bloqueante 1 (cancelamento):** o selo virou "Sem fidelidade". A nota diz: renovação automática com aviso, cancelar a renovação sem multa, no semestral e no anual acesso até o fim do período pago sem devolução proporcional, e desistência em 7 dias com todo o valor de volta. Semestral = anual (D-029). A redação ainda vai para o advogado.
+- **Bloqueante 2 (Enterprise e Private):** os dois aparecem "Em breve", sem preço, com "Avise-me" (mailto). Não entram no cálculo do "Economize até".
+- **Bloqueante 3 (importar e exportar):** mantidos com ✓ porque o app novo já os tem (b844e1d). **Condição:** a página só vai ao ar no mesmo pacote do app novo ou depois dele (mapa, linhas P5 e P6).
+- **Bloqueante 4 (Planejador):** saiu como diferencial pago.
+- **Bloqueante 5 (rodapé):** **continua aberto.** O titular ou o advogado precisa decidir o endereço físico e o link dos Termos de Uso.
+- **Recomendados:** valor cobrado de uma vez em texto ("Cobrança única de R$ 924 a cada 12 meses. No plano mensal: R$ 97/mês."), sem preço riscado; "podem mudar até lá; vale o preço mostrado no momento da contratação"; Pessoal no nível Patrimônio Pro em todos os cartões; "impressão ou PDF pelo navegador"; "Histórico de alterações"; Essencial com "Auditoria e projeções"; Corporate com "Vários usuários"; afirmações P1 a P11 no `MAPA_DE_AFIRMACOES.md`.
+- **Conferência:** Edge em 1440 e 390 px, sem rolagem lateral e sem erro de script (só o 404 do favicon, servido pelo app no site real); abas pelo teclado funcionam; sem JavaScript aparece o aviso.

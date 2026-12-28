@@ -107,9 +107,9 @@ h1 { font: 700 clamp(30px, 5vw, 54px)/1.05 var(--font-display); text-transform: 
 .card-desc { margin-top: 10px; color: var(--muted-d); font-size: 14px; min-height: 44px; }
 .price { margin-top: 22px; }
 .price-val { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; font: 700 clamp(34px, 3.4vw, 44px)/1.05 var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.price-val--breve { font-size: clamp(24px, 2.4vw, 30px); color: var(--soft-d); }
 .price-val small { font-size: 15px; font-weight: 500; color: var(--muted-d); }
-.cheio { font: 600 14px/1 var(--font-display); color: var(--gold); }
-.cheio:empty { display: none; }
+.periodo { margin-top: 8px; font-size: 13px; line-height: 1.45; color: var(--soft-d); min-height: 38px; }
 .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; min-height: 28px; }
 .pill { display: inline-flex; align-items: center; min-height: 28px; padding: 3px 10px; border-radius: 6px; font-size: 13px; color: var(--gold-hi); background: rgba(199,170,112,.12); }
 .cta { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; margin-top: 24px; border-radius: 12px; text-decoration: none; font: 700 14px/1 var(--font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--navy); background: linear-gradient(135deg, var(--gold-hi) 0%, var(--gold) 55%, #b9995e 100%); box-shadow: 0 10px 30px -12px rgba(199,170,112,.55); transition: filter .25s, background .25s; }
@@ -202,14 +202,14 @@ h1 { font: 700 clamp(30px, 5vw, 54px)/1.05 var(--font-display); text-transform: 
     <div class="wrap">
       <p class="eyebrow">Planos Valorum</p>
       <h1 id="titulo">Escolha o plano para o seu momento</h1>
-      <p class="lede">As assinaturas ainda não estão abertas. Os valores abaixo são os previstos para a abertura. Hoje o acesso à Valorum é por convite.</p>
+      <p class="lede">As assinaturas ainda não estão abertas. Os valores abaixo são os previstos para a abertura e podem mudar até lá; vale o preço mostrado no momento da contratação. Hoje o acesso à Valorum é por convite.</p>
 
       <div class="seg" role="tablist" aria-label="Tipo de plano">
         <span class="seg-pill" aria-hidden="true"></span>
         <button role="tab" id="tab-pessoal" aria-controls="painel-pessoal" aria-selected="true" data-seg="pessoal">Pessoal</button>
         <button role="tab" id="tab-empresarial" aria-controls="painel-empresarial" aria-selected="false" tabindex="-1" data-seg="empresarial">Empresarial</button>
       </div>
-      <p class="seg-note">Planos <b>Empresariais</b> incluem acesso integral ao ambiente Pessoal.</p>
+      <p class="seg-note">Planos <b>Empresariais</b> incluem o ambiente Pessoal, no nível Patrimônio Pro.</p>
     </div>
   </section>
 
@@ -224,7 +224,7 @@ h1 { font: 700 clamp(30px, 5vw, 54px)/1.05 var(--font-display); text-transform: 
       <ul class="seals" aria-label="Como a Valorum funciona">
         <li class="seal"><i aria-hidden="true"><svg class="ico"><use href="#i-ok"/></svg></i>Cópia local criptografada</li>
         <li class="seal"><i aria-hidden="true"><svg class="ico"><use href="#i-ok"/></svg></i>Online e offline</li>
-        <li class="seal"><i aria-hidden="true"><svg class="ico"><use href="#i-ok"/></svg></i>Cancele quando quiser</li>
+        <li class="seal"><i aria-hidden="true"><svg class="ico"><use href="#i-ok"/></svg></i>Sem fidelidade</li>
       </ul>
       <p class="bar-right" id="economia" aria-live="polite"></p>
     </div>
@@ -236,8 +236,9 @@ h1 { font: 700 clamp(30px, 5vw, 54px)/1.05 var(--font-display); text-transform: 
       <div class="panel" id="painel-empresarial" role="tabpanel" aria-labelledby="tab-empresarial" hidden><div class="grid"></div></div>
       <noscript><p class="noscript">Para ver os planos e os preços, ative o JavaScript do navegador.</p></noscript>
       <div class="notes">
-        <p>Valores por mês. No semestral e no anual, a cobrança é do período inteiro. Nada muda agora para quem já usa a Valorum por convite.</p>
-        <p>Itens marcados "Em breve" ainda não estão no app.</p>
+        <p>Valores por mês. No semestral e no anual, a cobrança é única, do período inteiro. Nada muda agora para quem já usa a Valorum por convite.</p>
+        <p>Sem fidelidade: a assinatura renova sozinha ao fim de cada período, com aviso antes da cobrança, e você pode cancelar a renovação quando quiser, sem multa. No semestral e no anual, quem cancela continua com acesso até o fim do período já pago, sem devolução proporcional. Nos primeiros 7 dias depois da contratação, dá para desistir e receber todo o valor de volta.</p>
+        <p>Itens marcados "Em breve" ainda não estão no app e não fazem parte do preço. Planos marcados "Em breve" ainda não têm preço.</p>
         <p>A Valorum não é banco nem instituição financeira, não administra recursos e não faz recomendação de investimento.</p>
       </div>
     </div>

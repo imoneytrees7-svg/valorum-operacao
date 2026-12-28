@@ -74,6 +74,24 @@
 | I3 | Telas reais do app com valores de exemplo: visão geral e consolidado, com o rótulo "Tela do app com valores de exemplo" | Fixado 1, carrossel Metas de 2027 | `instagram/telas/` (capturas com dados fictícios); imagens conferidas em 22/12/2026: sem meta de 35%, sem "Quantidade a comprar", sem planejador | — | Sim | OK. Qualquer outra tela (ex.: cartões) precisa de revisão própria antes do uso |
 | I4 | "As dúvidas mais comuns viram post nas próximas semanas" | Story de 27/12/2026 (era 03/01, mudança de T-0031) | Compromisso editorial; calendário prevê 09/01 e 23/01 | — | — | OK. Cumprir no calendário |
 
+## Página de Planos (incluídas em 28/12/2026, T-0057, parecer do Revisor de Conformidade BR)
+Página `06_MARKETING/landing-v4/planos.html` + `planos.js`, **não publicada**. "App novo" = branch `empresarial-simples` (b844e1d), também não publicado.
+| # | Afirmação | Onde | Fonte | Site no ar | App novo | Status |
+|---|---|---|---|---|---|---|
+| P1 | Preços por mês e totais do período (Essencial, Patrimônio Pro, Business, Corporate) e "Economize até N%" | Cartões, barra | D-028; desconto arredondado para baixo em `planos.js`; conferidos à mão pelo revisor | — | — | OK. Valores "previstos", podem mudar até a abertura |
+| P2 | "Sem fidelidade"; renovação automática com aviso; cancelar a renovação sem multa; no semestral e no anual, acesso até o fim do período pago, sem devolução proporcional; desistência em 7 dias com todo o valor de volta | Selo e notas | D-021, D-023, D-029 (semestral igual ao anual); CDC art. 49 | — | — | PENDENTE de advogado (redação), antes de publicar |
+| P3 | Private e Enterprise "Em breve", sem preço | Cartões | D-029 | — | — | OK. Itens "Em breve" não fazem parte do preço |
+| P4 | Planos Empresariais incluem o ambiente Pessoal no nível Patrimônio Pro | Nota e cartões | D-029 | Sim (hoje todos veem tudo) | Sim | OK. Os níveis ainda não são separados no app (regra desligada) |
+| P5 | Importação de extratos (CSV e OFX) | Essencial | `src/lib/extrato.ts`, `MesFerramentas.tsx` | **Não** | Sim | Só publicar a página junto com o app novo ou depois dele |
+| P6 | Exportação do mês: planilha (CSV) e impressão ou PDF pelo navegador | Patrimônio Pro, Corporate | `src/lib/exportar.ts`; no app instalado a impressão não aparece | **Não** | Sim | Mesma condição da P5 |
+| P7 | Modo simples e avançado, contas a pagar e receber, projeção 7/15/30, runway, CAC/LTV/ROAS, margem, simulador | Business, Corporate | `BizMonthView.tsx`, `bizModo.ts` | Sim | Sim | OK |
+| P8 | Patrimônio, termômetro, auditoria e projeções com simulador | Patrimônio Pro | Seções do app | Sim | Sim | OK |
+| P9 | "Recomendado" no plano do meio | Cartões | Opinião declarada da Valorum, sem dado de clientes | — | — | OK (parecer: aceitável) |
+| P10 | "Não é banco nem instituição financeira, não administra recursos e não faz recomendação de investimento" | Notas | Mesma afirmação da linha 3 | Sim | Sim | Segue o status da linha 3 (PENDENTE de advogado) |
+| P11 | O Planejador de renda e aportes **não** aparece como diferencial pago | — | D-029 (risco CVM, linha 3) | — | — | Só volta com parecer do advogado |
+
+**Pendente antes de publicar a página (decisão do titular ou advogado):** endereço físico e link para os Termos de Uso no rodapé (Decreto 7.962/2013, art. 2º). A D-013 dispensou isso porque a página não vendia; agora há preços.
+
 ## Afirmações retiradas ou ajustadas
 | Original (v2) | Motivo | Agora |
 |---|---|---|

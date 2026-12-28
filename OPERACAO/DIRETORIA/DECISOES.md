@@ -182,3 +182,12 @@
 - **Regra de acesso:** plano Pessoal libera só o Pessoal; plano Empresarial libera os dois. O código fica pronto e desligado até a cobrança ser ligada (resposta do humano: "Só quando a cobrança ligar").
 - **Ajustes da Diretoria:** "Mais escolhido" virou "Recomendado", porque ainda não há clientes que provem a frase. As contagens da imagem de referência (11K+, 78K+) não entram.
 - **Não autoriza:** publicar a página, os preços ou o app novo, nem ligar a cobrança. Cada um tem pedido próprio. "Cancele quando quiser" e os preços passam pelo Revisor de Conformidade antes do pedido.
+
+## D-029 — Ajustes da página de Planos depois do parecer de conformidade (28/12/2026)
+- **Data:** 2026-12-28 · **Status:** APROVADA para construir (não para publicar) · **Decidido por:** humano (no chat, respondendo às 4 perguntas da Diretoria sobre o parecer da T-0057)
+- **Semestral:** mesma regra do anual. Renova sozinho com aviso antes da cobrança; quem cancela fica com acesso até o fim dos 6 meses, sem devolução proporcional; desistência em 7 dias com devolução total. Completa a D-021 e a D-023.
+- **Enterprise e Private:** aparecem como "Em breve", sem preço, com o botão "Avise-me" (abre o e-mail), até os diferenciais existirem. Os preços da D-028 ficam guardados para quando isso acontecer.
+- **Planejador de renda e aportes:** sai como diferencial pago até o parecer do advogado (risco CVM, linha 3 do mapa de afirmações).
+- **Ambiente Pessoal nos planos Empresariais:** nível Patrimônio Pro.
+- **Ajustes da Diretoria pelo parecer:** selo "Sem fidelidade" no lugar de "Cancele quando quiser"; preço do mensal em texto comum, sem riscado; valor cobrado de uma vez visível; "valores podem mudar até a abertura"; "Histórico de alterações" no lugar de "Histórico auditável".
+- **Continua pendente para publicar:** endereço físico e link dos Termos no rodapé (Decreto 7.962) e parecer do advogado sobre a redação do cancelamento. A página só pode ir ao ar junto com o app novo (importação e exportação).

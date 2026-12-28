@@ -32,3 +32,14 @@ O teste grátis (`trialing`) vale como ativo. Para quem está com pagamento atra
 - **A trava do app é só de tela.** A proteção real dos dados empresariais é a política do banco do rascunho. Aplicá-la exige um pedido próprio e acesso ao Supabase, que a Diretoria não tem.
 - **Os recursos por nível de plano ainda não são controlados.** Por exemplo, o Essencial não teria Patrimônio. Hoje a regra separa só Pessoal e Empresarial.
 - **Quem fica sem plano:** a regra da D-023/D-024 (lança só entradas e saídas, mas continua vendo e exportando os dados) não está implementada.
+
+## Ajustes depois do parecer (28/12/2026)
+Parecer do Revisor de Código em `GESTAO/TAREFAS/T-0058.md` (APROVADO COM RESSALVAS). Commit b844e1d.
+- **SQL (bloqueante para aplicar):** a trava agora vale só para inserir e alterar `biz_months`/`biz_kpis`. Leitura e exclusão seguem livres para o dono (D-023/D-024, LGPD), e o sync não vê leitura vazia como conflito.
+- **Função:** usa `auth.uid()` em vez de receber um id, sem execução para `public`/`anon`, chamada como `(select ...)`. Fica fechada se faltar a linha `cobranca_ligada` e lê o valor jsonb sem cast frágil. Há também checagem de coerência entre escopo e nível.
+- **Janela do plano:** o texto passou a ser "Para usar o Empresarial, é preciso um plano Empresarial ativo.", e o link https completo abre por `openExternal`, que funciona no app instalado.
+- **Pendências anotadas no próprio SQL, para antes de ligar:**
+  - pular `biz_*` no sync ou tratar o 403 por registro;
+  - ligar a origem da assinatura, hoje `null`;
+  - separar os recursos por nível do plano.
+- O rascunho continua **não aplicado**.

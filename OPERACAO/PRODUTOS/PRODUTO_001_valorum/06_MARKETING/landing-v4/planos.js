@@ -5,6 +5,7 @@
    Preço = valor por mês em reais, em cada ciclo.
    Itens: ['sim', texto] já funciona no app · ['breve', texto] ainda não existe (etiqueta "Em breve")
           ['nao', texto] não incluído neste plano.
+   emBreve: true = plano ainda sem preço (os diferenciais não existem); cartão sem valor e botão Avise-me (D-029).
    Regra (CDC): só marcar 'sim' o que o app já faz. Mudança de preço exige decisão do titular
    em DIRETORIA/DECISOES.md e pedido de aprovação próprio para publicar.
    ========================================================= */
@@ -19,7 +20,7 @@ var PLANOS_CONFIG = {
         ['sim', 'Online e offline, com cópia local criptografada'],
         ['sim', 'Importação de extratos (CSV e OFX)'],
         ['nao', 'Patrimônio e investimentos'],
-        ['nao', 'Auditoria e projeções de cenários'],
+        ['nao', 'Auditoria e projeções'],
         ['nao', 'Ambiente Empresarial']
       ] },
     { id: 'pro', nome: 'Patrimônio Pro', desc: 'Para acompanhar o mês e o patrimônio no mesmo lugar.', destaque: true,
@@ -29,14 +30,15 @@ var PLANOS_CONFIG = {
         ['sim', 'Patrimônio e investimentos: ações, FIIs, renda fixa, proventos e alertas'],
         ['sim', 'Termômetro de saúde financeira'],
         ['sim', 'Auditoria e projeções, com simulador de inflação e retorno'],
-        ['sim', 'Exportação do mês em PDF e planilha (CSV)'],
+        ['sim', 'Exportação do mês: planilha (CSV) e impressão ou PDF pelo navegador'],
         ['nao', 'Ambiente Empresarial']
       ] },
-    { id: 'private', nome: 'Private', desc: 'Para planejamento patrimonial mais detalhado.',
+    /* Private sem preço até existir diferencial (D-029). Preço previsto na D-028: 89 | 79 | 69.
+       O Planejador de renda e aportes saiu como diferencial pago até o parecer do advogado (risco CVM). */
+    { id: 'private', nome: 'Private', desc: 'Para planejamento patrimonial mais detalhado.', emBreve: true,
       preco: { mensal: 89, semestral: 79, anual: 69 },
       itens: [
         ['sim', 'Tudo do Patrimônio Pro'],
-        ['sim', 'Planejador de renda e aportes'],
         ['breve', 'Vários cenários de projeção patrimonial'],
         ['breve', 'Suporte prioritário'],
         ['nao', 'Ambiente Empresarial']
@@ -46,7 +48,7 @@ var PLANOS_CONFIG = {
     { id: 'business', nome: 'Business', desc: 'Para MEI, autônomos e pequenas operações.',
       preco: { mensal: 97, semestral: 87, anual: 77 },
       itens: [
-        ['sim', 'Ambiente Pessoal completo incluído (Patrimônio Pro)'],
+        ['sim', 'Ambiente Pessoal incluído, no nível Patrimônio Pro'],
         ['sim', 'Modo simples e modo avançado'],
         ['sim', 'Contas a pagar e a receber'],
         ['sim', 'Contas bancárias da empresa'],
@@ -59,22 +61,23 @@ var PLANOS_CONFIG = {
       preco: { mensal: 167, semestral: 147, anual: 129 },
       itens: [
         ['sim', 'Tudo do Business'],
-        ['sim', 'Ambiente Pessoal completo incluído'],
+        ['sim', 'Ambiente Pessoal incluído, no nível Patrimônio Pro'],
         ['sim', 'Escala: CAC e LTV, ROAS e resultado dos anúncios'],
         ['sim', 'Margem de contribuição por produto ou serviço'],
         ['sim', 'Simulador de cenários (e se?)'],
-        ['sim', 'Exportação do mês da empresa em PDF e planilha (CSV)'],
+        ['sim', 'Exportação do mês da empresa: planilha (CSV) e impressão ou PDF pelo navegador'],
         ['nao', 'Várias unidades ou holdings'],
-        ['nao', 'Permissões personalizadas de equipe']
+        ['nao', 'Vários usuários']
       ] },
-    { id: 'enterprise', nome: 'Enterprise', desc: 'Para operações com várias unidades e equipes.',
+    /* Enterprise sem preço até existir diferencial (D-029). Preço previsto na D-028: 297 | 267 | 237. */
+    { id: 'enterprise', nome: 'Enterprise', desc: 'Em desenvolvimento: para empresas que vão precisar de mais de um CNPJ ou usuário.', emBreve: true,
       preco: { mensal: 297, semestral: 267, anual: 237 },
       itens: [
         ['sim', 'Tudo do Corporate'],
-        ['sim', 'Ambiente Pessoal completo incluído'],
+        ['sim', 'Ambiente Pessoal incluído, no nível Patrimônio Pro'],
         ['breve', 'Várias unidades e CNPJs'],
         ['breve', 'Vários usuários com níveis de permissão'],
-        ['breve', 'Histórico auditável']
+        ['breve', 'Histórico de alterações']
       ] }
   ]
 };
@@ -120,20 +123,40 @@ var PLANOS_CONFIG = {
     var head = el('div', 'card-head');
     var h = el('h2', null, plano.nome); h.id = 'nome-' + plano.id; head.appendChild(h);
     if (plano.destaque) head.appendChild(el('span', 'tag', 'Recomendado'));
+    if (plano.emBreve) head.appendChild(el('span', 'tag', 'Em breve'));
     c.appendChild(head);
     c.appendChild(el('p', 'card-desc', plano.desc));
+    if (plano.emBreve) {
+      var pb = el('div', 'price');
+      pb.appendChild(el('p', 'price-val price-val--breve', 'Sem preço ainda'));
+      pb.appendChild(el('p', 'periodo', 'O preço só será definido quando os recursos abaixo estiverem prontos.'));
+      c.appendChild(pb);
+      var av = el('a', 'cta cta--ghost', 'Avise-me');
+      av.href = 'mailto:valorumdash@gmail.com?subject=' + encodeURIComponent('Quero ser avisado: plano ' + plano.nome);
+      c.appendChild(av);
+      c.appendChild(el('p', 'cta-note', 'Abre o seu e-mail. Respondemos quando o plano estiver pronto.'));
+      c.appendChild(listaItens(plano));
+      c._plano = plano;
+      return c;
+    }
     var price = el('div', 'price');
     var linha = el('p', 'price-val');
     var num = el('span', 'num'); num.dataset.valor = '0';
     linha.appendChild(num); linha.appendChild(el('small', null, '/mês'));
-    var cheio = el('s', 'cheio'); cheio.setAttribute('aria-label', 'valor do plano mensal'); linha.appendChild(cheio);
     price.appendChild(linha);
+    price.appendChild(el('p', 'periodo'));
     price.appendChild(el('div', 'pills'));
     c.appendChild(price);
     var cta = el('a', 'cta' + (plano.destaque ? '' : ' cta--ghost'), 'Solicitar convite'); cta.href = '/login';
     c.appendChild(cta);
     c.appendChild(el('p', 'cta-note', 'Assinaturas em breve. Hoje o acesso é por convite.'));
-    c.appendChild(el('h3', null, 'O que está incluído'));
+    c.appendChild(listaItens(plano));
+    c._plano = plano;
+    return c;
+  }
+  function listaItens(plano) {
+    var frag = document.createDocumentFragment();
+    frag.appendChild(el('h3', null, plano.emBreve ? 'O que está previsto' : 'O que está incluído'));
     var ul = el('ul', 'inc');
     plano.itens.forEach(function (it) {
       var li = el('li', it[0]);
@@ -144,9 +167,8 @@ var PLANOS_CONFIG = {
       if (it[0] === 'breve') t.appendChild(el('span', 'soon soon--item', 'Em breve'));
       li.appendChild(t); ul.appendChild(li);
     });
-    c.appendChild(ul);
-    c._plano = plano;
-    return c;
+    frag.appendChild(ul);
+    return frag;
   }
   ['pessoal', 'empresarial'].forEach(function (seg) {
     var grid = document.querySelector('#painel-' + seg + ' .grid');
@@ -198,20 +220,19 @@ var PLANOS_CONFIG = {
     requestAnimationFrame(passo);
   }
   function precos(card) {
+    if (card._plano.emBreve) return;
     var p = card._plano.preco, c = estado.ciclo, v = p[c];
     contar(card.querySelector('.num'), v);
-    var cheio = card.querySelector('.cheio');
-    cheio.textContent = c === 'mensal' ? '' : reais(p.mensal);
+    /* Valor cobrado de uma vez em texto normal, sem preço riscado (parecer T-0057, itens 6 e 7). */
+    card.querySelector('.periodo').textContent = c === 'mensal'
+      ? 'Cobrado todo mês.'
+      : 'Cobrança única de ' + reais(v * MESES[c]) + (c === 'anual' ? ' a cada 12 meses.' : ' a cada 6 meses.') + ' No plano mensal: ' + reais(p.mensal) + '/mês.';
     var pills = card.querySelector('.pills'); pills.innerHTML = '';
     var pill = function (txt) { pills.appendChild(el('span', 'pill', txt)); };
-    if (c === 'mensal') pill('Cobrança mensal');
-    else {
-      pill(reais(v * MESES[c]) + (c === 'anual' ? ' por ano' : ' a cada 6 meses'));
-      var d = desconto(p, c); if (d) pill(d + '% a menos');
-    }
+    if (c !== 'mensal') { var d = desconto(p, c); if (d) pill(d + '% a menos que o mensal'); }
   }
   function textoEconomia() {
-    var planos = PLANOS_CONFIG[estado.seg];
+    var planos = PLANOS_CONFIG[estado.seg].filter(function (p) { return !p.emBreve; });
     var max = function (c) { return planos.reduce(function (m, p) { return Math.max(m, desconto(p.preco, c)); }, 0); };
     if (estado.ciclo === 'mensal') return 'Economize até ' + max('anual') + '% no anual';
     return 'Economize até ' + max(estado.ciclo) + '% no ' + NOME_CICLO[estado.ciclo];
