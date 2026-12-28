@@ -393,3 +393,7 @@
 {"em":"2026-12-28T16:22:53Z","tipo":"tarefa_estado","id":"T-0059","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
 {"em":"2026-12-28T17:08:39Z","tipo":"tarefa_estado","id":"T-0057","de":"EM_REVISAO","para":"APROVADO","por":"Revisor de Conformidade BR"}
 {"em":"2026-12-28T17:08:39Z","tipo":"tarefa_estado","id":"T-0057","de":"APROVADO","para":"CONCLUIDO","por":"diretoria"}
+{"em":"2026-12-28T17:10:43Z","tipo":"tarefa_estado","id":"T-0058","de":"EM_REVISAO","para":"APROVADO","por":"Revisor de Código"}
+{"em":"2026-12-28T17:10:43Z","tipo":"tarefa_estado","id":"T-0058","de":"APROVADO","para":"CONCLUIDO","por":"diretoria"}
+{"em":"2026-12-28T17:10:43Z","tipo":"tarefa_estado","id":"T-0059","de":"EM_REVISAO","para":"APROVADO","por":"Revisor de Código"}
+{"em":"2026-12-28T17:10:43Z","tipo":"tarefa_estado","id":"T-0059","de":"APROVADO","para":"CONCLUIDO","por":"diretoria"}
