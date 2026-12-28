@@ -28,6 +28,7 @@ const legalPages=['index.html','privacidade.html'].map(f=>path.join(PKG,'.vercel
 if(fs.existsSync(path.join(PKG,'.vercel','output','static','login.html'))&&legalPages.some(f=>/data-pendente=/.test(fs.readFileSync(f,'utf8'))))stop('a página de vendas ainda tem pendências legais (veja os campos "a informar" e "Pendente" no rodapé e na política de privacidade).');
 if(PEDIDO==='A-0005'&&!PKG.endsWith('valorum-ba97dd5'))stop('o pedido A-0005 autoriza só o pacote valorum-ba97dd5.');
 if(PEDIDO==='A-0020'&&!PKG.endsWith('site-2a2e7e0'))stop('o pedido A-0020 autoriza só o pacote site-2a2e7e0.');
+if(PKG.endsWith('site-2a2e7e0')&&PEDIDO!=='A-0020')stop('o pacote site-2a2e7e0 só pode ser publicado com o pedido A-0020.');
 if(PEDIDO==='A-0019'&&!PKG.endsWith('site-ecb8615-v4'))stop('o pedido A-0019 autoriza só o pacote site-ecb8615-v4.');
 if(PEDIDO==='A-0009'&&!PKG.endsWith('site-ecb8615-v2'))stop('o pedido A-0009 autoriza só o pacote site-ecb8615-v2.');
 if(PEDIDO==='A-0008'&&!PKG.endsWith('site-ecb8615'))stop('o pedido A-0008 autoriza só o pacote site-ecb8615.');

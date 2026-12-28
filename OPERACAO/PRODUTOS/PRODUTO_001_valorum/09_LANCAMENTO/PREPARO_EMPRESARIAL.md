@@ -9,7 +9,7 @@ Em 28/12/2026 o titular escreveu: "Sim, prepare o pacote de publicação".
 
 | Parte | Origem | Comparado com o que está no ar (site-ecb8615-v4) |
 |---|---|---|
-| App (`/login`) | worktree `empresarial-simples`, commit 2a2e7e0. São 9 commits (T-0051 a T-0053) sobre a versão no ar, 0a55b3d (`candidata`) | **Muda**, como descrito abaixo |
+| App (`/login`) | worktree `empresarial-simples`, commit 2a2e7e0. São 8 commits (T-0051 a T-0053) sobre a versão no ar, 0a55b3d (`candidata`) | **Muda**, como descrito abaixo |
 | Página de vendas (`/`), `landing.js`, `entrada.js`, `lenis.min.js` | `06_MARKETING/landing-v4` | Iguais, byte a byte |
 | Política (`/privacidade`) | `06_MARKETING/landing/privacidade.html` | Igual, byte a byte |
 | Regras de segurança e cabeçalhos (`config.json`) | gerado pelo `montar-site.mjs` | Igual, byte a byte |
