@@ -31,7 +31,7 @@ Pedido do titular: "Corrija os erros do modo avançado e deixe abrir no modo sim
 | 1. Simulador e tabela de anúncios davam dois "resultados de hoje" diferentes | O simulador agora diz "Resultado ao longo da vida dos clientes (LTV), hoje" e explica que é diferente da tabela, que usa o ROAS informado e só a venda imediata. "Novo ROAS" virou "Retorno na vida (LTV ÷ CAC)". |
 | 2. Farol da reserva vermelho quando falta custo fixo | Fica cinza, com o rótulo "Sem dados". |
 | 3. "—" verde quando falta custo fixo | O ícone e o número ficam cinzas. |
-| 4. O modo escolhido fica gravado no aparelho | O app abre no modo simples. Se a pessoa escolher o avançado, o aparelho lembra a escolha e volta a abrir no avançado. **Falta o humano confirmar** se prefere isso ou abrir sempre no simples; mudar é simples. |
+| 4. O modo escolhido fica gravado no aparelho | O app abre no modo simples. Se a pessoa escolher o avançado, o aparelho lembra a escolha e volta a abrir no avançado. **Decisão do humano (28/12):** "Ao cadastrar abrir no modo simples, se a pessoa escolher o modo avançado fica salvo, mas podendo alternar nos modos a qualquer momento". É o comportamento atual; o código fica como está. |
 | 5 a 8 (detalhes menores) | Anotados para depois, sem mudança: o cartão "Já Recebido e Pago" mostra a diferença, "Fluxo 30d" conta só o prazo de 30 dias, "mês preenchido" tem critério diferente nos dois modos, e há nomes internos antigos. |
 
 typecheck OK; `npm test` 185/185 (já com os 9 testes da T-0053); `npm run build` OK.

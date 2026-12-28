@@ -166,3 +166,8 @@
   - nenhum arquivo acima de 20 MB.
   - Os repositórios têm dados da empresa (CNPJ, e-mail), por isso precisam ser privados.
 - **Numeração:** as 4 respostas pendentes da cobrança passam a ser a D-026.
+
+## D-027 — Modo da aba Empresarial (28/12/2026)
+- **Decisão do humano:** "Ao cadastrar abrir no modo simples, se a pessoa escolher o modo avançado fica salvo, mas podendo alternar nos modos a qualquer momento".
+- **Efeito:** a aba Empresarial abre no modo simples. A escolha do modo avançado fica gravada no aparelho, e o botão de alternar continua disponível. É o comportamento atual do branch `empresarial-simples` (T-0051/T-0052), então o código não muda.
+- (O número D-026 está reservado para as 4 respostas pendentes da cobrança.)

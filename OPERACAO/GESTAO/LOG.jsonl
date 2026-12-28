@@ -361,3 +361,5 @@
 {"em":"2026-12-28T14:14:01Z","tipo":"tarefa_criada","id":"T-0053","produto":"PRODUTO_001_valorum","fase":"—","responsavel":"Diretoria"}
 {"em":"2026-12-28T14:14:26Z","tipo":"tarefa_estado","id":"T-0053","de":"PENDENTE","para":"EM_EXECUCAO","por":"diretoria"}
 {"em":"2026-12-28T14:14:27Z","tipo":"tarefa_estado","id":"T-0053","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
+{"em":"2026-12-28T14:28:30Z","tipo":"tarefa_estado","id":"T-0053","de":"EM_REVISAO","para":"APROVADO","por":"Revisor de Código"}
+{"em":"2026-12-28T14:28:30Z","tipo":"tarefa_estado","id":"T-0053","de":"APROVADO","para":"CONCLUIDO","por":"diretoria"}
