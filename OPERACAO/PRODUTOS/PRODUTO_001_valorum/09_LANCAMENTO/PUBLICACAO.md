@@ -22,3 +22,7 @@
 - 2026-12-28T14:50:08Z · conferência no ar pela Diretoria após A-0020 (pedido do humano): 17 de 17 OK — página de vendas, landing.js, entrada.js, lenis.min.js, sw.js, manifesto, /login, /privacidade e os 15 arquivos do app iguais byte a byte ao pacote site-2a2e7e0; app contém Análise do ano e Modo simples; CSP e HSTS; 404; 7 links /login; Entrar abre o login em 1440 e 390 px sem erros nem rolagem lateral; /login abre sem internet
 - 2026-12-28T15:17:01.159Z · prévia gerada: https://valorum-dash-5bfig16ox-imoneytrees7-svg.vercel.app (projeto prj_NOMPQhAjjwlqFMUiQowOtNG9OgnS)
 - 2026-12-28T15:19:12.824Z · parado antes de publicar
+- 2026-12-28T15:20:29.363Z · prévia gerada: https://valorum-dash-k12oxgej1-imoneytrees7-svg.vercel.app (projeto prj_NOMPQhAjjwlqFMUiQowOtNG9OgnS)
+- 2026-12-28T15:21:36.509Z · publicado em produção: https://valorum-dash-j5fcxk0p9-imoneytrees7-svg.vercel.app
+- 2026-12-28T15:21:37.262Z · conferência: site serve assets/index-CLnAwYwI.js: sim; cabeçalho CSP: sim
+- 2026-12-28T15:23:15Z · conferência no ar pela Diretoria após A-0021 (pedido do humano): 17 de 17 OK — página de vendas, landing.js, entrada.js, lenis.min.js, sw.js, manifesto, /login, /privacidade e os 15 arquivos do app iguais byte a byte ao pacote site-aac01bc; app contém Análise do ano, Modo simples e os textos novos ("Você recebeu", Desperdícios, Custo de vida), sem "balde" no texto (torneira/ralos só como chaves internas); CSP e HSTS; 404; 7 links /login; Entrar abre o login em 1440 e 390 px sem erros nem rolagem lateral; /login abre sem internet
