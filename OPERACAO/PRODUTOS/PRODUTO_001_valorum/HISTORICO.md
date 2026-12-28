@@ -244,3 +244,11 @@
 - 2026-12-28T13:42:14Z — Tarefa T-0051: EM_REVISAO → APROVADO
 - 2026-12-28T13:42:14Z — Tarefa T-0051: APROVADO → CONCLUIDO
 - 2026-12-28T13:42:14Z — T-0051: auditoria da aba Empresarial e modo simples com botão para o avançado na branch empresarial-simples (3a854a8); nada publicado
+- 2026-12-28T13:51:31Z — Tarefa T-0052 criada: Corrigir os cálculos e rótulos do modo avançado da aba Empresarial; abrir no modo simples (Diretoria)
+- 2026-12-28T13:51:32Z — Tarefa T-0052: PENDENTE → EM_EXECUCAO
+- 2026-12-28T13:56:55Z — Tarefa T-0052: EM_EXECUCAO → EM_REVISAO
+- 2026-12-28T14:13:55Z — Tarefa T-0052: EM_REVISAO → APROVADO
+- 2026-12-28T14:13:55Z — Tarefa T-0052: APROVADO → CONCLUIDO
+- 2026-12-28T14:14:01Z — Tarefa T-0053 criada: Análise do ano em dezembro (pessoal e empresarial) com motor de gargalos (Diretoria)
+- 2026-12-28T14:14:26Z — Tarefa T-0053: PENDENTE → EM_EXECUCAO
+- 2026-12-28T14:14:27Z — Tarefa T-0053: EM_EXECUCAO → EM_REVISAO

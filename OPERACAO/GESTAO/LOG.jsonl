@@ -353,3 +353,11 @@
 {"em":"2026-12-28T13:35:52Z","tipo":"tarefa_estado","id":"T-0051","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
 {"em":"2026-12-28T13:42:14Z","tipo":"tarefa_estado","id":"T-0051","de":"EM_REVISAO","para":"APROVADO","por":"Revisor de Código"}
 {"em":"2026-12-28T13:42:14Z","tipo":"tarefa_estado","id":"T-0051","de":"APROVADO","para":"CONCLUIDO","por":"diretoria"}
+{"em":"2026-12-28T13:51:31Z","tipo":"tarefa_criada","id":"T-0052","produto":"PRODUTO_001_valorum","fase":"—","responsavel":"Diretoria"}
+{"em":"2026-12-28T13:51:32Z","tipo":"tarefa_estado","id":"T-0052","de":"PENDENTE","para":"EM_EXECUCAO","por":"diretoria"}
+{"em":"2026-12-28T13:56:55Z","tipo":"tarefa_estado","id":"T-0052","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
+{"em":"2026-12-28T14:13:55Z","tipo":"tarefa_estado","id":"T-0052","de":"EM_REVISAO","para":"APROVADO","por":"Revisor de Código"}
+{"em":"2026-12-28T14:13:55Z","tipo":"tarefa_estado","id":"T-0052","de":"APROVADO","para":"CONCLUIDO","por":"diretoria"}
+{"em":"2026-12-28T14:14:01Z","tipo":"tarefa_criada","id":"T-0053","produto":"PRODUTO_001_valorum","fase":"—","responsavel":"Diretoria"}
+{"em":"2026-12-28T14:14:26Z","tipo":"tarefa_estado","id":"T-0053","de":"PENDENTE","para":"EM_EXECUCAO","por":"diretoria"}
+{"em":"2026-12-28T14:14:27Z","tipo":"tarefa_estado","id":"T-0053","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
