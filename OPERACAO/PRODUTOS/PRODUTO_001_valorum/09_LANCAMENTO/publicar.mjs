@@ -8,10 +8,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 const HERE=path.dirname(fileURLToPath(import.meta.url));
 const OPS=path.resolve(HERE,'../../../ops.mjs');
-// Uso: node publicar.mjs [pasta do pacote] [pedido]. Padrão: site completo (página de vendas + app em /login), pedido A-0019 (página de vendas com a movimentação v4, T-0049/T-0050).
+// Uso: node publicar.mjs [pasta do pacote] [pedido]. Padrão: site completo (página de vendas + app em /login), pedido A-0020 (app com a aba Empresarial em modo simples e a Análise do ano, T-0051 a T-0054).
 // O pacote só do app continua possível: node publicar.mjs C:\Users\User\Documents\VALORUM\publicar\valorum-ba97dd5 A-0005
-const PKG=path.resolve(process.argv[2]||'C:\\Users\\User\\Documents\\VALORUM\\publicar\\site-ecb8615-v4');
-const PEDIDO=process.argv[3]||'A-0019';
+const PKG=path.resolve(process.argv[2]||'C:\\Users\\User\\Documents\\VALORUM\\publicar\\site-2a2e7e0');
+const PEDIDO=process.argv[3]||'A-0020';
 const REPORT=path.resolve(HERE,'../08_QUALIDADE/teste-real/saida/resultado-real.md');
 const LOGF=path.join(HERE,'PUBLICACAO.md');
 const SITE='https://www.valorumdash.com.br';
@@ -27,6 +27,7 @@ if(!fs.existsSync(path.join(PKG,'.vercel','output','config.json')))stop('pacote 
 const legalPages=['index.html','privacidade.html'].map(f=>path.join(PKG,'.vercel','output','static',f)).filter(f=>fs.existsSync(f));
 if(fs.existsSync(path.join(PKG,'.vercel','output','static','login.html'))&&legalPages.some(f=>/data-pendente=/.test(fs.readFileSync(f,'utf8'))))stop('a página de vendas ainda tem pendências legais (veja os campos "a informar" e "Pendente" no rodapé e na política de privacidade).');
 if(PEDIDO==='A-0005'&&!PKG.endsWith('valorum-ba97dd5'))stop('o pedido A-0005 autoriza só o pacote valorum-ba97dd5.');
+if(PEDIDO==='A-0020'&&!PKG.endsWith('site-2a2e7e0'))stop('o pedido A-0020 autoriza só o pacote site-2a2e7e0.');
 if(PEDIDO==='A-0019'&&!PKG.endsWith('site-ecb8615-v4'))stop('o pedido A-0019 autoriza só o pacote site-ecb8615-v4.');
 if(PEDIDO==='A-0009'&&!PKG.endsWith('site-ecb8615-v2'))stop('o pedido A-0009 autoriza só o pacote site-ecb8615-v2.');
 if(PEDIDO==='A-0008'&&!PKG.endsWith('site-ecb8615'))stop('o pedido A-0008 autoriza só o pacote site-ecb8615.');

@@ -254,3 +254,6 @@
 - 2026-12-28T14:14:27Z — Tarefa T-0053: EM_EXECUCAO → EM_REVISAO
 - 2026-12-28T14:28:30Z — Tarefa T-0053: EM_REVISAO → APROVADO
 - 2026-12-28T14:28:30Z — Tarefa T-0053: APROVADO → CONCLUIDO
+- 2026-12-28T14:41:39Z — Tarefa T-0054 criada: Pacote de publicação do app com a aba Empresarial (modo simples) e a Análise do ano (Diretoria)
+- 2026-12-28T14:41:39Z — Tarefa T-0054: PENDENTE → EM_EXECUCAO
+- 2026-12-28T14:42:13Z — Tarefa T-0054: EM_EXECUCAO → EM_REVISAO
