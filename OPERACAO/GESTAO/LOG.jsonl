@@ -379,3 +379,6 @@
 {"em":"2026-12-28T15:11:18Z","tipo":"tarefa_estado","id":"T-0056","de":"PENDENTE","para":"EM_EXECUCAO","por":"diretoria"}
 {"em":"2026-12-28T15:11:18Z","tipo":"aprovacao_pedida","id":"A-0021","tarefa":"T-0056","acao":"Valorum: publicar na Vercel o pacote C:\\Users\\User\\Documents\\VALORUM\\publicar\\site-aac01bc: só o app (/login) muda, e só nos textos da Análise do ano (T-0055), agora em linguagem simples e direta, sem a metáfora do balde, revisados pelo Revisor de Conformidade BR. As contas não mudam. Código do branch empresarial-simples, 2 commits sobre a versão no ar (2a2e7e0). Página de vendas, política, regras de segurança e banco de dados idênticos ao que está no ar.","escopo":"nenhum"}
 {"em":"2026-12-28T15:11:50Z","tipo":"tarefa_estado","id":"T-0056","de":"EM_EXECUCAO","para":"EM_REVISAO","por":"diretoria"}
+{"em":"2026-12-28T15:16:42Z","tipo":"aprovacao_decidida","id":"A-0021","decisao":"APROVADO"}
+{"em":"2026-12-28T15:17:58Z","tipo":"tarefa_estado","id":"T-0056","de":"EM_REVISAO","para":"APROVADO","por":"Verificador de Realidade"}
+{"em":"2026-12-28T15:17:58Z","tipo":"tarefa_estado","id":"T-0056","de":"APROVADO","para":"CONCLUIDO","por":"diretoria"}

@@ -28,3 +28,8 @@ Em 28/12/2026 o titular achou confusa a linguagem da Análise do ano. Ele pediu 
 O script só aceita o pacote site-aac01bc com o pedido A-0021, e esse pedido só com esse pacote.
 
 **Para voltar atrás:** o pacote site-2a2e7e0, que está no ar agora, continua guardado. Republicá-lo exige um novo pedido.
+
+## Depois do parecer (Verificador de Realidade: aprovado com ressalvas)
+- **Ressalva 1, telas:** as capturas da Análise do ano com o texto final foram feitas com dados fictícios, em 1440 px e 390 px, nas abas Pessoal e Empresarial, sem erros de página. Estão em `04_PRODUCAO/capturas-analise-anual/`.
+- **Ressalva 2, etiqueta "Problema" e título "Principais gargalos":** os dois ficam como estão. "Gargalos" é a palavra que o titular usou no pedido.
+- **Ressalva 3, o `sw.js` também muda:** isso é esperado. Ele é o cache do próprio app.
